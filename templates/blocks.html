@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide block gallery · PGteach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233F;
+  --ink-2:#31405F;
+  --soft:#6B7688;
+  --teal:#0E7C7B;
+  --teal-pale:#E6F1F0;
+  --gold:#C9963B;
+  --gold-pale:#FAF1DF;
+  --paper:#FBFAF7;
+  --line:#DFE3E8;
+  --white:#fff;
+  --wrong:#9C3B2E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Inter",system-ui,sans-serif;
+  background:var(--ink);
+  color:var(--ink);
+  overflow:hidden;
+}
+.ar{
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
+  direction:rtl;
+  unicode-bidi:isolate;
+}
+code,.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- stage ---------- */
+#stage{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  padding:0;
+}
+.slide{
+  position:absolute; inset:0;
+  background:var(--paper);
+  padding:5.5vh 6vw 9vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  overflow-y:auto;
+}
+.slide.on{display:flex}
+.slide.dark{background:var(--ink);color:var(--paper)}
+
+/* entrance: one orchestrated reveal per slide */
+.slide.on .rise{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+.slide.on .rise:nth-child(2){animation-delay:.07s}
+.slide.on .rise:nth-child(3){animation-delay:.14s}
+.slide.on .rise:nth-child(4){animation-delay:.21s}
+.slide.on .rise:nth-child(5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- type ---------- */
+.eyebrow{
+  font-size:clamp(11px,1.15vw,15px); font-weight:600;
+  color:var(--teal); letter-spacing:.02em; margin-bottom:.9rem;
+}
+.dark .eyebrow{color:var(--gold)}
+h1{
+  font-family:"Fraunces",serif; font-weight:600;
+  font-size:clamp(30px,5.2vw,68px); line-height:1.06;
+  letter-spacing:-.015em;
+}
+h2{
+  font-family:"Fraunces",serif; font-weight:600;
+  font-size:clamp(24px,3.5vw,46px); line-height:1.12;
+  letter-spacing:-.01em; margin-bottom:.35em;
+}
+.sub{font-size:clamp(14px,1.5vw,21px);color:var(--soft);line-height:1.5}
+.dark .sub{color:#AAB6CC}
+.arline{
+  font-size:clamp(12px,1.25vw,17px);
+  color:var(--soft); line-height:1.65;
+  border-right:2.5px solid var(--line);
+  padding-right:.75rem; margin-top:.85rem;
+  max-width:62ch; margin-left:auto;
+}
+.dark .arline{color:#9FADC4;border-right-color:#3A4867}
+
+/* ---------- pipeline diagram ---------- */
+.pipe{display:flex;gap:clamp(8px,1.2vw,18px);align-items:stretch;margin:1.4rem 0 .5rem;flex-wrap:wrap}
+.step{
+  flex:1 1 180px; background:var(--white); border:1px solid var(--line);
+  border-radius:14px; padding:clamp(12px,1.5vw,22px); position:relative;
+  box-shadow:0 1px 2px rgba(22,35,63,.04);
+}
+.step .n{
+  width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:14px;font-weight:600;margin-bottom:.65rem;
+}
+.step h3{font-size:clamp(15px,1.6vw,21px);font-weight:600;margin-bottom:.3rem}
+.step p{font-size:clamp(12px,1.25vw,16px);color:var(--soft);line-height:1.5}
+.step .ex{
+  margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);
+  font-size:clamp(12px,1.25vw,16px);color:var(--ink-2);
+}
+.arrow{align-self:center;color:var(--gold);font-size:26px;font-weight:600}
+@media(max-width:760px){.arrow{display:none}}
+
+/* ---------- generic table ---------- */
+table{width:100%;border-collapse:collapse;margin:1rem 0 .4rem;font-size:clamp(12px,1.35vw,18px)}
+th,td{border-bottom:1px solid var(--line);padding:clamp(7px,.9vw,14px) clamp(8px,1vw,16px);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--teal);font-size:clamp(11px,1.15vw,15px)}
+td b{font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* ---------- split compare ---------- */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,24px);margin-top:1.2rem}
+@media(max-width:700px){.vs{grid-template-columns:1fr}}
+.pane{border-radius:14px;padding:clamp(14px,1.7vw,26px)}
+.pane.a{background:var(--teal-pale)}
+.pane.b{background:var(--gold-pale)}
+.pane h3{font-size:clamp(16px,1.9vw,24px);font-weight:600;margin-bottom:.6rem}
+.pane.a h3{color:var(--teal)}
+.pane.b h3{color:#A9762A}
+.pane ul{list-style:none;font-size:clamp(12px,1.35vw,17px);line-height:1.65}
+.pane li{padding-left:1.1rem;position:relative;margin-bottom:.4rem}
+.pane li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+
+/* ---------- kitchen row ---------- */
+.kit{display:flex;gap:clamp(8px,1.2vw,18px);margin-top:1.2rem;flex-wrap:wrap}
+.kit .card{
+  flex:1 1 200px;background:var(--white);border:1px solid var(--line);
+  border-radius:14px;padding:clamp(12px,1.5vw,22px);text-align:center;
+}
+.kit .ico{font-size:clamp(28px,3.4vw,44px);line-height:1;margin-bottom:.5rem}
+.kit h3{font-size:clamp(14px,1.55vw,20px);font-weight:600;margin-bottom:.25rem}
+.kit .role{font-size:clamp(11px,1.2vw,15px);color:var(--teal);font-weight:600;margin-bottom:.4rem}
+.kit p{font-size:clamp(11.5px,1.2vw,15px);color:var(--soft);line-height:1.5}
+
+/* ---------- fields grid ---------- */
+.fields{display:flex;flex-wrap:wrap;gap:clamp(7px,.9vw,14px);margin-top:1.2rem}
+.chip{
+  background:var(--white);border:1px solid var(--line);border-radius:99px;
+  padding:clamp(8px,.9vw,14px) clamp(14px,1.5vw,24px);
+  font-size:clamp(12px,1.35vw,18px);font-weight:500;
+}
+.chip span{color:var(--soft);font-size:.82em;margin-left:.4em}
+
+/* ---------- code chip ---------- */
+.codeline{
+  display:inline-block;background:var(--ink);color:#8FE3D6;
+  padding:.35em .7em;border-radius:7px;font-size:.92em;
+}
+
+/* ---------- QR panel ---------- */
+.qrwrap{display:flex;gap:clamp(14px,2vw,32px);align-items:center;margin-top:1.4rem;flex-wrap:wrap}
+.qrwrap img{width:clamp(110px,13vw,180px);height:auto;border-radius:10px;background:#fff;padding:9px}
+.qrwrap .txt{flex:1 1 260px}
+
+/* ---------- statement: one line, nothing else ---------- */
+.statement{
+  font-family:"Fraunces",serif; font-weight:600;
+  font-size:clamp(28px,6vw,80px); line-height:1.05;
+  letter-spacing:-.02em; max-width:20ch;
+}
+.statement em{font-style:normal;color:var(--gold)}
+
+/* ---------- stat row: the numbers are the point ---------- */
+.stats{display:flex;gap:clamp(12px,2.5vw,40px);flex-wrap:wrap;margin:1.4rem 0 .5rem}
+.stat{flex:1 1 170px}
+.stat b{
+  display:block; font-family:"Fraunces",serif; font-weight:600;
+  font-size:clamp(34px,5.5vw,76px); line-height:1;
+  color:var(--teal); letter-spacing:-.02em;
+}
+.dark .stat b{color:var(--gold)}
+.stat span{
+  display:block; margin-top:.4rem; line-height:1.45;
+  font-size:clamp(12px,1.3vw,17px); color:var(--soft);
+}
+
+/* ---------- timeline: a sequence, read downwards ---------- */
+.timeline{position:relative;margin:1.3rem 0 .4rem;padding-left:clamp(26px,3vw,42px)}
+.timeline::before{
+  content:""; position:absolute; left:clamp(10px,1.2vw,16px);
+  top:8px; bottom:8px; width:2px; background:var(--line);
+}
+.tl{position:relative;margin-bottom:clamp(10px,1.5vw,22px)}
+.tl::before{
+  content:""; position:absolute; top:.35em;
+  left:calc(clamp(5px,.7vw,10px) - clamp(26px,3vw,42px));
+  width:12px; height:12px; border-radius:50%;
+  background:var(--teal); box-shadow:0 0 0 4px var(--paper);
+}
+.dark .tl::before{box-shadow:0 0 0 4px var(--ink)}
+.tl h3{font-size:clamp(15px,1.7vw,22px);font-weight:600;margin-bottom:.15rem}
+.tl p{font-size:clamp(12px,1.3vw,17px);color:var(--soft);line-height:1.5}
+
+/* ---------- checklist: do this, not that ---------- */
+.check{list-style:none;margin:1.2rem 0 .4rem;font-size:clamp(13px,1.5vw,20px)}
+.check li{position:relative;padding-left:1.9em;margin-bottom:.55rem;line-height:1.5}
+.check li::before{content:"\2713";position:absolute;left:0;color:var(--teal);font-weight:700}
+.check li.no::before{content:"\2715";color:var(--wrong)}
+
+/* ---------- pull quote ---------- */
+.quote{
+  border-left:4px solid var(--gold);
+  padding-left:clamp(14px,1.8vw,26px);
+  margin:1.3rem 0 .4rem; max-width:34ch;
+}
+.quote p{
+  font-family:"Fraunces",serif; font-weight:400;
+  font-size:clamp(19px,2.8vw,40px); line-height:1.2;
+}
+.quote cite{
+  display:block; margin-top:.7rem; font-style:normal;
+  font-size:clamp(11px,1.2vw,15px); color:var(--soft);
+}
+
+/* ---------- labelled scale: a spectrum, not two boxes ---------- */
+.scale{margin:1.7rem 0 .5rem}
+.scale .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.scale .ends{
+  display:flex; justify-content:space-between; gap:1rem; margin-top:.7rem;
+  font-size:clamp(12px,1.3vw,17px); font-weight:500;
+}
+.scale .ends span:last-child{text-align:right}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--teal);width:0;transition:width .3s ease;z-index:40}
+#nav{
+  position:fixed;bottom:0;left:0;right:0;height:7vh;min-height:46px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(14px,3vw,40px);
+  background:rgba(251,250,247,.92);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);z-index:30;
+}
+.slide.dark ~ #nav{}
+#nav .who{font-size:clamp(10px,1.05vw,13px);color:var(--soft);white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#counter{font-size:clamp(10px,1.05vw,13px);color:var(--soft);font-variant-numeric:tabular-nums;margin-left:.7em}
+.qrwrap a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,150,59,.45)}
+#nav .mid{display:flex;gap:6px;align-items:center}
+#nav .dot{
+  width:8px;height:8px;flex:0 0 auto;
+  padding:0;border:0;border-radius:50%;
+  background:var(--line);cursor:pointer;transition:.2s;
+}
+#nav .dot.on{background:var(--teal);transform:scale(1.45)}
+#nav .dot:hover{background:var(--soft)}
+#nav button{
+  font:inherit;font-size:clamp(11px,1.1vw,14px);font-weight:500;
+  background:none;border:1px solid var(--line);border-radius:7px;
+  padding:.45em .9em;cursor:pointer;color:var(--ink);
+}
+#nav button:hover{border-color:var(--teal);color:var(--teal)}
+#nav button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hint{position:fixed;bottom:8.5vh;right:clamp(14px,3vw,40px);font-size:11px;color:var(--soft);z-index:30;opacity:.75}
+
+/* ---------- phones ---------- */
+@media(max-width:620px){
+  /* more room at the bottom so text clears the fixed nav bar */
+  .slide{padding:4.5vh 7vw 13vh}
+  #nav{height:auto;min-height:54px;padding:9px clamp(12px,4vw,22px)}
+  /* 8px dots are not a usable tap target, and 12 of them do not
+     fit a phone; the n / total counter covers the same job */
+  #nav .mid{display:none}
+  #counter{margin-left:.45em}
+  /* this sat on top of the Arabic line */
+  .hint{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div id="stage">
+
+  <!-- ================= BLOCK GALLERY =================
+       Every layout the deck knows about, one per slide. Open this file in a
+       browser to see them, then copy the markup straight out of this source
+       into your own lectureN/slides/index.html.
+       ================================================== -->
+
+  <section class="slide dark">
+    <div class="rise eyebrow" id="lectureBadge">Block gallery</div>
+    <h1 class="rise">Every layout, one per slide</h1>
+    <p class="rise sub" style="margin-top:1.2rem">
+      Arrow keys or swipe. Copy the markup out of this file's source.</p>
+    <p class="rise arline ar">كل الأشكال المتاحة، واحد في كل سلايد. انسخ الكود من الملف ده.</p>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.pipe + .step</div>
+    <h2 class="rise">Pipeline — a flow, read across</h2>
+    <div class="rise pipe">
+      <div class="step"><div class="n">1</div><h3>Input</h3><p>What goes in</p>
+        <div class="ex">You press <b>3 + 5</b></div></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><div class="n">2</div><h3>Processing</h3><p>The work inside</p>
+        <div class="ex">It adds them</div></div>
+      <div class="arrow">&rarr;</div>
+      <div class="step"><div class="n">3</div><h3>Output</h3><p>What comes back</p>
+        <div class="ex">It shows <b>8</b></div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.timeline + .tl</div>
+    <h2 class="rise">Timeline — a sequence, read down</h2>
+    <div class="rise timeline">
+      <div class="tl"><h3>You write the code</h3><p>In a text editor, and save it</p></div>
+      <div class="tl"><h3>The compiler translates it</h3><p>Into zeros and ones</p></div>
+      <div class="tl"><h3>The processor runs it</h3><p>And the screen shows the result</p></div>
+    </div>
+    <p class="rise arline ar">نفس فكرة الخطوات، بس رأسية — بتنفع لما الخطوات كتيرة أو طويلة.</p>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.vs + .pane</div>
+    <h2 class="rise">Compare — two things, side by side</h2>
+    <div class="rise vs">
+      <div class="pane a"><h3>Programming</h3><ul>
+        <li>You write the rule</li><li>Follows it exactly</li></ul></div>
+      <div class="pane b"><h3>Artificial Intelligence</h3><ul>
+        <li>It works out the rule</li><li>Can be wrong</li></ul></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.scale</div>
+    <h2 class="rise">Scale — a spectrum, not two boxes</h2>
+    <p class="rise sub">Use it when the answer is "somewhere between".</p>
+    <div class="rise scale">
+      <div class="bar"></div>
+      <div class="ends">
+        <span>Follows rules you wrote<br><small style="color:var(--soft);font-weight:400">Programming</small></span>
+        <span>Works the rules out itself<br><small style="color:var(--soft);font-weight:400">Artificial Intelligence</small></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide dark">
+    <div class="rise eyebrow">.statement</div>
+    <p class="rise statement">A computer does exactly what you tell it. <em>Nothing more.</em></p>
+    <p class="rise arline ar">سلايد الجملة الواحدة — للنقطة اللي عايز تقف عندها.</p>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.stats + .stat</div>
+    <h2 class="rise">Numbers — when the figure is the point</h2>
+    <div class="rise stats">
+      <div class="stat"><b>3</b><span>stages in every task</span></div>
+      <div class="stat"><b>10,000</b><span>photos to teach a model "cat"</span></div>
+      <div class="stat"><b>1</b><span>missing semicolon stops it all</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.check</div>
+    <h2 class="rise">Checklist — do this, not that</h2>
+    <ul class="rise check">
+      <li>Break the problem into small pieces</li>
+      <li>Look things up — everyone does</li>
+      <li class="no">Memorise every command</li>
+      <li class="no">Type fast and hope</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.quote</div>
+    <h2 class="rise">Quote — someone else's words</h2>
+    <blockquote class="rise quote">
+      <p>The computer is a bicycle for the mind.</p>
+      <cite>Steve Jobs</cite>
+    </blockquote>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.kit + .card</div>
+    <h2 class="rise">Cards — a small set of things</h2>
+    <div class="rise kit">
+      <div class="card"><div class="ico">&#128298;</div><div class="role">The counter</div>
+        <h3>Text editor</h3><p>Where you write it</p></div>
+      <div class="card"><div class="ico">&#128293;</div><div class="role">The oven</div>
+        <h3>Compiler</h3><p>Turns it into machine code</p></div>
+      <div class="card"><div class="ico">&#127968;</div><div class="role">The kitchen</div>
+        <h3>IDE</h3><p>All of it at once</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">table</div>
+    <h2 class="rise">Table — many rows, same shape</h2>
+    <table class="rise">
+      <tr><th>Thing</th><th>Input</th><th>Output</th></tr>
+      <tr><td><b>ATM</b></td><td>Card and amount</td><td>Cash</td></tr>
+      <tr><td><b>Login</b></td><td>Name and password</td><td>Account opens</td></tr>
+    </table>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">.fields + .chip</div>
+    <h2 class="rise">Chips — a list with no order</h2>
+    <div class="rise fields">
+      <div class="chip">Web <span>مواقع</span></div>
+      <div class="chip">Mobile <span>تطبيقات</span></div>
+      <div class="chip">AI <span>ذكاء اصطناعي</span></div>
+      <div class="chip">Security <span>أمن</span></div>
+    </div>
+  </section>
+
+  <!-- LAST SLIDE: QUIZ QR (keep this one last) -->
+  <section class="slide dark">
+    <div class="rise eyebrow">Before you go</div>
+    <h2 class="rise">Test yourself</h2>
+    <div class="rise qrwrap">
+      <img id="qr" alt="QR code linking to the quiz" width="250" height="250">
+      <div class="txt">
+        <p class="sub">Scan with your phone camera. At the end it shows you which parts you understood and which parts to read again.</p>
+        <p class="sub mono" style="margin-top:.7rem;font-size:clamp(12px,1.3vw,17px)"><a id="quizLink" href="../quiz/"></a></p>
+      </div>
+    </div>
+    <p class="rise arline ar">امسح الكود بكاميرا موبايلك.</p>
+  </section>
+
+</div>
+
+<div id="nav">
+  <div class="who">Mr. Eissa Islam<span id="counter"></span></div>
+  <div class="mid" id="dots"></div>
+  <div style="display:flex;gap:8px">
+    <button type="button" id="prev" aria-label="Previous slide">←</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </div>
+</div>
+<div class="hint">← → or swipe</div>
+
+<script>
+/* ============================================================
+   LECTURE CONFIG
+   This is the only block scripts/new_lecture.py rewrites.
+   The QR code, the quiz link and the slide count all derive
+   from it, so there is nothing else to keep in sync.
+   ============================================================ */
+const SITE_BASE     = "https://pgteach.github.io/curriculum";
+const LECTURE_NUM   = 1;
+const LECTURE_TITLE = "Block gallery";
+const LECTURE_TOPIC = "Slide layouts";
+/* One knob for this lecture's colour: every teal accent on the page follows
+   it, so lecture 2 does not have to look identical to lecture 1. The quiz is
+   deliberately left on the standard palette, where green and red mean right
+   and wrong and must not drift. */
+const LECTURE_ACCENT = "#0E7C7B";
+
+const LECTURE = {
+  num:     LECTURE_NUM,
+  label:   "Lecture " + LECTURE_NUM,
+  title:   LECTURE_TITLE,
+  quizUrl: SITE_BASE + "/lecture" + LECTURE_NUM + "/quiz"
+};
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsBox = document.getElementById('dots');
+let i = 0;
+
+slides.forEach((_, k) => {
+  const d = document.createElement('button');
+  d.type = 'button';
+  d.className = 'dot';
+  d.setAttribute('aria-label', 'Go to slide ' + (k+1));
+  d.onclick = () => go(k);
+  dotsBox.appendChild(d);
+});
+const dots = Array.from(dotsBox.children);
+
+
+/* a very light version of the accent, for panel backgrounds */
+function tint(hex, amount){
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  const mix = v => Math.round(v + (255 - v) * amount);
+  return "rgb(" + mix((n >> 16) & 255) + "," + mix((n >> 8) & 255) + "," + mix(n & 255) + ")";
+}
+
+function applyAccent(){
+  const root = document.documentElement.style;
+  root.setProperty('--teal', LECTURE_ACCENT);
+  root.setProperty('--teal-pale', tint(LECTURE_ACCENT, 0.90));
+}
+
+/* ---- stamp lecture identity + build the QR code ---- */
+(function(){
+  applyAccent();
+  document.title = LECTURE.label + " \u2014 " + LECTURE.title + " \u00b7 PGteach";
+
+  const badge = document.getElementById('lectureBadge');
+  if(badge) badge.textContent = LECTURE.label + " \u00b7 " + LECTURE_TOPIC;
+
+  const qr = document.getElementById('qr');
+  if(qr){
+    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=0&data="
+           + encodeURIComponent(LECTURE.quizUrl);
+    qr.alt = "QR code linking to the " + LECTURE.label + " quiz";
+  }
+
+  /* Relative href keeps the deck working from disk and on Pages alike;
+     the absolute URL is what students read out and type by hand. */
+  const link = document.getElementById('quizLink');
+  if(link) link.textContent = LECTURE.quizUrl.replace(/^https?:\/\//, '');
+})();
+
+function go(n){
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s,k) => s.classList.toggle('on', k === i));
+  dots.forEach((d,k) => d.classList.toggle('on', k === i));
+  document.getElementById('bar').style.width = ((i+1)/slides.length*100) + '%';
+  document.getElementById('counter').textContent = ' \u00b7 ' + (i+1) + ' / ' + slides.length;
+  document.body.style.background = slides[i].classList.contains('dark') ? '#16233F' : '#FBFAF7';
+  location.hash = i + 1;
+}
+
+document.getElementById('next').onclick = () => go(i+1);
+document.getElementById('prev').onclick = () => go(i-1);
+
+addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); go(i+1); }
+  if(e.key === 'ArrowLeft'  || e.key === 'PageUp'){ e.preventDefault(); go(i-1); }
+  if(e.key === 'Home') go(0);
+  if(e.key === 'End')  go(slides.length-1);
+});
+
+let x0 = null;
+addEventListener('touchstart', e => x0 = e.changedTouches[0].clientX, {passive:true});
+addEventListener('touchend', e => {
+  if(x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if(Math.abs(dx) > 55) go(dx < 0 ? i+1 : i-1);
+  x0 = null;
+}, {passive:true});
+
+const start = parseInt(location.hash.slice(1), 10);
+go(Number.isFinite(start) && start > 0 ? start - 1 : 0);
+</script>
+</body>
+</html>
