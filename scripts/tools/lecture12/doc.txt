@@ -1,0 +1,31 @@
+Build Lecture 12's deck.
+
+    python scripts/build_lecture12_slides.py
+
+Reads the shell (head, CSS, LECTURE CONFIG, script) from
+scripts/lecture12_slides_base.html and writes lecture12/slides/index.html with
+the slide body below, the lightbox, the exam-code gate and the side drawings
+added. Always starts from the base, never from the published deck.
+
+Lesson 4-1, Types and Characteristics of Media, the English textbook pp.
+75-80, opens Unit 4 (Web and Media Design). Where the Arabic textbook and the
+ministry's assessment book go further, the deck follows them: TV is
+"usually" one-way; radio can be heard while moving or doing other tasks,
+depending on coverage; a website is reached wherever there is a suitable
+network, some web apps can be installed, most (not all) of its functions
+need a network, and users usually have to open it unless the service sends
+notifications; the choice of medium also depends on the resources you have.
+
+A longer lecture: three Qureo chapters follow the lesson -- 37 Switch
+Statements, 38 Modulo and 39, the comprehension check on 37-38. Their own
+lesson text is locked on the platform; the deck teaches switch (case, break,
+default, and what happens without break) and the % operator (the remainder,
+even and odd, every third one, the last digit) in the JavaScript the class
+already knows from Qureo: let, arrays, for ... of, if ... else, ===.
+
+Everything but the content is lecture 5's builder, unchanged -- this file was
+derived from it. The Arabic follows the Arabic textbook's lesson 4-1 point by
+point, said in Egyptian Arabic. The demos (the media explorer, pick the
+medium, share the candies, the code tracers and the live JavaScript box) are
+this lecture's own; their script is tools/lecture12/script.js, added to the
+page's own script.

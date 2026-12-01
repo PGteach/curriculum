@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 12 Booklet — Which medium fits the message?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233F;
+  --ink-2:#31405F;
+  --soft:#5B6472;
+  --teal:#0E7C7B;
+  --teal-pale:#EFF6F5;
+  --gold:#C9963B;
+  --gold-pale:#FAF1DF;
+  --line:#D8DDE4;
+  --rule:#C3CAD4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:#8A9099;
+  line-height:1.5;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.ar{
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
+  direction:rtl; unicode-bidi:isolate;
+  font-size:10.5pt; line-height:1.85; color:var(--ink-2);
+}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- one A4 page per .sheet ---------- */
+.sheet{
+  width:210mm; min-height:297mm;
+  padding:16mm 15mm 12mm;
+  background:#fff;
+  margin:0 auto 8mm;
+  display:flex; flex-direction:column;
+  box-shadow:0 2px 14px rgba(0,0,0,.28);
+}
+.sheet > .foot{margin-top:auto}
+.foot{
+  border-top:1px solid var(--line);
+  padding-top:3mm; margin-top:6mm;
+  display:flex; justify-content:space-between;
+  font-size:8.5pt; color:var(--soft);
+}
+
+/* ---------- type ---------- */
+.brand{
+  font-size:8.5pt; font-weight:600; color:var(--teal);
+  letter-spacing:.04em; text-transform:uppercase;
+  border-bottom:2px solid var(--ink); padding-bottom:2.5mm; margin-bottom:6mm;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:23pt; line-height:1.15; letter-spacing:-.01em; margin-bottom:2mm;
+}
+.docsub{font-size:11pt; color:var(--soft); margin-bottom:7mm}
+h2{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:14pt; margin:7mm 0 3mm;
+  padding-bottom:1.5mm; border-bottom:1px solid var(--line);
+}
+.sheet > h2:first-of-type{margin-top:0}
+h3{font-size:11pt; font-weight:600; margin:5mm 0 1.5mm}
+p{font-size:10.5pt; margin-bottom:2.5mm}
+p.lead{font-size:11pt; color:var(--ink-2)}
+b,strong{font-weight:600}
+
+/* ---------- stages ---------- */
+.stages{display:flex; gap:4mm; margin:4mm 0 3mm}
+.stage{
+  flex:1; border:1px solid var(--line); border-radius:2mm;
+  padding:4mm; background:#FCFCFA;
+}
+.stage .n{
+  width:7mm; height:7mm; border-radius:50%;
+  background:var(--teal); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9pt; font-weight:600; margin-bottom:2.5mm;
+}
+.stage h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.stage p{font-size:9.5pt; color:var(--soft); margin:0}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:3mm 0; font-size:9.5pt}
+th,td{border:1px solid var(--line); padding:2.2mm 2.6mm; text-align:left; vertical-align:top}
+th{background:var(--teal-pale); color:var(--teal); font-weight:600; font-size:9pt}
+td.k{width:30%; font-weight:600}
+
+/* ---------- term list ---------- */
+.term{
+  border-left:3px solid var(--gold); padding:0 0 0 4mm; margin-bottom:4mm;
+}
+.term h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.term p{font-size:10pt; margin-bottom:1.5mm}
+
+/* ---------- fields ---------- */
+.fields{display:flex; flex-wrap:wrap; gap:2.5mm; margin:4mm 0}
+.chip{
+  border:1px solid var(--line); border-radius:20mm;
+  padding:2mm 5mm; font-size:10pt; font-weight:500; background:#FCFCFA;
+}
+
+/* ---------- write-in areas ---------- */
+.write{margin:3mm 0 5mm}
+.write .label{font-size:10pt; font-weight:600; margin-bottom:1.5mm}
+.rule{border-bottom:1px solid var(--rule); height:8mm}
+.rule.tight{height:7mm}
+ol.qs{margin:3mm 0 0 6mm; font-size:10.5pt}
+ol.qs li{margin-bottom:2mm}
+ol.qs .rule{margin-top:1.5mm}
+
+/* ---------- summary + QR ---------- */
+.summary{
+  background:var(--gold-pale); border-radius:2mm;
+  padding:5mm; margin-bottom:5mm;
+}
+.summary p{font-size:10.5pt; margin-bottom:2mm}
+.qrbox{
+  display:flex; gap:6mm; align-items:flex-start;
+  border:1px solid var(--line); border-radius:2mm;
+  padding:5mm; background:#FCFCFA;
+}
+.qrbox img{width:34mm; height:34mm; background:#fff}
+.qrbox .txt{flex:1}
+.qrbox h3{margin-top:0}
+.qrurl{
+  font-family:"JetBrains Mono",monospace; font-size:9.5pt;
+  color:var(--teal); font-weight:600; word-break:break-all; margin-top:2mm;
+}
+#qrWarn{
+  display:none; margin-top:2mm; padding:2mm 3mm;
+  background:#FBF0EE; border-left:3px solid #9C3B2E;
+  font-size:9pt; color:#9C3B2E; font-weight:600;
+}
+
+/* ---------- screen-only helper ---------- */
+#printbar{
+  position:fixed; top:0; left:0; right:0; z-index:10;
+  background:var(--ink); color:#fff;
+  padding:8px 16px; font-size:13px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+}
+#printbar button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--gold); color:#1c1200; border:0;
+  border-radius:6px; padding:6px 14px;
+}
+#pagesTop{height:44px}
+
+@media print{
+  body{background:#fff}
+  #printbar,#pagesTop{display:none}
+  .sheet{
+    margin:0; box-shadow:none; width:auto;
+    /* keep full page height in print too, or margin-top:auto has nothing to
+       push the footer against and it rides up under the last paragraph.
+       296 not 297: a hair of slack stops rounding spilling a blank page. */
+    min-height:296mm;
+    /* the page margin is 0 so Chrome cannot print its own header and
+       footer; the sheet pads itself instead */
+    padding:16mm 15mm 12mm; page-break-after:always;
+  }
+  .sheet:last-child{page-break-after:auto}
+  h2,h3{break-after:avoid}
+  table,.stages,.qrbox,.term{break-inside:avoid}
+}
+@page{size:A4; margin:0}
+
+.code{font-family:'JetBrains Mono',monospace;font-size:9pt;line-height:1.5;background:#F4F6F8;border:1px solid var(--line);border-radius:2mm;padding:2.5mm 3.5mm;margin:1.5mm 0 2.5mm 9.5mm;white-space:pre;font-variant-ligatures:none}.sheet>.code,.summary .code,.fcrow .code{margin-left:0}.fcrow{display:flex;gap:6mm;align-items:flex-start;margin:2mm 0 3mm}.fcrow>div{flex:1;min-width:0}.key li,.key .mq-a{white-space:pre-line}.key .anscode{font-family:'JetBrains Mono',monospace;font-size:8.8pt;line-height:1.45;white-space:pre;font-variant-ligatures:none}
+.namebox{display:flex;gap:5mm;margin:0 0 6mm}.namebox>div{flex:1;display:flex;align-items:flex-end;gap:2mm}.namebox span{font-size:9pt;color:var(--soft);font-weight:600}.namebox i{flex:1;border-bottom:1px solid var(--rule);height:6mm}.ex{margin:0 0 5mm;break-inside:avoid}.exhead{display:flex;gap:3mm;align-items:baseline;margin-bottom:1.5mm}.exn{flex:0 0 auto;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--teal);color:#fff;font-size:9pt;font-weight:600;display:flex;align-items:center;justify-content:center}.exq{font-size:10.5pt;font-weight:600}.src{font-size:8pt;color:var(--soft);font-style:italic;margin:0 0 1.5mm 9.5mm}.passage{font-size:10pt;line-height:1.8;background:#FCFCFA;border:1px solid var(--line);padding:3mm}.marks{font-size:9pt;font-weight:600;color:var(--gold);margin:2mm 0}.key{margin-left:9.5mm;font-size:10pt}.teacherwarn{background:#FBF0EE;border-left:3px solid #9C3B2E;padding:3mm}.summary.hw{background:var(--teal-pale)}.keygroup{font-size:9.5pt;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:5mm 0 2mm}.key ul{margin-left:4mm}.key li{margin-bottom:1mm}.key .note{font-size:9.5pt;color:var(--soft);font-style:italic;margin-top:1.5mm}ol.blanks{list-style:none;margin:3mm 0 0}ol.blanks li{display:flex;align-items:flex-end;gap:3mm;margin-bottom:4.5mm}ol.blanks li b{flex:0 0 auto;font-size:10.5pt}ol.blanks .rule{flex:1;height:6mm;border-bottom:1px solid var(--rule)}.opt{display:block;margin:1.2mm 0 0 4mm}.srcinline{font-size:8pt;color:var(--soft);font-style:italic;margin-left:2mm}ol.qs li{margin-bottom:3mm}.optlead{font-size:10pt;font-weight:600;margin:2.5mm 0 1.5mm}.fields{display:flex;flex-wrap:wrap;gap:2.5mm;margin:0 0 2mm}.chip{border:1px solid var(--line);border-radius:20mm;padding:1.5mm 4mm;font-size:10pt;background:#FCFCFA}
+.key .mq-q{font-size:9.8pt;font-weight:600;margin:2.2mm 0 .4mm}.key .mq-a{font-size:10pt;margin:0}.key .ar{font-size:9.5pt}
+.dg{margin:3mm 0 4mm}.dg svg{display:block;width:100%;height:auto}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+.principles .pr{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:1.5mm;padding:2.5mm 3.5mm;background:#FCFCFA}
+.principles .pr h4{font-size:10.5pt;margin-bottom:1mm}.principles .pr p{font-size:9.5pt;margin:0}
+</style>
+</head>
+<body data-title="Lecture 12 Booklet — Which medium fits the message?">
+
+<div id="printbar">
+  <span>Print or save as PDF — A4, margins already set. If your browser still adds a date or a file path, switch off &ldquo;Headers and footers&rdquo; in the print dialog.</span>
+  <button type="button" id="printBtn">Print this sheet</button>
+</div>
+<div id="pagesTop"></div><section class="sheet"><div class="brand" id="brand">Programming &amp; Artificial Intelligence</div><h1 id="docTitle">Which medium fits the message?</h1><div class="docsub">Student Booklet &middot; Lecture 12</div><div class="namebox"><div><span>Name</span><i></i></div><div><span>Class</span><i></i></div><div><span>Date</span><i></i></div></div><h2>Before we start &middot; lesson 3-3 and Qureo 34-36</h2><table><tr><th style="width:30%">Word</th><th>Meaning</th></tr><tr><td class="k">HTML / CSS / JavaScript</td><td>structure / appearance / behavior</td></tr><tr><td class="k">Semantic HTML</td><td>tags that say what a part is: header, nav, main, footer</td></tr><tr><td class="k">Responsive design</td><td>one page that fits every screen</td></tr></table><h2>Unit 4 &middot; Web and Media Design</h2><table><tr><th style="width:12%">Lesson</th><th>Title</th></tr><tr><td class="k">4-1</td><td>Types and characteristics of media &mdash; today</td></tr><tr><td class="k">4-2</td><td>Information design and user experience for websites</td></tr><tr><td class="k">4-3</td><td>Methods for evaluating websites</td></tr><tr><td class="k">4-4</td><td>The iterative improvement process for websites</td></tr></table><h2>Why a website at all?</h2><p>TV reaches millions at once, but only one way. Radio can be received almost anywhere, but conveys sound only. A newspaper lasts on paper without the Internet. A website combines text, images and video, updates at any time, and can even respond through forms &mdash; while SNS (social networking services) spreads news the fastest of all.</p><div class="summary"><p><b>Today&#8217;s question.</b> What are the strengths and constraints of different media, and how do you choose the right one for a purpose and audience?</p><p class="ar">إيه نقاط القوة والقيود في الوسائط المختلفة، وإزاي تختار الوسيلة المناسبة لغرض وجمهور معيّنين؟</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 1 &middot; Comparison of the characteristics of different media</h2><div class="dg"><svg viewBox="0 0 900 250" role="img" aria-label="Five media side by side: TV, radio, newspaper, website and SNS, each with the information it conveys and whether it is one-way or two-way">
+  <g font-size="15" text-anchor="middle">
+    <rect x="8" y="10" width="168" height="215" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="92" y="62" font-size="38">&#128250;</text>
+    <text x="92" y="98" font-size="20" font-weight="700" fill="var(--ink)">TV</text>
+    <text x="92" y="130" fill="var(--soft)">video + audio</text>
+    <text x="92" y="186" font-weight="700" fill="var(--gold)">one-way</text>
+    <rect x="188" y="10" width="168" height="215" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="272" y="62" font-size="38">&#128251;</text>
+    <text x="272" y="98" font-size="20" font-weight="700" fill="var(--ink)">Radio</text>
+    <text x="272" y="130" fill="var(--soft)">audio only</text>
+    <text x="272" y="186" font-weight="700" fill="var(--gold)">one-way</text>
+    <rect x="368" y="10" width="168" height="215" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="452" y="62" font-size="38">&#128240;</text>
+    <text x="452" y="98" font-size="20" font-weight="700" fill="var(--ink)">Newspaper</text>
+    <text x="452" y="130" fill="var(--soft)">text + images</text>
+    <text x="452" y="186" font-weight="700" fill="var(--gold)">one-way</text>
+    <rect x="548" y="10" width="168" height="215" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="632" y="62" font-size="38">&#127760;</text>
+    <text x="632" y="98" font-size="20" font-weight="700" fill="var(--ink)">Website</text>
+    <text x="632" y="130" fill="var(--soft)">text + images +</text>
+    <text x="632" y="150" fill="var(--soft)">video + audio</text>
+    <text x="632" y="186" font-weight="700" fill="var(--teal)">one-way, and</text>
+    <text x="632" y="206" font-weight="700" fill="var(--teal)">two-way by forms</text>
+    <rect x="728" y="10" width="168" height="215" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="812" y="62" font-size="38">&#128172;</text>
+    <text x="812" y="98" font-size="20" font-weight="700" fill="var(--ink)">SNS</text>
+    <text x="812" y="130" fill="var(--soft)">text + images +</text>
+    <text x="812" y="150" fill="var(--soft)">video + audio</text>
+    <text x="812" y="186" font-weight="700" fill="var(--teal)">two-way</text>
+    <text x="450" y="246" font-weight="600" fill="var(--ink)">traditional media on the left, digital media on the right</text>
+  </g>
+</svg></div><table><tr><th style="width:15%">Medium</th><th style="width:22%">Information conveyed</th><th>Characteristics</th></tr><tr><td class="k">TV</td><td>Video + audio</td><td>Reaches many people simultaneously. Appeals to sight and hearing. One-way, from sender to receiver.</td></tr><tr><td class="k">Radio</td><td>Audio</td><td>Appeals only to hearing. Can be received almost anywhere and alongside other tasks. One-way.</td></tr><tr><td class="k">Newspaper</td><td>Text + images</td><td>Remains physically as a printed medium. Can be read without an Internet connection. One-way.</td></tr><tr><td class="k">Website</td><td>Text + images + video + audio</td><td>Diverse information can be combined. Can be updated at any time. Basically one-way, but two-way interaction is possible through forms, comments, etc.</td></tr><tr><td class="k">SNS</td><td>Text + images + video + audio</td><td>Highly effective at spreading information rapidly. Users can post and share information. Two-way.</td></tr></table><p class="ar">الكتاب العربي: التلفزيون «عادةً» اتجاه واحد، والراديو بيتسمع وانت ماشي أو بتعمل حاجة تانية حسب التغطية ووسيلة الاستقبال.</p><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>One-way or two-way?</h2><div class="dg"><svg viewBox="0 0 900 240" role="img" aria-label="One-way: a sender sends to many receivers and nothing comes back. Two-way: users can respond and share, so messages go both ways">
+  <defs>
+    <marker id="dirA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"/></marker>
+    <marker id="dirB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+  </defs>
+  <g font-size="15" text-anchor="middle">
+    <rect x="10" y="10" width="420" height="220" rx="16" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+    <text x="220" y="40" font-size="20" font-weight="700" fill="var(--ink)">One-way</text>
+    <text x="80" y="128" font-size="44">&#128250;</text>
+    <text x="80" y="160" font-weight="600" fill="var(--soft)">sender</text>
+    <path class="go" d="M125,115 L300,70" stroke="var(--gold)" stroke-width="3" fill="none" marker-end="url(#dirA)"/>
+    <path class="go" d="M125,120 L300,120" stroke="var(--gold)" stroke-width="3" fill="none" marker-end="url(#dirA)"/>
+    <path class="go" d="M125,125 L300,170" stroke="var(--gold)" stroke-width="3" fill="none" marker-end="url(#dirA)"/>
+    <text x="340" y="80" font-size="30">&#128578;</text>
+    <text x="340" y="130" font-size="30">&#128578;</text>
+    <text x="340" y="180" font-size="30">&#128578;</text>
+    <text x="220" y="215" font-weight="600" fill="var(--gold)">from sender to receiver only</text>
+    <rect x="470" y="10" width="420" height="220" rx="16" fill="#fff" stroke="var(--teal)" stroke-width="2"/>
+    <text x="680" y="40" font-size="20" font-weight="700" fill="var(--ink)">Two-way</text>
+    <text x="540" y="128" font-size="44">&#128172;</text>
+    <text x="540" y="160" font-weight="600" fill="var(--soft)">sender</text>
+    <path class="go" d="M585,100 L760,70" stroke="var(--teal)" stroke-width="3" fill="none" marker-start="url(#dirB)" marker-end="url(#dirB)"/>
+    <path class="go" d="M585,120 L760,120" stroke="var(--teal)" stroke-width="3" fill="none" marker-start="url(#dirB)" marker-end="url(#dirB)"/>
+    <path class="go" d="M585,140 L760,170" stroke="var(--teal)" stroke-width="3" fill="none" marker-start="url(#dirB)" marker-end="url(#dirB)"/>
+    <text x="800" y="80" font-size="30">&#128578;</text>
+    <text x="800" y="130" font-size="30">&#128578;</text>
+    <text x="800" y="180" font-size="30">&#128578;</text>
+    <text x="680" y="215" font-weight="600" fill="var(--teal)">users can respond and share</text>
+  </g>
+</svg></div><div class="term"><h4>one-way</h4><p>From sender to receiver only: TV, radio, a newspaper.</p><p class="ar">اتجاه واحد: من المرسِل للمستقبِل بس.</p></div><div class="term"><h4>two-way</h4><p>Users can respond and share: SNS; a website, through forms and comments.</p><p class="ar">اتجاهين: المستخدمين يقدروا يردّوا ويشاركوا.</p></div><table><tr><th>Clue</th><th style="width:22%">Medium</th></tr><tr><td>Appeals only to hearing; you can listen while doing other tasks</td><td>Radio</td></tr><tr><td>Remains on paper; read it with no Internet</td><td>Newspaper</td></tr><tr><td>Video and sound to many people at the same time</td><td>TV</td></tr><tr><td>Users post and share; news spreads fastest</td><td>SNS</td></tr><tr><td>Mixes text, images and video; updated at any time</td><td>Website</td></tr></table><div class="summary hw"><p><b>Pause &amp; think.</b> To reach the most people at once: TV (or SNS ads). To let them respond to you: SNS, or a website with a form or comments.</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 2 &middot; Strengths and constraints of websites</h2><table><tr><th style="width:6%">#</th><th style="width:24%">Strength</th><th>What it means</th></tr><tr><td>1</td><td class="k">Diverse</td><td>Text, images and video can be combined and presented.</td></tr><tr><td>2</td><td class="k">Updatable</td><td>Information can be updated at any time.</td></tr><tr><td>3</td><td class="k">Global</td><td>Can be accessed from almost anywhere in the world (the Arabic book: wherever there is a suitable network).</td></tr><tr><td>4</td><td class="k">Two-way</td><td>Two-way interaction with users is possible through forms, comments, etc.</td></tr><tr><td>5</td><td class="k">Just a browser</td><td>No dedicated app installation is required (the Arabic book: some web apps can also be installed).</td></tr></table><table><tr><th style="width:6%">#</th><th style="width:24%">Constraint</th><th>What it means</th></tr><tr><td>1</td><td class="k">Needs the Internet</td><td>Normally requires an Internet connection (unless the page is cached). Most functions need a network; some sites offer limited content offline.</td></tr><tr><td>2</td><td class="k">Users must come to it</td><td>Information does not reach users unless they actively access it &mdash; unless the service sends notifications or uses other channels.</td></tr><tr><td>3</td><td class="k">Speed differs</td><td>Display and loading speed may differ with the user&#8217;s device and network.</td></tr></table><table><tr><th>About a website</th><th style="width:36%">Strength or constraint?</th></tr><tr><td>The prices can be changed in a minute</td><td>Strength &mdash; updatable</td></tr><tr><td>Nobody sees the new offer unless they open the site</td><td>Constraint &mdash; users must come to it</td></tr><tr><td>On an old phone with a weak signal, it loads slowly</td><td>Constraint &mdash; speed differs</td></tr><tr><td>Customers can send a question through a form</td><td>Strength &mdash; two-way</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Worked example &middot; true or false?</h2><table><tr><th>Statement</th><th style="width:34%">Answer</th></tr><tr><td>A website can present diverse information such as text, images, and video in combination.</td><td>True &mdash; a strength of websites</td></tr><tr><td>TV is a medium that allows two-way interaction with users.</td><td><b>False</b> &mdash; TV is one-way</td></tr><tr><td>SNS is a medium highly effective at spreading information rapidly.</td><td>True</td></tr><tr><td>A website normally can be viewed even without an Internet connection.</td><td><b>False</b> &mdash; it needs the Internet</td></tr></table><table><tr><th>Looks right, but is false</th><th style="width:40%">Why</th></tr><tr><td>Information automatically reaches users of a website without them accessing it.</td><td>Users must come to the site: a constraint.</td></tr><tr><td>Radio conveys information through video and audio.</td><td>Radio is audio only.</td></tr><tr><td>Newspapers are the fastest way to spread information.</td><td>SNS spreads it fastest.</td></tr><tr><td>One medium is enough for every purpose.</td><td>Choose by purpose and audience; combine media.</td></tr></table><h2>Part 3 &middot; Choosing media according to purpose</h2><table><tr><th style="width:30%">Purpose</th><th style="width:24%">Suitable media</th><th>Reason</th></tr><tr><td class="k">Inform many people at once</td><td>TV, SNS ads</td><td>Wide reach</td></tr><tr><td class="k">Provide detailed information</td><td>Website</td><td>No limit on information volume; viewed at any time</td></tr><tr><td class="k">Deliver directly to specific people</td><td>Email, direct messages</td><td>Delivered individually</td></tr><tr><td class="k">Spread by word of mouth</td><td>SNS</td><td>Users voluntarily share and spread it</td></tr></table><p class="ar">والكتاب العربي بيزوّد: الاختيار بيعتمد كمان على الموارد المتاحة.</p><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Pick the medium</h2><table><tr><th>Situation</th><th style="width:26%">Best fit</th></tr><tr><td>Parents read the full exam timetable, at any time</td><td>Website</td></tr><tr><td>Millions see a new advert tonight, with video</td><td>TV (SNS ads also reach many)</td></tr><tr><td>Customers share a caf&eacute;&#8217;s new offer with friends</td><td>SNS</td></tr><tr><td>Each parent gets their own child&#8217;s grades</td><td>Email / direct message</td></tr><tr><td>A farmer driving a tractor wants the weather news</td><td>Radio</td></tr><tr><td>Grandpa, with no Internet, reads the news at breakfast</td><td>Newspaper</td></tr></table><h2>Media are often combined</h2><div class="dg"><svg viewBox="0 0 900 230" role="img" aria-label="Combining media: a TV advert directs viewers to a website, and the website encourages them to spread the news on SNS">
+  <defs>
+    <marker id="cmbA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+  </defs>
+  <g font-size="15" text-anchor="middle">
+    <rect x="10" y="30" width="230" height="150" rx="16" fill="#fff" stroke="var(--gold)" stroke-width="3"/>
+    <text x="125" y="88" font-size="40">&#128250;</text>
+    <text x="125" y="124" font-size="20" font-weight="700" fill="var(--ink)">TV advert</text>
+    <text x="125" y="154" font-weight="600" fill="var(--gold)">wide reach</text>
+    <rect x="335" y="30" width="230" height="150" rx="16" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="450" y="88" font-size="40">&#127760;</text>
+    <text x="450" y="124" font-size="20" font-weight="700" fill="var(--ink)">Website</text>
+    <text x="450" y="154" font-weight="600" fill="var(--teal)">full detail</text>
+    <rect x="660" y="30" width="230" height="150" rx="16" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+    <text x="775" y="88" font-size="40">&#128172;</text>
+    <text x="775" y="124" font-size="20" font-weight="700" fill="var(--ink)">SNS</text>
+    <text x="775" y="154" font-weight="600" fill="var(--ink)">word of mouth</text>
+    <path class="go" d="M245,105 L328,105" stroke="var(--ink)" stroke-width="3" fill="none" marker-end="url(#cmbA)"/>
+    <path class="go" d="M570,105 L653,105" stroke="var(--ink)" stroke-width="3" fill="none" marker-end="url(#cmbA)"/>
+    <text x="287" y="210" font-weight="600" fill="var(--soft)">directs viewers to</text>
+    <text x="612" y="210" font-weight="600" fill="var(--soft)">encourages sharing on</text>
+  </g>
+</svg></div><p>e.g., a TV commercial directs viewers to a website, and the website encourages spreading the information through SNS.</p><table><tr><th>Purpose</th><th style="width:26%">Medium</th></tr><tr><td>Make detailed information viewable at any time</td><td>Website</td></tr><tr><td>Have users spread information by word of mouth</td><td>SNS</td></tr><tr><td>Inform many people at once with video</td><td>TV</td></tr><tr><td>Send campaign information directly to existing customers</td><td>Email</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><div class="summary"><p><b>Exam-style question &middot; 6 marks.</b> Explain why an organization might use a website, TV, and SNS together rather than only one, to promote a new service. Refer to: reach, depth, and spreading by word of mouth.</p><p class="ar">خطة الإجابة: التلفزيون للانتشار، والموقع للعمق والتفاصيل، والسوشيال للتناقل — وكل وسيلة تعمل اللي هي شاطرة فيه.</p></div><h2>Think as an engineer</h2><div class="summary hw"><p>A public library wants to tell people about a new free reading program. 1 &middot; Survey ten people: where do they notice local announcements? 2 &middot; For a family with no home Internet, a student and the librarian: one benefit and one drawback of a website as the main channel. 3 &middot; Decide: one medium, or combine media by purpose? Two reasons.</p><p class="ar">تلميح: ابدأ بالجمهور اللي أصعب توصله — أنهي وسيلة بتوصله فعلًا مكانه؟</p></div><h2>In a new context</h2><div class="summary hw"><p>A hospital wants to inform patients about new opening hours and let them ask questions. One medium for reaching many people quickly and one that allows two-way interaction, and why each fits.</p></div><h2>Reflect &amp; challenge</h2><div class="summary hw"><p>Which medium do you trust most for important news, and why? Plan the media mix for a school event on a budget that rules out TV &mdash; then name one audience it might still miss.</p></div><h2>Key takeaway &middot; lesson 4-1</h2><div class="summary"><p>No medium is best for everything &mdash; match the medium to the purpose and audience, and combine media so each does what it does best.</p><p class="ar">مفيش وسيلة هي الأحسن في كل حاجة — اختار حسب الغرض والجمهور، واجمع بين الوسائط.</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 4 &middot; On the platform: switch statements (Qureo chapter 37)</h2><p>When one value is compared with many exact values, a long <b>if &hellip; else if</b> chain can be written as a <b>switch</b>. The two programs below print the same thing.</p><div class="fcrow"><div><b>if &hellip; else if</b><div class="code">let light = &quot;yellow&quot;;
+
+if (light === &quot;red&quot;) {
+  console.log(&quot;Stop&quot;);
+} else if (light === &quot;yellow&quot;) {
+  console.log(&quot;Get ready&quot;);
+} else if (light === &quot;green&quot;) {
+  console.log(&quot;Go&quot;);
+} else {
+  console.log(&quot;Broken light!&quot;);
+}</div></div><div><b>switch</b><div class="code">let light = &quot;yellow&quot;;
+
+switch (light) {
+  case &quot;red&quot;:
+    console.log(&quot;Stop&quot;);
+    break;
+  case &quot;yellow&quot;:
+    console.log(&quot;Get ready&quot;);
+    break;
+  case &quot;green&quot;:
+    console.log(&quot;Go&quot;);
+    break;
+  default:
+    console.log(&quot;Broken light!&quot;);
+}</div></div></div><table><tr><th style="width:26%">Word</th><th>It means</th></tr><tr><td class="k">switch (light)</td><td>the value to look at</td></tr><tr><td class="k">case "red":</td><td>one possible value; if it matches, the lines under it run</td></tr><tr><td class="k">break;</td><td>stop here and leave the switch</td></tr><tr><td class="k">default:</td><td>runs when no case matches (like else)</td></tr></table><p>Both print <b>Get ready</b>.</p><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>How switch chooses</h2><div class="dg"><svg viewBox="0 0 900 270" role="img" aria-label="A switch statement compares one value with each case in turn and runs the block of the case that matches; if none matches, it runs default">
+  <defs>
+    <marker id="swA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--soft)"/></marker>
+    <marker id="swB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+  </defs>
+  <g font-size="16" text-anchor="middle">
+    <rect x="330" y="8" width="240" height="52" rx="12" fill="var(--teal)"/>
+    <text x="450" y="41" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">switch (light)</text>
+    <text x="450" y="84" fill="var(--soft)">light is "yellow"</text>
+    <path d="M400,95 L130,150" stroke="var(--soft)" stroke-width="2.5" fill="none" stroke-dasharray="6 6" marker-end="url(#swA)"/>
+    <path class="go" d="M440,95 L350,150" stroke="var(--teal)" stroke-width="4" fill="none" marker-end="url(#swB)"/>
+    <path d="M460,95 L560,150" stroke="var(--soft)" stroke-width="2.5" fill="none" stroke-dasharray="6 6" marker-end="url(#swA)"/>
+    <path d="M500,95 L770,150" stroke="var(--soft)" stroke-width="2.5" fill="none" stroke-dasharray="6 6" marker-end="url(#swA)"/>
+    <rect x="30" y="155" width="200" height="50" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+    <text x="130" y="186" font-family="JetBrains Mono,monospace" fill="var(--soft)">case "red"</text>
+    <rect x="245" y="155" width="210" height="50" rx="10" fill="var(--gold-pale)" stroke="var(--gold)" stroke-width="3"/>
+    <text x="350" y="186" font-family="JetBrains Mono,monospace" font-weight="700" fill="var(--ink)">case "yellow"</text>
+    <rect x="470" y="155" width="200" height="50" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+    <text x="570" y="186" font-family="JetBrains Mono,monospace" fill="var(--soft)">case "green"</text>
+    <rect x="685" y="155" width="185" height="50" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+    <text x="777" y="186" font-family="JetBrains Mono,monospace" fill="var(--soft)">default</text>
+    <text x="350" y="236" font-weight="700" fill="var(--ink)">this block runs, then break</text>
+    <text x="777" y="236" fill="var(--soft)">when nothing matches</text>
+    <text x="130" y="236" fill="var(--soft)">skipped</text>
+    <text x="570" y="236" fill="var(--soft)">skipped</text>
+  </g>
+</svg></div><p>switch compares the value with each case, from the top. The first case that matches runs; <b>break</b> ends the switch; <b>default</b> catches everything else. If light were "blue", it would print <b>Broken light!</b></p><h2>Watch out: forgot the break?</h2><div class="fcrow"><div><div class="code">let button = 1;
+switch (button) {
+  case 1:
+    console.log(&quot;Juice&quot;);
+  case 2:
+    console.log(&quot;Water&quot;);
+    break;
+  default:
+    console.log(&quot;No such button&quot;);
+}</div></div><div><p>It prints <b>Juice</b> and then <b>Water</b>. There is no break after case 1, so the program carries on into the next case&#8217;s lines without checking it. End every case with <b>break</b>.</p><p class="ar">من غير break، الكود بيكمّل في الـ case اللي بعدها.</p></div></div><table><tr><th style="width:50%">switch</th><th>if &hellip; else if</th></tr><tr><td>one value compared with exact values: a colour, a menu button, a day number</td><td>any condition, ranges too: score &gt;= 50, age &lt; 12</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 5 &middot; On the platform: modulo, % (Qureo chapter 38)</h2><div class="dg"><svg viewBox="0 0 900 240" role="img" aria-label="17 candies shared among 5 children: three full rounds of 5, and 2 candies left over, so 17 % 5 is 2">
+  <g font-size="16">
+    <circle cx="80" cy="40" r="19" fill="var(--teal)"/>
+    <circle cx="138" cy="40" r="19" fill="var(--teal)"/>
+    <circle cx="196" cy="40" r="19" fill="var(--teal)"/>
+    <circle cx="254" cy="40" r="19" fill="var(--teal)"/>
+    <circle cx="312" cy="40" r="19" fill="var(--teal)"/>
+    <circle cx="80" cy="92" r="19" fill="var(--teal)"/>
+    <circle cx="138" cy="92" r="19" fill="var(--teal)"/>
+    <circle cx="196" cy="92" r="19" fill="var(--teal)"/>
+    <circle cx="254" cy="92" r="19" fill="var(--teal)"/>
+    <circle cx="312" cy="92" r="19" fill="var(--teal)"/>
+    <circle cx="80" cy="144" r="19" fill="var(--teal)"/>
+    <circle cx="138" cy="144" r="19" fill="var(--teal)"/>
+    <circle cx="196" cy="144" r="19" fill="var(--teal)"/>
+    <circle cx="254" cy="144" r="19" fill="var(--teal)"/>
+    <circle cx="312" cy="144" r="19" fill="var(--teal)"/>
+    <circle cx="80" cy="196" r="19" fill="var(--gold)"/>
+    <circle cx="138" cy="196" r="19" fill="var(--gold)"/>
+    <text x="350" y="46" fill="var(--soft)">round 1: one each</text>
+    <text x="350" y="98" fill="var(--soft)">round 2: one each</text>
+    <text x="350" y="150" fill="var(--soft)">round 3: one each</text>
+    <text x="170" y="202" font-weight="700" fill="var(--gold)">left over: 2</text>
+    <rect x="560" y="40" width="320" height="160" rx="16" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="720" y="84" text-anchor="middle" fill="var(--soft)">17 candies, 5 children</text>
+    <text x="720" y="122" text-anchor="middle" font-weight="700" fill="var(--ink)">3 each, 2 left over</text>
+    <text x="720" y="170" text-anchor="middle" font-size="28" font-family="JetBrains Mono,monospace" font-weight="700" fill="var(--teal)">17 % 5 = 2</text>
+  </g>
+</svg></div><p><b>a % b</b> divides a by b and gives the <b>remainder</b>: what is left over. It is not percent.</p><table><tr><th style="width:22%">Code</th><th>Prints</th></tr><tr><td class="k">17 % 5</td><td>2 &mdash; 5 goes 3 times (15), 2 left</td></tr><tr><td class="k">10 % 3</td><td>1 &mdash; 3 goes 3 times (9), 1 left</td></tr><tr><td class="k">8 % 2</td><td>0 &mdash; nothing left</td></tr><tr><td class="k">3 % 5</td><td>3 &mdash; 5 does not fit, all 3 are left</td></tr></table><h2>Even or odd?</h2><div class="fcrow"><div><div class="code">let n = 7;
+
+if (n % 2 === 0) {
+  console.log(n + &quot; is even&quot;);
+} else {
+  console.log(n + &quot; is odd&quot;);
+}</div></div><div><table><tr><th>n % 2</th><th>So n is</th></tr><tr><td class="k">0</td><td>even: 2, 4, 6, 8&hellip;</td></tr><tr><td class="k">1</td><td>odd: 1, 3, 5, 7&hellip;</td></tr></table><p>It prints <b>7 is odd</b>.</p></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Even or odd, for a whole list</h2><div class="fcrow"><div><div class="code">let numbers = [4, 7, 10, 13];
+for (let n of numbers) {
+  if (n % 2 === 0) {
+    console.log(n + &quot; is even&quot;);
+  } else {
+    console.log(n + &quot; is odd&quot;);
+  }
+}</div></div><div><table><tr><th>n</th><th>n % 2</th><th>Prints</th></tr><tr><td>4</td><td>0</td><td>4 is even</td></tr><tr><td>7</td><td>1</td><td>7 is odd</td></tr><tr><td>10</td><td>0</td><td>10 is even</td></tr><tr><td>13</td><td>1</td><td>13 is odd</td></tr></table></div></div><h2>Every third one, and the last digit</h2><div class="fcrow"><div><div class="code">let students = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+for (let s of students) {
+  if (s % 3 === 0) {
+    console.log(s + &quot; gets a card&quot;);
+  }
+}</div><p>Students 3, 6 and 9 get a card.</p></div><div><table><tr><th>Idea</th><th>Code</th></tr><tr><td>every 3rd one</td><td class="k">s % 3 === 0</td></tr><tr><td>even</td><td class="k">n % 2 === 0</td></tr><tr><td>odd</td><td class="k">n % 2 === 1</td></tr><tr><td>the last digit</td><td class="k">n % 10</td></tr></table></div></div><table><tr><th>Predict</th><th style="width:40%">Answer</th></tr><tr><td>20 % 6</td><td>2 &mdash; 6 goes 3 times (18)</td></tr><tr><td>15 % 5</td><td>0</td></tr><tr><td>4 % 9</td><td>4 &mdash; 9 does not fit into 4</td></tr><tr><td>23 sweets, 4 children</td><td>5 each, 3 left: 23 % 4 is 3</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 6 &middot; Review of chapters 37-38 (Qureo chapter 39)</h2><p>A class duty rota: <b>day % 3</b> can only be 0, 1 or 2, and <b>switch</b> picks whose turn it is.</p><div class="code">let day = 4;
+let turn = day % 3;
+
+switch (turn) {
+  case 0:
+    console.log(&quot;Day &quot; + day + &quot;: Omar cleans the board&quot;);
+    break;
+  case 1:
+    console.log(&quot;Day &quot; + day + &quot;: Mona cleans the board&quot;);
+    break;
+  case 2:
+    console.log(&quot;Day &quot; + day + &quot;: Ali cleans the board&quot;);
+    break;
+}</div><p>Day 4 prints <b>Mona</b> (4 % 3 is 1); day 5, Ali; day 6, Omar; day 7, Mona again.</p><table><tr><th>Quick-fire</th><th style="width:34%">Answer</th></tr><tr><td>The word that ends a case and leaves the switch</td><td>break</td></tr><tr><td>The part that runs when no case matches</td><td>default</td></tr><tr><td>11 % 4</td><td>3</td></tr><tr><td>The condition for &#8220;n is even&#8221;</td><td>n % 2 === 0</td></tr></table><h2>What we learned</h2><div class="summary"><p>TV reaches many at once; radio is sound only; a newspaper needs no Internet &mdash; all one-way. A website is diverse, updatable, global, two-way and needs just a browser, but needs the Internet, users must come to it, and its speed differs. SNS spreads fastest. Choose by purpose and audience, and combine media.</p><p>switch compares one value with each case; break leaves; default catches the rest. a % b is the remainder.</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work</h2><p class="ar">شغل الحصة — نحل دول سوا.</p><div class="ex"><div class="exhead"><span class="exn">1</span><span class="exq">Write ✓ if the statement is true, ✗ if it is false.</span></div><p class="ar">حط ✓ لو الجملة صح، و ✗ لو غلط.</p><div class="src">p.77 — Worked Example (1) A-D</div><table class="tftbl"><tr><th style="width:14%">&#10003; / &#10005;</th><th>Statement</th></tr><tr><td class="blank"></td><td>A website can present diverse information such as text, images, and video in combination.</td></tr><tr><td class="blank"></td><td>TV is a medium that allows two-way interaction with users.</td></tr><tr><td class="blank"></td><td>SNS is a medium highly effective at spreading information rapidly.</td></tr><tr><td class="blank"></td><td>A website normally can be viewed even without an Internet connection.</td></tr></table></div><div class="ex"><div class="exhead"><span class="exn">2</span><span class="exq">Match each purpose with the most suitable medium.</span></div><p class="ar">اربط كل غرض بالوسيلة الأنسب.</p><div class="src">p.77 — Worked Example (2)</div><table class="matchtbl"><tr><th>Description</th><th style="width:18%">Letter</th></tr><tr><td>Make detailed information viewable at any time</td><td class="blank"></td></tr><tr><td>Have users spread information by word of mouth</td><td class="blank"></td></tr><tr><td>Inform many people at once with video</td><td class="blank"></td></tr></table><p class="optlead">Choose from:</p><div class="fields"><span class="chip"><b>A</b> TV</span><span class="chip"><b>B</b> Website</span><span class="chip"><b>C</b> SNS</span></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work</h2><p class="ar">كمّل مع زميلك.</p><div class="ex"><div class="exhead"><span class="exn">3</span><span class="exq">Write the most suitable medium for each situation — A: TV, B: Website, C: SNS, D: Email.</span></div><p class="ar">اكتب الوسيلة الأنسب لكل موقف.</p><div class="src">p.78 — Try 2(2)</div><table class="cattbl"><tr><th style="width:14%">Letter</th><th>Situation</th></tr><tr><td class="blank"></td><td>Make the detailed specifications and usage of a new product available at any time.</td></tr><tr><td class="blank"></td><td>Have users spread information about a new product by word of mouth.</td></tr><tr><td class="blank"></td><td>Deliver video of a new product to many people at once.</td></tr><tr><td class="blank"></td><td>Send campaign information directly to existing customers.</td></tr></table></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work &middot; on the platform</h2><p class="ar">اقرا الكود وجاوب.</p><div class="ex"><div class="exhead"><span class="exn">4</span><span class="exq">Read the code, then answer.</span></div><p class="ar">اقرا الكود وبعدين جاوب.</p><div class="src">Qureo chapter 37 — Switch Statements</div><div class="code">let light = &quot;green&quot;;
+
+switch (light) {
+  case &quot;red&quot;:
+    console.log(&quot;Stop&quot;);
+    break;
+  case &quot;yellow&quot;:
+    console.log(&quot;Get ready&quot;);
+    break;
+  case &quot;green&quot;:
+    console.log(&quot;Go&quot;);
+    break;
+  default:
+    console.log(&quot;Broken light!&quot;);
+}</div><ol class="qs"><li>What does the code print?<div class="rule tight"></div></li><li>What would it print if light were &quot;blue&quot;? Why?<div class="rule tight"></div></li><li>Which word makes the program leave the switch?<div class="rule tight"></div></li><li>If the break under console.log(&quot;Stop&quot;) were deleted and light were &quot;red&quot;, what would it print?<div class="rule tight"></div><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work &middot; on the platform</h2><p class="ar">احسب باقي القسمة.</p><div class="ex"><div class="exhead"><span class="exn">5</span><span class="exq">Work out the remainder.</span></div><p class="ar">احسب باقي القسمة.</p><div class="src">Qureo chapter 38 — Modulo</div><div class="code">console.log(17 % 5);
+console.log(12 % 4);
+console.log(9 % 2);
+console.log(2 % 7);</div><ol class="qs"><li>What does each line of the code print?<div class="rule tight"></div></li><li>26 sweets are shared between 6 children. How many does each get, how many are left over, and which % gives the left over?<div class="rule tight"></div><div class="rule tight"></div></li><li>Write the condition that is true when the number n is even.<div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work &middot; on the platform</h2><p class="ar">اقرا الكود وجاوب.</p><div class="ex"><div class="exhead"><span class="exn">6</span><span class="exq">Read the code, then answer.</span></div><p class="ar">اقرا الكود وبعدين جاوب.</p><div class="src">Qureo chapter 39 — review of chapters 37-38</div><div class="code">let day = 7;
+let turn = day % 3;
+
+switch (turn) {
+  case 0:
+    console.log(&quot;Omar&quot;);
+    break;
+  case 1:
+    console.log(&quot;Mona&quot;);
+    break;
+  case 2:
+    console.log(&quot;Ali&quot;);
+    break;
+}</div><ol class="qs"><li>What is the value of turn when day is 7? What does the code print?<div class="rule tight"></div></li><li>Whose turn is it on day 9? On day 11?<div class="rule tight"></div></li><li>Why does the same name come back every 3 days?<div class="rule tight"></div><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>What to revise</h2><div class="summary"><p>Learn the five media first: what each carries (TV video and audio, radio audio, newspaper text and images, website and SNS all of them) and which are one-way. Then the five strengths and three constraints of websites, and the four purposes: wide reach, detail, direct delivery, word of mouth. On the platform: switch, case, break and default, and the % operator: the remainder, <span style="white-space:nowrap">n % 2 === 0</span> for even.</p><p class="ar">احفظ الوسائط الخمسة: كل واحدة بتنقل إيه، ومين اتجاه واحد. وبعدين نقاط قوة الموقع الخمسة وقيوده التلاتة، والأغراض الأربعة. وعلى المنصة: switch و case و break و default، و % باقي القسمة.</p></div><div class="summary hw"><p><b>The exam is done in class.</b> Your teacher will show the code to scan during the lesson.</p><p class="ar">الامتحان بيتحل في الحصة. المدرّس هيعرض الكود تمسحوه وقتها.</p></div><h2>My notes</h2><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><script>
+/* ============================================================
+   LECTURE CONFIG
+   This is the only block scripts/new_lecture.py rewrites.
+   The QR code and the printed URL both come from it, so a
+   reprinted handout can never point at a stale link.
+   ============================================================ */
+const SITE_BASE     = "https://pgteach.github.io/curriculum";
+const LECTURE_NUM   = 12;
+const LECTURE_TITLE = "Which medium fits the message?";
+const LECTURE_TOPIC = "Programming & Artificial Intelligence";
+/* One knob for this lecture's colour: every teal accent on the page follows
+   it, so lecture 2 does not have to look identical to lecture 1. The quiz is
+   deliberately left on the standard palette, where green and red mean right
+   and wrong and must not drift. */
+const LECTURE_ACCENT = "#245C7A";
+
+const LECTURE = {
+  num:     LECTURE_NUM,
+  label:   "Lecture " + LECTURE_NUM,
+  title:   LECTURE_TITLE,
+  quizUrl: SITE_BASE + "/lecture" + LECTURE_NUM + "/quiz"
+};
+
+
+/* a very light version of the accent, for panel backgrounds */
+function tint(hex, amount){
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  const mix = v => Math.round(v + (255 - v) * amount);
+  return "rgb(" + mix((n >> 16) & 255) + "," + mix((n >> 8) & 255) + "," + mix(n & 255) + ")";
+}
+
+function applyAccent(){
+  const root = document.documentElement.style;
+  root.setProperty('--teal', LECTURE_ACCENT);
+  root.setProperty('--teal-pale', tint(LECTURE_ACCENT, 0.90));
+}
+
+(function(){
+  /* Printing must never depend on anything below this line working. Bound
+     first and unconditionally, because binding it last is exactly what
+     broke it: a getElementById() further down returned null on a page
+     that has no QR panel (the teacher's answer key does not), the .textContent
+     on it threw, and the IIFE stopped three lines before ever reaching the
+     print button -- with no error the user could see, the button just did
+     nothing. */
+  const printBtn = document.getElementById('printBtn');
+  if(printBtn) printBtn.onclick = () => window.print();
+
+  applyAccent();
+  /* The browser names a saved or printed PDF after the title, so every
+     document names itself through data-title on the body element. Without it all
+     of them -- homework, answer key, exam -- saved as "Handout". */
+  const named = (document.body && document.body.getAttribute)
+    ? document.body.getAttribute("data-title") : null;
+  document.title = named || (LECTURE.label + " Handout — " + LECTURE.title + " · PGteach");
+
+  const brand = document.getElementById('brand');
+  if(brand) brand.textContent = LECTURE.label + " · " + LECTURE_TOPIC;
+
+  const docTitle = document.getElementById('docTitle');
+  if(docTitle) docTitle.textContent = LECTURE.title;
+
+  /* Not every page that shares this script prints a QR -- the teacher's
+     answer key has none, on purpose, so this whole block is skipped
+     rather than assumed present. */
+  const quizUrlEl = document.getElementById('quizUrl');
+  if(quizUrlEl) quizUrlEl.textContent = LECTURE.quizUrl.replace(/^https?:\/\//, '');
+
+  /* A printed sheet is unfixable once it is on paper, so the QR is built
+     from the config and its loading is checked before you print. */
+  const qr = document.getElementById('qr');
+  if(qr){
+    qr.alt = "QR code linking to the " + LECTURE.label + " quiz";
+    qr.onerror = () => {
+      const warn = document.getElementById('qrWarn');
+      if(warn) warn.style.display = 'block';
+    };
+    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data="
+           + encodeURIComponent(LECTURE.quizUrl);
+  }
+
+  /* Page numbers are counted, not typed, so adding or removing a sheet
+     needs no renumbering. */
+  const sheets = document.querySelectorAll('.sheet');
+  sheets.forEach((sheet, k) => {
+    const slot = sheet.querySelector('.pageno');
+    if(slot) slot.textContent = "Page " + (k + 1) + " / " + sheets.length;
+  });
+})();
+</script>
+</body>
+</html>
