@@ -43,6 +43,10 @@ lecture4/_teacher/            answer key + CHAPTER 1 EXAM paper + its marking sc
 scripts/build_lecture4.py         booklet, homework, answer key, chapter exam, exam key
 scripts/build_lecture4_slides.py  the deck, from scripts/lecture4_slides_base.html
 scripts/build_lecture4_quiz.py    the quiz (then run protect_answers.py 4)
+
+lecture5/ ... lecture12/          the same four pages and _teacher/, built from scripts/tools/lectureN/
+                              (lecture 12: 51 slides, 33 questions, the largest so far)
+revision/chapter1/, chapter2/   chapter revisions -- not lectures, see below
 _config.yml                   excludes scripts/ from the published site -- see below
 
 dashboard/index.html          teacher dashboard (generated) with exam-code switch
@@ -645,6 +649,47 @@ statement font pushed the VPN slide off the top.
   reaches chapter 34.
 - **Arabic lines that show a tag** use `<span class='mono' dir='ltr'>&lt;tag&gt;</span>`:
   a bare `<header>` inside the text would be parsed as an element.
+
+## Lecture 12 -- lesson 4-1 and Qureo chapters 37-39, Unit 4 begins
+
+- **Lecture 12** is 4-1, Types and Characteristics of Media (English book
+  pp. 75-80), plus Qureo 37 Switch Statements, 38 Modulo and 39 (review of
+  37-38). The biggest lecture so far: 51 slides, a 33-question quiz in six
+  sections, an 18-page booklet, six class exercises and 18 homework
+  exercises, key and model answers. Accent `#245C7A`, title "Which medium
+  fits the message?". It opens Unit 4 (Web and Media Design); it is the
+  first lecture after the two chapter revisions, which do not take a
+  lecture number.
+- **What the Arabic book and the ministry add to 4-1:** TV is "usually"
+  one-way; radio can be heard while moving or doing other tasks, depending
+  on coverage; a website is reached wherever there is a suitable network,
+  and some web apps can be installed; most (not all) of its functions need a
+  network, and users usually have to open it unless the service sends
+  notifications; the choice of medium also depends on the resources you
+  have. The assessment book's 4-1 section is periods 1-2 and forms A-C; its
+  MCQs and essays are in homework exercises 10-16 and in the quiz.
+- **Demos** (`tools/lecture12/script.js`): the media explorer (what each
+  medium carries, which way, whether it needs the Internet), "Pick the
+  medium" (eight situations; a second-best answer such as SNS ads for a TV
+  advert counts as fine), share the candies (the remainder, drawn), the code
+  tracer of lectures 9-10 (three programs), and a **live JavaScript box**.
+- **The live JavaScript box runs the student's code in a Web Worker** made
+  from a Blob: no page, no storage, and `worker.terminate()` after two
+  seconds, so `for (;;) {}` prints "Stopped: it ran too long" instead of
+  freezing the projector. `console.log` is passed in as a parameter of
+  `new Function`, so a syntax error comes back as a line in the console,
+  not an exception. Checked in Chrome over http and from a file:// path.
+- **Qureo 37-39's own text is locked on the platform**, like 34-36. The
+  deck teaches switch (case, break, default, and what happens without
+  break) and % (the remainder, even and odd, every third one, the last
+  digit) with only the JavaScript the class has: let, arrays, for ... of,
+  if ... else, ===. Check against the platform when the account reaches
+  chapter 37; Qureo 46-47 come back to remainder and switch.
+- **Print:** an answer that is a program (it has an indented line) keeps its
+  indentation, in a code font, in the key and the model answers
+  (`anscode()`, a patch in its spec). Arabic notes that hold code wrap it in
+  U+2066 ... U+2069, as lectures 8-10; Arabic slide lines use
+  `<span class='mono' dir='ltr'>`, which no longer breaks across two lines.
 
 ## Chapter revisions -- revision/chapter1 and revision/chapter2
 
