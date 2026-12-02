@@ -768,6 +768,27 @@ Watch for one thing: a correct option that is much longer than the others
 gives itself away. Two of the ministry's correct options were shortened to
 match their distractors.
 
+## The Chapter 3 exam
+
+Printed, like Chapters 1 and 2. The paper is
+`lecture11/_teacher/chapter3-exam.html` (7 pages) and the marking scheme
+`chapter3-exam-key.html` (5 pages); lecture 11 closes Unit 3. It covers
+Unit 3, Web Applications, lessons 3-1 to 3-3, in 70 minutes for 48 marks,
+in the Chapter 2 exam's shape: 24 MCQ (8 per lesson, six of each letter,
+easy to hard) and 6 written answers (2, 3, 3, 4, 6, 6 marks).
+
+**The school book and the ministry's assessment book only** -- the
+teacher's rule for this exam; nothing from the Qureo platform. Every item
+names its book page or its assessment-book period and form. The two
+6-mark questions are the book's own exam-style questions for 3-1 (posting
+a photo on a social app) and 3-3 (the library page).
+
+To rebuild: `python scripts/tools/chapter3_exam_data.py`, then
+`python scripts/build_chapter3_exam.py` (derived from the Chapter 2
+builder). It is listed in `EXAMS` in `release_answers.py`, so the
+dashboard shows it with the other chapter exams and can publish the paper
+(never the marking scheme) once it has been sat.
+
 ## Model answers for students (lectures 2-7)
 
 **Published once released.** `lectureN/answers/` is a public copy, made only
