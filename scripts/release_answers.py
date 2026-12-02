@@ -33,6 +33,7 @@ LIST = ROOT / "scripts" / "answers-released.json"
 EXAMS = {
     1: ("lecture4/_teacher/chapter1-exam.html", "lecture4/chapter1-exam/index.html"),
     2: ("lecture7/_teacher/chapter2-exam.html", "lecture7/chapter2-exam/index.html"),
+    3: ("lecture11/_teacher/chapter3-exam.html", "lecture11/chapter3-exam/index.html"),
 }
 
 
