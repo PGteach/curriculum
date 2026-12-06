@@ -1,0 +1,35 @@
+Build Lecture 13's deck.
+
+    python scripts/build_lecture13_slides.py
+
+Reads the shell (head, CSS, LECTURE CONFIG, script) from
+scripts/lecture13_slides_base.html and writes lecture13/slides/index.html with
+the slide body below, the lightbox, the exam-code gate and the side drawings
+added. Always starts from the base, never from the published deck.
+
+Lesson 4-2, Information Design and User Experience for Websites, the English
+textbook pp. 81-87. Where the Arabic textbook and the ministry's assessment
+book go further, the deck follows them: a persona is built, as far as
+possible, on research or data, and age or occupation go in only when they
+matter to the design; a persona helps the team discuss needs instead of
+personal assumptions, but it is not a required step in every project; a
+wireframe usually uses few visual details; contrast must keep text readable
+and not rely on colour alone; alignment follows the language direction --
+Arabic text starts on the right; the four visual principles do not replace
+usability or accessibility standards; and user-centered design tests the
+solution with users and improves it again and again.
+
+A longer lecture: three Qureo chapters follow the lesson -- 40 const /
+Inequality, 41 While Statements and 42, the comprehension check on 40-41.
+Their own lesson text is locked on the platform; the deck teaches const (a
+value that cannot be given a new one), the comparison signs < > <= >= and
+the inequality operator !==, and the while loop (the condition, the change
+that ends it, and the loop that never ends), in the JavaScript the class
+already knows from Qureo: let, arrays, for ... of, if ... else, switch, %.
+
+Everything but the content is lecture 5's builder, unchanged -- this file was
+derived from it. The Arabic follows the Arabic textbook's lesson 4-2 point by
+point, said in Egyptian Arabic. The demos (fix the page, wireframe to design,
+which principle is it, compare two numbers, the code tracers and the live
+JavaScript box) are this lecture's own; their script is
+tools/lecture13/script.js, added to the page's own script.

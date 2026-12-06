@@ -674,9 +674,9 @@ A(s("",
     eyebrow("1 &#183; Pause &amp; think"),
     h2("Most people, or a reply?", "max-width:22ch"),
     '<ul class="rise check" style="margin-top:.6rem">'
-    '<li class="reveal rv">Which medium would you choose to reach the <b>most people at once</b>? <span class="ans">&#8212; <b>TV</b> (or SNS ads): wide reach, many people at the same time.</span></li>'
-    '<li class="reveal rv">Which would you choose to let people <b>respond to you</b>? <span class="ans">&#8212; <b>SNS</b>, or a <b>website</b> with a form or comments: they are two-way.</span></li>'
-    '<li class="reveal rv">Is a website one-way or two-way? <span class="ans">&#8212; <b>basically one-way</b>, but <b>two-way is possible</b> through forms and comments.</span></li>'
+    '<li class="reveal rv tf-t">Which medium would you choose to reach the <b>most people at once</b>? <span class="ans">&#8212; <b>TV</b> (or SNS ads): wide reach, many people at the same time.</span></li>'
+    '<li class="reveal rv tf-t">Which would you choose to let people <b>respond to you</b>? <span class="ans">&#8212; <b>SNS</b>, or a <b>website</b> with a form or comments: they are two-way.</span></li>'
+    '<li class="reveal rv tf-t">Is a website one-way or two-way? <span class="ans">&#8212; <b>basically one-way</b>, but <b>two-way is possible</b> through forms and comments.</span></li>'
     '<li class="reveal rv tf-t">Radio, TV and newspapers are all one-way. <span class="ans">&#8212; <b>true</b>.</span></li>'
     '</ul>',
     ar("وقّف وفكّر: لو عايز توصل لأكبر عدد في نفس الوقت ← تلفزيون. لو عايز الناس ترد عليك ← سوشيال أو موقع فيه نموذج وتعليقات.")))
@@ -742,7 +742,7 @@ A(s("",
     sub("Choose the one that is <b>NOT</b> an appropriate characteristic of websites:", "max-width:58ch;margin-top:.6rem"),
     '<ul class="rise check" style="margin-top:.6rem">'
     '<li>A &#183; Information can be updated at any time.</li>'
-    '<li class="reveal rv">B &#183; Information automatically reaches users without them actively accessing it. <span class="ans">&#8212; <b>this one</b>: users must come to the site; that is a constraint.</span></li>'
+    '<li class="reveal rv tf-t">B &#183; Information automatically reaches users without them actively accessing it. <span class="ans">&#8212; <b>this one</b>: users must come to the site; that is a constraint.</span></li>'
     '<li>C &#183; Text, images, and video can be combined and presented.</li>'
     '<li>D &#183; Two-way interaction is possible through forms and comments.</li>'
     '</ul>',
@@ -778,7 +778,7 @@ A(s("",
     sub("e.g., a TV commercial directs viewers to a website, and the website encourages them to spread the information through SNS. Each medium does what it does best.",
         "max-width:60ch;margin-top:.3rem"),
     '<ul class="rise check" style="margin-top:.6rem">'
-    '<li class="reveal rv">Why not use only the TV advert? <span class="ans">&#8212; it reaches many people, but it is short and one-way: no room for <b>details</b> and no way to <b>share</b>.</span></li>'
+    '<li class="reveal rv tf-t">Why not use only the TV advert? <span class="ans">&#8212; it reaches many people, but it is short and one-way: no room for <b>details</b> and no way to <b>share</b>.</span></li>'
     '</ul>',
     ar("في الواقع، غالبًا بيستخدموا كذا وسيلة مع بعض: إعلان التلفزيون بيوجّه الناس للموقع، والموقع بيشجّعهم ينشروا على السوشيال.")))
 
@@ -883,7 +883,7 @@ A(s("",
     '<li>It works &#8212; you know it from Qureo&#8217;s conditions chapters.</li>'
     '<li>But <span class="codeline">light ===</span> is written again and again.</li>'
     '<li>Every line asks the <b>same question</b> about the <b>same value</b>: &#8220;is light this?&#8221;</li>'
-    '<li class="reveal rv">What does this code print? <span class="ans">&#8212; <b>Get ready</b>.</span></li>'
+    '<li class="reveal rv tf-t">What does this code print? <span class="ans">&#8212; <b>Get ready</b>.</span></li>'
     '</ul></div></div>',
     ar("الكود ده شغّال، بس بنكتب <span class='mono' dir='ltr'>light ===</span> تاني وتالت. كل سطر بيسأل نفس السؤال عن نفس القيمة. فيه طريقة أنضف: switch.")))
 
@@ -928,8 +928,8 @@ A(s("",
     h2("When nothing matches"),
     codebox('let light = "blue";\n\nswitch (light) {\n  case "red":\n    console.log("Stop");\n    break;\n  case "green":\n    console.log("Go");\n    break;\n  default:\n    console.log("Broken light!");\n}', "font-size:clamp(11px,1.3vw,17px)"),
     '<ul class="rise check" style="margin-top:.4rem">'
-    '<li class="reveal rv">What does it print? <span class="ans">&#8212; <b>Broken light!</b>: "blue" matches no case, so default runs.</span></li>'
-    '<li class="reveal rv">Is <span class="codeline">default</span> like <span class="codeline">else</span>? <span class="ans">&#8212; <b>yes</b>: it is what happens when nothing else matched.</span></li>'
+    '<li class="reveal rv tf-t">What does it print? <span class="ans">&#8212; <b>Broken light!</b>: "blue" matches no case, so default runs.</span></li>'
+    '<li class="reveal rv tf-t">Is <span class="codeline">default</span> like <span class="codeline">else</span>? <span class="ans">&#8212; <b>yes</b>: it is what happens when nothing else matched.</span></li>'
     '</ul>',
     ar("لو القيمة مطابقتش ولا case، default هي اللي تشتغل — زي else بالظبط.")))
 
@@ -964,8 +964,8 @@ A(s("",
     '</ul></div>'
     '</div>',
     '<ul class="rise check" style="margin-top:.6rem">'
-    '<li class="reveal rv">A grade from a score (90 and above: A&#8230;) &#8212; switch or if? <span class="ans">&#8212; <b>if &#8230; else if</b>: it is a range, not an exact value.</span></li>'
-    '<li class="reveal rv">A menu with buttons 1, 2, 3, 4 &#8212; switch or if? <span class="ans">&#8212; <b>switch</b> fits well: one value, exact choices.</span></li>'
+    '<li class="reveal rv tf-t">A grade from a score (90 and above: A&#8230;) &#8212; switch or if? <span class="ans">&#8212; <b>if &#8230; else if</b>: it is a range, not an exact value.</span></li>'
+    '<li class="reveal rv tf-t">A menu with buttons 1, 2, 3, 4 &#8212; switch or if? <span class="ans">&#8212; <b>switch</b> fits well: one value, exact choices.</span></li>'
     '</ul>',
     ar("switch: قيمة واحدة بتتقارن بقيم محددة بالظبط. if: أي شرط، زي <span class='mono' dir='ltr'>score &gt;= 50</span>. الدرجة من المجموع ← if. قايمة زراير 1 و 2 و 3 ← switch.")))
 
@@ -985,9 +985,9 @@ A(s("",
     h2("Predict, then check"),
     codebox('let day = 6;\n\nswitch (day) {\n  case 5:\n    console.log("Friday: no school");\n    break;\n  case 6:\n    console.log("Saturday: Arabic");\n    break;\n  default:\n    console.log("A normal day");\n}', "font-size:clamp(11px,1.25vw,16px)"),
     '<ul class="rise check" style="margin-top:.4rem">'
-    '<li class="reveal rv">What prints? <span class="ans">&#8212; <b>Saturday: Arabic</b>.</span></li>'
-    '<li class="reveal rv">And if <span class="codeline">day = 2</span>? <span class="ans">&#8212; <b>A normal day</b>: default.</span></li>'
-    '<li class="reveal rv">And if the first <span class="codeline">break;</span> is deleted and <span class="codeline">day = 5</span>? <span class="ans">&#8212; two lines: <b>Friday: no school</b>, then <b>Saturday: Arabic</b>.</span></li>'
+    '<li class="reveal rv tf-t">What prints? <span class="ans">&#8212; <b>Saturday: Arabic</b>.</span></li>'
+    '<li class="reveal rv tf-t">And if <span class="codeline">day = 2</span>? <span class="ans">&#8212; <b>A normal day</b>: default.</span></li>'
+    '<li class="reveal rv tf-t">And if the first <span class="codeline">break;</span> is deleted and <span class="codeline">day = 5</span>? <span class="ans">&#8212; two lines: <b>Friday: no school</b>, then <b>Saturday: Arabic</b>.</span></li>'
     '</ul>',
     ar("توقّع الأول، وبعدين دوس وشوف.")))
 
@@ -1031,7 +1031,7 @@ A(s("",
     '<tr><td class="mono">0</td><td><b>even</b>: shares into 2 with nothing left &#8212; 2, 4, 6, 8&#8230;</td></tr>'
     '<tr><td class="mono">1</td><td><b>odd</b>: one is left over &#8212; 1, 3, 5, 7&#8230;</td></tr></table>'
     '<ul class="check" style="margin-top:.6rem">'
-    '<li class="reveal rv">What does the code print? <span class="ans">&#8212; <b>7 is odd</b>: 7 % 2 is 1.</span></li>'
+    '<li class="reveal rv tf-t">What does the code print? <span class="ans">&#8212; <b>7 is odd</b>: 7 % 2 is 1.</span></li>'
     '</ul></div></div>',
     ar("لو <span class='mono' dir='ltr'>n % 2 === 0</span> يبقى الرقم زوجي (بيتقسم على 2 من غير باقي). لو الباقي 1 يبقى فردي.")))
 
@@ -1062,7 +1062,7 @@ A(s("",
     '<div class="rise twocol"><div>'
     + '<div class="code" style="font-size:clamp(11px,1.3vw,17px)">' + hl('let students = [1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nfor (let s of students) {\n  if (s % 3 === 0) {\n    console.log(s + " gets a card");\n  }\n}') + '</div>'
     + '<ul class="check" style="margin-top:.4rem">'
-    '<li class="reveal rv">Which students get a card? <span class="ans">&#8212; <b>3, 6 and 9</b>: their % 3 is 0.</span></li>'
+    '<li class="reveal rv tf-t">Which students get a card? <span class="ans">&#8212; <b>3, 6 and 9</b>: their % 3 is 0.</span></li>'
     '</ul></div><div>'
     '<table><tr><th>Idea</th><th>Code</th></tr>'
     '<tr><td>every 3rd one</td><td class="mono">s % 3 === 0</td></tr>'
@@ -1070,7 +1070,7 @@ A(s("",
     '<tr><td>odd</td><td class="mono">n % 2 === 1</td></tr>'
     '<tr><td>the last digit</td><td class="mono">n % 10</td></tr></table>'
     '<ul class="check" style="margin-top:.6rem">'
-    '<li class="reveal rv"><span class="codeline">2026 % 10</span> is&#8230; <span class="ans">&#8212; <b>6</b>, the last digit.</span></li>'
+    '<li class="reveal rv tf-t"><span class="codeline">2026 % 10</span> is&#8230; <span class="ans">&#8212; <b>6</b>, the last digit.</span></li>'
     '</ul></div></div>',
     ar("<span class='mono' dir='ltr'>s % 3 === 0</span> يعني s بيتقسم على 3 من غير باقي، يعني كل تالت واحد. و <span class='mono' dir='ltr'>n % 10</span> بيدّيك آخر رقم.")))
 
@@ -1089,11 +1089,11 @@ A(s("",
     eyebrow("5 &#183; Your turn"),
     h2("Predict, then check"),
     '<ul class="rise check" style="margin-top:.6rem">'
-    '<li class="reveal rv"><span class="codeline">console.log(20 % 6);</span> <span class="ans">&#8212; <b>2</b>: 6 goes 3 times (18), 2 left.</span></li>'
-    '<li class="reveal rv"><span class="codeline">console.log(15 % 5);</span> <span class="ans">&#8212; <b>0</b>: 15 shares exactly.</span></li>'
-    '<li class="reveal rv"><span class="codeline">console.log(4 % 9);</span> <span class="ans">&#8212; <b>4</b>: 9 does not fit into 4.</span></li>'
-    '<li class="reveal rv">Is 35 even or odd? Which code tells you? <span class="ans">&#8212; <b>odd</b>: <span class="codeline">35 % 2</span> is 1.</span></li>'
-    '<li class="reveal rv">23 sweets, 4 children: how many each, and how many left? <span class="ans">&#8212; <b>5 each, 3 left</b>: 23 % 4 is 3.</span></li>'
+    '<li class="reveal rv tf-t"><span class="codeline">console.log(20 % 6);</span> <span class="ans">&#8212; <b>2</b>: 6 goes 3 times (18), 2 left.</span></li>'
+    '<li class="reveal rv tf-t"><span class="codeline">console.log(15 % 5);</span> <span class="ans">&#8212; <b>0</b>: 15 shares exactly.</span></li>'
+    '<li class="reveal rv tf-t"><span class="codeline">console.log(4 % 9);</span> <span class="ans">&#8212; <b>4</b>: 9 does not fit into 4.</span></li>'
+    '<li class="reveal rv tf-t">Is 35 even or odd? Which code tells you? <span class="ans">&#8212; <b>odd</b>: <span class="codeline">35 % 2</span> is 1.</span></li>'
+    '<li class="reveal rv tf-t">23 sweets, 4 children: how many each, and how many left? <span class="ans">&#8212; <b>5 each, 3 left</b>: 23 % 4 is 3.</span></li>'
     '</ul>',
     ar("توقّع الأول، وبعدين دوس وشوف.")))
 
@@ -1120,12 +1120,12 @@ A(s("",
     eyebrow("6 &#183; Review &#183; your turn"),
     h2("switch and %, quick-fire"),
     '<ul class="rise check" style="margin-top:.6rem">'
-    '<li class="reveal rv">The word that ends a case and leaves the switch&#8230; <span class="ans">&#8212; <b>break</b>.</span></li>'
-    '<li class="reveal rv">The part that runs when no case matches&#8230; <span class="ans">&#8212; <b>default</b>.</span></li>'
-    '<li class="reveal rv">Without break, after its own lines a matching case&#8230; <span class="ans">&#8212; <b>carries on</b> into the next case&#8217;s lines.</span></li>'
-    '<li class="reveal rv"><span class="codeline">11 % 4</span> is&#8230; <span class="ans">&#8212; <b>3</b>.</span></li>'
-    '<li class="reveal rv">The condition for &#8220;n is even&#8221;&#8230; <span class="ans">&#8212; <b class="mono">n % 2 === 0</b>.</span></li>'
-    '<li class="reveal rv">In the rota, day 9 is whose turn? <span class="ans">&#8212; <b>Omar</b>: 9 % 3 is 0.</span></li>'
+    '<li class="reveal rv tf-t">The word that ends a case and leaves the switch&#8230; <span class="ans">&#8212; <b>break</b>.</span></li>'
+    '<li class="reveal rv tf-t">The part that runs when no case matches&#8230; <span class="ans">&#8212; <b>default</b>.</span></li>'
+    '<li class="reveal rv tf-t">Without break, after its own lines a matching case&#8230; <span class="ans">&#8212; <b>carries on</b> into the next case&#8217;s lines.</span></li>'
+    '<li class="reveal rv tf-t"><span class="codeline">11 % 4</span> is&#8230; <span class="ans">&#8212; <b>3</b>.</span></li>'
+    '<li class="reveal rv tf-t">The condition for &#8220;n is even&#8221;&#8230; <span class="ans">&#8212; <b class="mono">n % 2 === 0</b>.</span></li>'
+    '<li class="reveal rv tf-t">In the rota, day 9 is whose turn? <span class="ans">&#8212; <b>Omar</b>: 9 % 3 is 0.</span></li>'
     '</ul>',
     ar("مراجعة سريعة: فكّر في كل سطر الأول، وبعدين دوس عليه.")))
 

@@ -44,8 +44,8 @@ scripts/build_lecture4.py         booklet, homework, answer key, chapter exam, e
 scripts/build_lecture4_slides.py  the deck, from scripts/lecture4_slides_base.html
 scripts/build_lecture4_quiz.py    the quiz (then run protect_answers.py 4)
 
-lecture5/ ... lecture12/          the same four pages and _teacher/, built from scripts/tools/lectureN/
-                              (lecture 12: 51 slides, 33 questions, the largest so far)
+lecture5/ ... lecture13/          the same four pages and _teacher/, built from scripts/tools/lectureN/
+                              (lectures 12 and 13: 51 slides each, 33 and 35 questions, the largest so far)
 revision/chapter1/, chapter2/   chapter revisions -- not lectures, see below
 _config.yml                   excludes scripts/ from the published site -- see below
 
@@ -690,6 +690,50 @@ statement font pushed the VPN slide off the top.
   (`anscode()`, a patch in its spec). Arabic notes that hold code wrap it in
   U+2066 ... U+2069, as lectures 8-10; Arabic slide lines use
   `<span class='mono' dir='ltr'>`, which no longer breaks across two lines.
+
+## Lecture 13 -- lesson 4-2 and Qureo chapters 40-42
+
+- **Lecture 13** is 4-2, Information Design and User Experience for Websites
+  (English book pp. 81-87), plus Qureo 40 const / Inequality, 41 While
+  Statements and 42 (review of 40-41). As big as lecture 12: 51 slides, a
+  35-question quiz in six sections, a 17-page booklet, six class exercises
+  and 18 homework exercises, key and model answers. Accent `#8E2470`, title
+  "Who is this page for?". Seven parts: persona, wireframe, the four
+  principles of design (CRAP), user-centered design; then const and the
+  comparison signs, while, and the review.
+- **What the Arabic book and the ministry add to 4-2:** a persona is built,
+  as far as possible, on research or data; age or occupation go in only when
+  they matter; it helps the team discuss needs instead of assumptions, but
+  it is not a required step in every project. A wireframe usually uses few
+  visual details. Contrast must keep text readable and not rely on colour
+  alone; alignment follows the language direction -- Arabic text starts on
+  the right; the four visual principles do not replace usability or
+  accessibility standards. UCD tests with users and improves again and
+  again. The assessment book's 4-2 section is periods 1-3 and forms A-C; its
+  MCQs and essays are in homework exercises 9-16 and in the quiz.
+- **Demos** (`tools/lecture13/script.js`): "Fix the page" (a messy shop
+  page; each of C, R, A, P switches on one fix -- proximity off lays the
+  books out in far-apart rows with `display: contents`), the same clinic page
+  as a wireframe and then as the final design, "Which principle is it?"
+  (lecture 12's pick game with eight design changes), "Compare two numbers"
+  (a and b, six signs, true or false live), the code tracer and the live
+  JavaScript box.
+- **The live box now also stops after 200 printed lines**, not only after
+  two seconds: a `while` loop that prints forever (the deck's "A loop that
+  never ends") would otherwise flood the page with messages before the
+  timer fires. The worker throws after line 200 and says why.
+- **Qureo 40-42's own text is locked on the platform**, like 34-39. Qureo's
+  "Inequality" is taught both ways it can be meant: the comparison signs
+  `< > <= >=` and the inequality operator `!==`. Check against the platform
+  when the account reaches chapter 40.
+- **Ligatures:** in the body font, `=>` prints as an arrow. Text that names
+  that sign (homework exercise 21, the booklet) avoids writing it; code
+  boxes and slide code have ligatures off.
+- **Revealed answers to open questions are ticked**, not crossed: `li.rv`
+  shows a cross when revealed unless it also has `tf-t`. Lecture 13 adds
+  `tf-t` to every open question (the `QA` class in its slides); lecture 12
+  was fixed the same way, keeping the cross only on its two false
+  statements. Lectures 9-11 still cross a few open questions (2, 4 and 3).
 
 ## Chapter revisions -- revision/chapter1 and revision/chapter2
 
