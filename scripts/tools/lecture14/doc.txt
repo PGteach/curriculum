@@ -1,0 +1,34 @@
+Build Lecture 14's deck.
+
+    python scripts/build_lecture14_slides.py
+
+Reads the shell (head, CSS, LECTURE CONFIG, script) from
+scripts/lecture14_slides_base.html and writes lecture14/slides/index.html with
+the slide body below, the lightbox, the exam-code gate and the side drawings
+added. Always starts from the base, never from the published deck.
+
+Lesson 4-3, Methods for Evaluating Websites, the English textbook pp. 88-94.
+Where the Arabic textbook and the ministry's assessment book go further, the
+deck follows them: qualitative methods use observation, interviews and
+descriptive evidence to understand the experience and its possible causes,
+and one study may combine both kinds; metric names and calculations differ
+between analytics tools; PV counts every view, repeats too, and is not the
+number of people; the bounce rate is defined by each tool, so read the tool's
+definition, and it does not explain a cause on its own; a conversion rate
+must say what it divides by; the three heuristics are examples, used in this
+lesson, of a longer list.
+
+A longer lecture: three Qureo chapters follow the lesson -- 43 CSS (3), 44
+Website creation and 45, the comprehension check on 43-44. Their own lesson
+text is locked on the platform; the deck builds on lecture 11's CSS
+(selector, property, value; colours, padding, border, border-radius) with
+margin and the box model, class and id selectors, width and centring, and
+then a one-page site: header, nav, main, sections and footer, links to parts
+of the page, a list for the menu, and alt text for images.
+
+Everything but the content is lecture 5's builder, unchanged -- this file was
+derived from it. The Arabic follows the Arabic textbook's lesson 4-3 point by
+point, said in Egyptian Arabic. The demos (qualitative or quantitative, read
+the numbers, spot the problem, which heuristic, the box model and the live
+HTML editor) are this lecture's own; their script is tools/lecture14/script.js,
+added to the page's own script.

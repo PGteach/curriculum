@@ -44,8 +44,8 @@ scripts/build_lecture4.py         booklet, homework, answer key, chapter exam, e
 scripts/build_lecture4_slides.py  the deck, from scripts/lecture4_slides_base.html
 scripts/build_lecture4_quiz.py    the quiz (then run protect_answers.py 4)
 
-lecture5/ ... lecture13/          the same four pages and _teacher/, built from scripts/tools/lectureN/
-                              (lectures 12 and 13: 51 slides each, 33 and 35 questions, the largest so far)
+lecture5/ ... lecture14/          the same four pages and _teacher/, built from scripts/tools/lectureN/
+                              (lectures 12-14: 48-51 slides, 33-35 questions, the largest so far)
 revision/chapter1/, chapter2/   chapter revisions -- not lectures, see below
 _config.yml                   excludes scripts/ from the published site -- see below
 
@@ -734,6 +734,52 @@ statement font pushed the VPN slide off the top.
   `tf-t` to every open question (the `QA` class in its slides); lecture 12
   was fixed the same way, keeping the cross only on its two false
   statements. Lectures 9-11 still cross a few open questions (2, 4 and 3).
+
+## Lecture 14 -- lesson 4-3 and Qureo chapters 43-45
+
+- **Lecture 14** is 4-3, Methods for Evaluating Websites (English book pp.
+  88-94), plus Qureo 43 CSS (3), 44 Website creation and 45 (review of
+  43-44). 48 slides, a 33-question quiz in six sections, an 18-page booklet,
+  six class exercises and 18 homework exercises, key and model answers.
+  Accent `#2A4D8F`, title "Is the website working?".
+- **What the Arabic book and the ministry add to 4-3:** qualitative methods
+  use observation, interviews and descriptive evidence to understand the
+  experience and its possible causes, and one study may combine both kinds;
+  metric names and calculations differ between analytics tools; PV counts
+  repeat views and is not the number of people; each tool defines the bounce
+  rate its own way and it does not explain a cause on its own; a CVR must say
+  what it divides by (users or visits); the three heuristics are examples of
+  a longer list. The assessment book's 4-3 section is periods 1-3 and forms
+  A-C; its MCQs and essays are in homework exercises 9-16 and in the quiz.
+- **Sources this time came from the transcript, not Drive:** the Google
+  Drive connector was not available, and the session's saved book texts had
+  been cleared; the earlier Drive reads were still in the session transcript
+  (`~/.claude/projects/.../<session>.jsonl`) and were pulled out of it. The
+  Arabic book and the assessment book come out reversed, line by line, as
+  before.
+- **Demos** (`tools/lecture14/script.js`): two pick games (qualitative or
+  quantitative; which heuristic) -- lecture 12's game, its question and hint
+  now read from data- attributes; "Read the numbers" (ten visits to a
+  bookshop; PV 22, bounce rate 40%, CVR 20%, and "Another day" makes a random
+  day to work out first); "Spot the problem" (a booking form with one fault
+  per heuristic, before and after the fixes; Book and Delete really respond);
+  the box model (padding, border, margin, and the CSS beside it); and lecture
+  11's live HTML editor.
+- **The base page already has a `.stats` class** (a flex row): the numbers
+  demo is `.stx` for that reason. Check a new demo's class names against
+  `lectureN_slides_base.html`.
+- **The live editor's preview gets `<base href="about:srcdoc">`.** Without
+  it the srcdoc frame takes the deck's address, so clicking `<a
+  href="#books">` in the preview loads the whole deck inside the frame. With
+  it the link scrolls inside the preview. Lecture 11's editor does not have
+  the fix yet; its examples have no links, but a student who types one sees
+  the deck appear in the preview.
+- **Qureo 43-45's own text is locked on the platform.** The deck builds on
+  lecture 11's CSS with margin and the box model, class and id selectors,
+  width and `margin: auto`, then a one-page site: header, nav, main, sections,
+  footer, links to `#ids`, a list for the menu, and alt text (tied back to
+  accessibility in 4-2). Check against the platform when the account reaches
+  chapter 43.
 
 ## Chapter revisions -- revision/chapter1 and revision/chapter2
 
