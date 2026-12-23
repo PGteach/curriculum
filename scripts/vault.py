@@ -3,13 +3,16 @@
 """Keep the teacher's files encrypted in the public repo.
 
     python scripts/vault.py seal       # lectureN/_teacher/*  ->  dashboard/vault/  (build_dashboard runs this)
-    python scripts/vault.py open       # restore any missing _teacher file from the vault (a fresh clone)
+    python scripts/vault.py open       # restore any missing _teacher file or answer script from the vault (a fresh clone)
     python scripts/vault.py password   # change the dashboard password from this machine
 
 The repo is public, so lectureN/_teacher/ (answer keys, exams, model answers
 not yet released) is kept out of git. What goes into git is
 dashboard/vault/lectureN/<file>.enc, each file encrypted with AES-GCM under
-one random key -- the same key that encrypts the dashboard page.
+one random key -- the same key that encrypts the dashboard page. The scripts
+that hold answers in plain text (exam data, homework exercises.py, quiz
+builders -- SOURCE_GLOBS below) are gitignored as well and sealed under
+dashboard/vault/src/.
 
 THE KEY AND THE PASSWORD
 The key never changes. dashboard/lock.json holds it wrapped by the
@@ -99,14 +102,36 @@ def vault_path(src):
 TEACHER_GLOBS = ("lecture*/_teacher/*", "revision/chapter*/_teacher/*", "revision/all/_teacher/*")
 VAULT_GLOBS = ("lecture*/*.enc", "revision/chapter*/*.enc", "revision/all/*.enc")
 
+# The scripts that hold answers in plain text are gitignored too (the repo is
+# public): the exam questions, the homework model answers and the quiz
+# builders. They are sealed at dashboard/vault/src/<their path>.enc, so a
+# fresh clone gets them back with `vault.py open`.
+SOURCE_GLOBS = ("scripts/tools/chapter*_exam_data.py", "scripts/tools/*/exercises.py",
+                "scripts/build_*_quiz.py")
+SRC_VAULT = VAULT / "src"
+
+
+def source_vault_path(src):
+    """scripts/tools/lecture9/exercises.py -> dashboard/vault/src/scripts/tools/lecture9/exercises.py.enc"""
+    rel = src.relative_to(ROOT)
+    return SRC_VAULT.joinpath(*rel.parts[:-1]) / (rel.name + ".enc")
+
+
+def sealed_files():
+    """(plain file, vault file) for everything the vault keeps"""
+    for src in sorted(p for g in TEACHER_GLOBS for p in ROOT.glob(g)):
+        yield src, vault_path(src)
+    for src in sorted(p for g in SOURCE_GLOBS for p in ROOT.glob(g)):
+        yield src, source_vault_path(src)
+
 
 def seal(k=None):
     k = k or key()
     changed = 0
-    for src in sorted(p for g in TEACHER_GLOBS for p in ROOT.glob(g)):
+    for src, dst in sealed_files():
         if not src.is_file():
             continue
-        dst, data = vault_path(src), src.read_bytes()
+        data = src.read_bytes()
         if dst.is_file():
             try:
                 if decrypt(k, dst.read_bytes()) == data:
@@ -122,8 +147,11 @@ def seal(k=None):
 def unseal(k=None):
     k = k or key()
     restored = 0
-    for enc in sorted(p for g in VAULT_GLOBS for p in VAULT.glob(g)):
-        src = ROOT / enc.parent.relative_to(VAULT) / "_teacher" / enc.name[:-4]
+    pairs = [(ROOT / enc.parent.relative_to(VAULT) / "_teacher" / enc.name[:-4], enc)
+             for enc in sorted(p for g in VAULT_GLOBS for p in VAULT.glob(g))]
+    pairs += [(ROOT / enc.parent.relative_to(SRC_VAULT) / enc.name[:-4], enc)
+              for enc in sorted(SRC_VAULT.rglob("*.enc"))]
+    for src, enc in pairs:
         if not src.is_file():
             src.parent.mkdir(parents=True, exist_ok=True)
             src.write_bytes(decrypt(k, enc.read_bytes()))

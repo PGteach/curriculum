@@ -1038,7 +1038,8 @@ if it is lost, the next build asks for the password and recovers it.
 
 - `build_dashboard.py` seals any changed `_teacher/` file into the vault, so
   the usual build order still ends with it; commit `dashboard/` afterwards.
-- On a fresh clone, `python scripts/vault.py open` restores `_teacher/`.
+- On a fresh clone, `python scripts/vault.py open` restores `_teacher/` and
+  the gitignored answer scripts (exam data, `exercises.py`, quiz builders).
 - Once open, the page reads `answers-released.json` and shows a switch per
   lecture's model answers and per chapter exam paper (`EXAMS` in
   `release_answers.py`, list key `"exams"`). With the teacher's fine-grained
@@ -1049,8 +1050,9 @@ if it is lost, the next build asks for the password and recovers it.
 - **`git pull` before building anything locally**: the dashboard commits to
   `main` (releases, the password), and `release_answers.py` would otherwise
   put back what it took down.
-- The plaintext `_teacher` files are still in git history before this
-  change; only a history rewrite removes them.
+- The plaintext `_teacher` files that were in git history before the vault
+  were removed by the history rewrite of 2026-12-23 (see "The repository is
+  public").
 
 Each lecture has `_teacher/model-answers.html`. These are for the students,
 not the teacher: full sentences with an Egyptian-Arabic line saying why, and
@@ -1150,12 +1152,34 @@ and every `build_lectureN_quiz.py` / `build_revisionN_quiz.py` (quiz answers
 in plain text, before fingerprinting). Only `_teacher/` folders are really
 private: they are gitignored and reach the dashboard encrypted.
 
-From now on: **a file that holds an exam question or answer is gitignored,
-never committed** (`chapter4_exam_data.py` is the first). Fixing the past is
-the teacher's decision, not done: either make the repository private (Pages
-from a private repository needs a paid GitHub plan), or rewrite the history
-to remove the files (irreversible; every clone must be re-made), or treat the
-Chapter 2 and 3 exams as seen and set new questions.
+**Fixed 2026-12-23 (the teacher chose "all answer files, and erase them from
+history"):**
+
+- **Gitignored now** (`.gitignore`, `SOURCE_GLOBS` in `scripts/vault.py`):
+  `scripts/tools/chapter*_exam_data.py`, `scripts/tools/*/exercises.py` and
+  `scripts/build_*_quiz.py`. They stay on this machine as before, and every
+  build seals them encrypted at `dashboard/vault/src/<their path>.enc`.
+  `python scripts/vault.py open` on a fresh clone writes them back next to
+  the `_teacher/` files. Nothing on CI needs them: CI checks the built pages.
+- **History rewritten** with git-filter-repo: every commit lost those
+  scripts and every plaintext `lecture*/_teacher/` and `revision/*/_teacher/`
+  path (lectures 2-7 had committed answer keys, model answers and the
+  Chapter 1-2 and Unit 1 exams before the vault existed). Kept: the vault's
+  `.enc` files, the released `answers/` and `chapterN-exam/` pages, and
+  the published quiz pages. Then `main` was force-pushed. **Every old clone
+  is stale: re-clone, don't pull.** The pre-rewrite repository is kept as a
+  mirror in `pgteach/backup-before-purge/` on the teacher's PC (outside the
+  repo, never push it).
+- **What the rewrite cannot undo:** anyone who cloned or downloaded the repo
+  before 2026-12-23 still has the old files, and GitHub can keep serving old
+  commits by their SHA from its cache until GitHub Support purges them
+  ("remove cached views" request). The old quiz pages' history also has
+  answers from before fingerprinting. So treat the Chapter 2 and 3 exams as
+  possibly seen. The Chapter 4 exam was never committed in the clear.
+
+The rule stays: **a file that holds an exam question or answer is gitignored,
+never committed** -- add new kinds of answer file to both `.gitignore` and
+`SOURCE_GLOBS`.
 
 ## The dashboard
 

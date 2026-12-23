@@ -23,3 +23,11 @@ revision/*/_teacher/
 # published exam page carries the questions only encrypted. See
 # scripts/build_online_exam.py.
 scripts/tools/chapter4_exam_data.py
+
+# Every other script that holds answers in plain text stays local for the same
+# reason: the exam questions, the homework model answers (exercises.py) and the
+# quiz builders. Their encrypted copies are in dashboard/vault/src/; a fresh
+# clone gets them back with `python scripts/vault.py open`.
+scripts/tools/chapter*_exam_data.py
+scripts/tools/*/exercises.py
+scripts/build_*_quiz.py
