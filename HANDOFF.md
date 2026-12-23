@@ -48,7 +48,7 @@ lecture5/ ... lecture15/          the same four pages and _teacher/, built from 
                               (lectures 12-15: 42-51 slides, 32-35 questions, the largest so far)
 revision/chapter1/ ... chapter4/  chapter revisions -- not lectures, see below
 revision/all/                 one revision for the whole term (chapters 1-4)
-exam/chapter4/                the Chapter 4 exam online (questions encrypted, marked on the sheet)
+exam/chapter4/                the Chapter 4 exam online (questions encrypted, answers handed in as files)
 _config.yml                   excludes scripts/ from the published site -- see below
 
 dashboard/index.html          teacher dashboard (generated) with exam-code switch
@@ -798,8 +798,10 @@ statement font pushed the VPN slide off the top.
   move back and forth in, and Empathize uses observation, questions and
   research; an A/B test fixes its metric and analysis plan beforehand,
   splits users or visits as randomly as possible, and a bundle of changes
-  measures the bundle, not each element. **The assessment book, as read,
-  stops at lesson 4-3** -- there are no assessment-book items for 4-4.
+  measures the bundle, not each element. **The assessment book does cover
+  4-4** (pp. 81-86 of the full PDF: periods 1-3, forms A-C). A cut-short
+  Drive read first made it look as if it stopped at 4-3; its MCQs and essays
+  are now in homework exercises 9-14 and 18, and in the Chapter 4 exam.
 - **Demos** (`tools/lecture15/script.js`): "Run the PDCA loop" (a club's
   event page at 12 sign-ups in 100 visits, goal 20; each round plan one
   change, do it, check the number, keep or undo it -- one change makes it
@@ -948,8 +950,8 @@ and 6, placed so every lesson carries 6 written marks: 4-1 gets 2 + 4, 4-2
 gets 3 + 3, and 4-3 and 4-4 each get the book's own 6-mark exam-style
 question (pp. 91 and 99). Each lesson is worth 12 marks. **The school book
 and the ministry's assessment book only**, nothing from Qureo; every item
-names its source. The assessment book's copy stops at 4-3, so 4-4's items
-are all the book's own. To rebuild: `python
+names its source. 4-4's items are the book's own questions, each also in
+the assessment book's lesson 4-4, and cite both. To rebuild: `python
 scripts/tools/chapter4_exam_data.py`, then `python
 scripts/build_chapter4_exam.py` (derived from the Chapter 3 builder;
 `check()` is adapted to four lessons). It is listed in `EXAMS` in
@@ -959,42 +961,62 @@ answers, so it is gitignored** -- see "The repository is public".
 ## The online Chapter 4 exam
 
 `exam/chapter4/` is the Chapter 4 exam online: the printed exam's 24 MCQ and
-6 written answers, 70 minutes, 48 marks. The teacher chose marking on the
-sheet, and the written answers typed online (marked by hand in the sheet).
-Because the repo is **public**, the page holds the questions only
-encrypted (AES-GCM-256, key from PBKDF2-SHA256 of an 8-character exam code,
-400k iterations, random salt) and no answers of any kind. Build it with
-`python scripts/build_online_exam.py` (`--new-code` for a new code). It
-reads the gitignored `lecture15/_teacher/chapter4-exam.json` and writes the
-gitignored `chapter4-exam-online.json` (code and salt), `ExamKeys.gs` (the
-answer key) and `chapter4-exam-online.html` (the teacher page: the code,
-setup steps and limits, in the dashboard under Chapter exams). It refuses to
-write a page with any question or correct option outside the ciphertext.
+6 written answers, 70 minutes, 48 marks. **It needs no sheet and no setup**
+(the teacher's choice: no time to deploy the Apps Script): each student hands
+in an encrypted answers **file**, and the teacher marks the files on their
+own computer.
 
-The page sends each MCQ answer as option text keyed q1-q24 (the paper's
-numbers) and the written answers as q25-q30, with the quizzes' delivery code
-(read the reply, retry, local queue, beacon). `apps-script.gs` routes
-`kind:"exam"` to `examPost_`, which marks against `EXAM_KEYS` -- defined only
-in the ExamKeys file the teacher pastes into the Apps Script project, never
-committed. The reply never carries the mark. Rows saved before the key is
-pasted say "(no key)" and are fixed by `markAgain()`; `testExamSubmission()`
-checks the setup. **The teacher must paste the new apps-script.gs and
-ExamKeys.gs and deploy a new version before the exam** (the teacher page
-lists the steps).
+The repo is **public**, so the page holds the questions only encrypted
+(AES-GCM-256, key from PBKDF2-SHA256 of an 8-character exam code, 400k
+rounds, random salt), the teacher's public key, and no answers of any kind.
+`python scripts/build_online_exam.py` rebuilds everything from the gitignored
+`lecture15/_teacher/chapter4-exam.json` on every run, keeping the code and the
+key pair unless `--new-code` / `--new-keys` is passed. **Never `--new-keys`
+after the exam has been sat**: files sealed before it could not be opened. It
+writes the public page and, all gitignored in `lecture15/_teacher/`:
+`chapter4-exam-online.json` (the code), `chapter4-exam-private.json` (the
+RSA-OAEP-2048 key pair), `chapter4-exam-marker.html` (the marking page, with
+the private key and the answer key), `chapter4-exam-online.html` (the teacher
+page: code, flow, limits) and `ExamKeys.gs` (sheet mode only). It refuses to
+write a page holding the private key, the code, or any question or correct
+option outside the ciphertext; `scripts/tools/chapter4_exam_data.py` is
+gitignored for the same reason. The dashboard's Chapter exams panel opens the
+teacher page and the marking page from the vault, and links the exam page.
 
-Anti-cheat: the code is shown only at the start; each student's own order of
-questions and options, stable over reloads; a 70-minute clock that survives
-a reload and hands the exam in at the end; full screen where the device
-allows it; a veil whenever the page is hidden, unfocused or out of full
-screen, each exit counted with seconds away, and `MAX_EXITS = 3` hands the
-exam in; copy, cut, paste, right-click, selection, drag, print and shortcuts
-off (paste attempts counted); a name watermark; one attempt per device, and
-same-name rows flagged. A reload is recorded, not counted as an exit.
-Limits: a second phone, a book or a person beside the student; photos of the
-screen (the watermark only shows whose); iPhones have no full-screen mode;
-another browser or a private window starts a new attempt (flagged by name);
-anyone can post a fake row to the endpoint; once a student has the code, the
-questions are in the browser -- the answers never are.
+At hand-in (the button, time-out, or `MAX_EXITS = 3` exits) the page seals the
+record (a fresh AES-GCM key, wrapped with the RSA-OAEP public key), downloads
+`Chapter4-Exam - <name> - <class>.pgexam`, shows an 8-hex receipt, keeps the
+file on the device for "Download my answers again" (also from the locked
+screen), and offers "Send the file…" where the phone can share. Nothing is
+posted.
+
+The marking page works offline (file://) and from the dashboard (which writes
+it into a new tab; tested that way): drop many files at once; each is
+decrypted and its MCQ marked; edited or foreign files are listed as
+unopenable, exact copies skipped, same-name and same-submission-id files
+flagged; a mark box per written answer, kept in localStorage; totals, how
+each exam was taken, Export to Excel (a real .xlsx written in the page), a
+UTF-8-BOM CSV, and Print.
+
+Anti-cheat on the page: the code only at the start; each student's own order
+of questions and options, stable over reloads; a 70-minute clock that
+survives a reload; full screen where the device allows; a veil whenever the
+page is hidden, unfocused or out of full screen, exits counted with seconds
+away, three hand the exam in; copy, cut, paste, right-click, selection, drag,
+print and shortcuts off (paste attempts counted); a name watermark; one
+attempt per device. A reload is recorded as a reload, not an exit.
+
+Limits: a student who does not send the file has no result (collect them in
+the room); second phones, books, neighbours and photos of the screen cannot
+be stopped by any page; iPhones have no full-screen mode; another browser
+starts a fresh attempt (flagged by name); the sealing code is public, so a
+skilled student could forge a file -- say with a cleaner exit record -- though
+never the answers; the receipt identifies each file.
+
+The sheet route stays, off: `RESULTS_MODE = "sheet"`, then `apps-script.gs`
+plus `ExamKeys.gs` pasted into the Apps Script project and a new deployment.
+Tests: the scratchpad's `exam_file_test.py` (Playwright, file flow and
+marker), `exam_test.py` (anti-cheat), `gs_test.js` (the sheet route, node).
 
 ## Model answers for students (lectures 2-7)
 

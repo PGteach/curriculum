@@ -18,7 +18,7 @@ between, and Empathize uses observation, questions and research; an A/B test
 splits users or visits between the versions as randomly as possible, fixes
 its metric and analysis plan beforehand and collects enough data, and a
 bundle of changes measures the bundle, not each element. The ministry's
-assessment book, as read, stops at lesson 4-3.
+assessment book's lesson 4-4 (pp. 81-86) is in the homework.
 
 A longer lecture: three Qureo chapters follow the lesson -- 46 Functions /
 for of / Remainder, 47 switch statement (2) / Negation and 48, the

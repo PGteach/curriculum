@@ -20,7 +20,7 @@ this script is itself unpublished (scripts/ is excluded in _config.yml).
 
 Lesson 4-4, The Iterative Improvement Process for Websites: the English
 textbook pp. 95-101 and the Arabic textbook's lesson 4-4 where it goes
-further (the ministry's assessment book, as read, stops at 4-3). Then Qureo
+further, and the ministry's assessment book for 4-4 (pp. 81-86). Then Qureo
 chapters 46 Functions / for of / Remainder, 47 switch statement (2) /
 Negation and 48 (review of 46-47). Six class exercises (the IN_CLASS patch
 below). Every exercise names its source. An exercise may carry `code`,

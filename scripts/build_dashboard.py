@@ -709,12 +709,14 @@ def main() -> None:
         '<button class="open" type="button" data-open="%s">Chapter %d %s</button>' % (path, ch, what)
         for ch, (src, _) in sorted(EXAMS.items()) if (ROOT / src).is_file()
         for what, path in (("exam", src), ("marking scheme", src.replace("-exam.html", "-exam-key.html"))))
-    # an online exam (exam/chapterN/) has a teacher page with its code and setup
-    # steps beside the paper, sealed in the vault like the rest of _teacher/
+    # an online exam (exam/chapterN/) has a teacher page with its code and
+    # steps, and a marking page that opens the students' answer files, both
+    # sealed in the vault like the rest of _teacher/
     exams += "".join(
         ' <button class="open" type="button" data-open="%s">Chapter %d online exam: code and setup</button>'
+        ' <button class="open" type="button" data-open="%s">Chapter %d online exam: mark the answer files</button>'
         ' <a class="open" href="%s/exam/chapter%d/" target="_blank" rel="noopener">Chapter %d online exam page</a>'
-        % (src.replace("-exam.html", "-exam-online.html"), ch, SITE, ch, ch)
+        % (src.replace("-exam.html", "-exam-online.html"), ch, src.replace("-exam.html", "-exam-marker.html"), ch, SITE, ch, ch)
         for ch, (src, _) in sorted(EXAMS.items())
         if (ROOT / src.replace("-exam.html", "-exam-online.html")).is_file() and (ROOT / "exam" / ("chapter%d" % ch) / "index.html").is_file())
     revs = ('<h2 class="revh">Chapter revisions</h2><p class="revp">Kept apart from the lectures: '

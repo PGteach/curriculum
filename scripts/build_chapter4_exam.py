@@ -15,8 +15,8 @@ paper and hands it out in the room, as with the Chapter 1 exam.
 Unit 4, Web and Media Design, lessons 4-1 to 4-4: the school book and the
 ministry's assessment book only, nothing from the Qureo platform. Every item
 is from the textbook's own questions or the ministry's assessment book, and
-says which; check() refuses an item without one. The assessment book's copy
-stops at lesson 4-3, so 4-4's items are the book's own. The shape is the
+says which; check() refuses an item without one. 4-4's items are the book's
+own, each also in the assessment book's lesson 4-4. The shape is the
 Chapter 3 exam's, spread over four lessons: 24 MCQ (6 per lesson, two at
 each level; six of each letter, no letter three times running, easy to
 hard) and 6 written answers (marks rising: 2, 3, 3, 4, 6, 6), placed so
