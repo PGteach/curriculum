@@ -11,6 +11,11 @@
  *
  * After pasting a new version, run reformatAllTabs() once from the editor to
  * apply the column widths and formatting to tabs that already exist.
+ *
+ * ONLINE EXAMS (see "Online exams" below) are marked here, against EXAM_KEYS.
+ * EXAM_KEYS is defined ONLY in a second file of this project, ExamKeys, which
+ * the teacher pastes in from lecture15/_teacher/ExamKeys.gs. It must never be
+ * committed or published: the repository is public. This file holds no answers.
  */
 
 var SHEET_ID = "1Y3jeo_5e2Q5r7fYEuTr79Pr8dPEtjmp8pVeqTJabXss";
@@ -113,6 +118,7 @@ var TEMPLATE_TAB = "Template";
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d.kind === "exam") return examPost_(d);   // an online exam, not a quiz
     var book = SpreadsheetApp.openById(SHEET_ID);
     var lecture = String(d.lecture || "Unknown lecture").trim();
     var sheet = getSheet_(book, lecture);
@@ -301,8 +307,11 @@ function applyTemplateFormat_(tpl, sheet) {
  * The whole visual treatment for a results tab. Safe to run repeatedly, and
  * safe on a tab that already holds data — it only touches formatting.
  */
-function formatTab_(sheet) {
-  var nCols = COLUMNS.length;
+function formatTab_(sheet, cols) {
+  // cols: the table to format to -- the quiz table unless an exam tab passes its own
+  cols = cols || COLUMNS;
+  var headers = cols.map(function (c) { return c.header; });
+  var nCols = cols.length;
   /* Format the rows in use plus a margin, not all 1000. At 13 columns that
      is ~2.6k cells instead of ~13k, and this runs inside a submission when
      DESIGN_VERSION changes — a student should not wait for a thousand empty
@@ -323,7 +332,7 @@ function formatTab_(sheet) {
 
   // Header
   var head = sheet.getRange(1, 1, 1, nCols);
-  head.setValues([HEADERS])
+  head.setValues([headers])
       .setFontWeight("bold")
       .setFontColor("#ffffff")
       .setBackground(INK)
@@ -335,7 +344,7 @@ function formatTab_(sheet) {
   sheet.setFrozenColumns(3);        // keep time, lecture and name in view
 
   // Per-column width, alignment, wrapping, number format
-  COLUMNS.forEach(function (c, i) {
+  cols.forEach(function (c, i) {
     var col = i + 1;
     sheet.setColumnWidth(col, c.width);
 
@@ -387,6 +396,7 @@ function sortTabs_(book) {
 
 function lectureNum_(name) {
   var m = String(name).match(/(\d+)/);
+  if (m && /Exam$/.test(String(name))) return 10000 + parseInt(m[1], 10);  // exam tabs after the rest
   return m ? parseInt(m[1], 10) : 9999;   // non-lecture tabs sink to the end
 }
 
@@ -454,6 +464,180 @@ function json_(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Online exams                                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * An online chapter exam (exam/chapterN/ on the site) posts
+ *   { kind: "exam", exam: "chapter4", id, name, class, mcq: {q1: "<option text>", ...},
+ *     written: {q25: "<typed answer>", ...}, auto, exits, secondsAway, integrity, ... }
+ *
+ * The page holds no answers. The multiple-choice answers are marked HERE,
+ * against EXAM_KEYS[exam].mcq -- defined only in the ExamKeys file of this
+ * project, pasted by the teacher, never committed. The written answers land
+ * as typed, one column each, for the teacher to mark by hand; the Total
+ * fills in when the teacher enters the written mark.
+ *
+ * The reply says "saved" and nothing more: no mark, no key, ever.
+ * A submission with no key pasted yet is still saved, marked "(no key)", so
+ * nothing is lost; markAgain() re-marks those rows once the key is in.
+ */
+function examColumns_(key) {
+  var cols = [
+    { header: "Submitted at",       width: 150, align: "left" },
+    { header: "Exam",               width: 120, align: "left" },
+    { header: "Name",               width: 200, align: "left" },
+    { header: "Class",              width: 130, align: "left" },
+    { header: "MCQ mark",           width:  80, align: "center" },
+    { header: "MCQ out of",         width:  80, align: "center" },
+    { header: "MCQ wrong or blank", width: 220, align: "left", wrap: true }
+  ];
+  var written = (key && key.written) || [];
+  if (!written.length) for (var i = 25; i <= 30; i++) written.push({ id: "q" + i, marks: "" });
+  written.forEach(function (w) {
+    cols.push({ header: w.id.toUpperCase() + (w.marks ? " (" + w.marks + " marks)" : ""), width: 320, align: "left", wrap: true });
+  });
+  return cols.concat([
+    { header: "Written mark",       width:  90, align: "center" },
+    { header: "Total",              width:  70, align: "center" },
+    { header: "How it was taken",   width: 320, align: "left", wrap: true },
+    { header: "Duplicate?",         width: 140, align: "left", wrap: true },
+    { header: "Submission id",      width: 150, align: "left", text: true },
+    { header: "MCQ answers given",  width: 320, align: "left" }
+  ]);
+}
+
+/** Marks the multiple-choice part. Pure: no sheet, so it can be tested anywhere. */
+function markExam_(key, d) {
+  var given = (d && d.mcq) || {}, got = 0, wrong = [], blank = [];
+  Object.keys(key.mcq).forEach(function (id) {
+    var a = String(given[id] == null ? "" : given[id]).trim();
+    if (!a) blank.push(id.toUpperCase());
+    else if (a === String(key.mcq[id]).trim()) got++;
+    else wrong.push(id.toUpperCase());
+  });
+  var note = [];
+  if (wrong.length) note.push("wrong: " + wrong.join(", "));
+  if (blank.length) note.push("blank: " + blank.join(", "));
+  return { mark: got, outOf: Object.keys(key.mcq).length, wrong: wrong, blank: blank,
+           note: note.length ? note.join("; ") : "all right" };
+}
+
+function examKey_(id) {
+  return (typeof EXAM_KEYS === "object" && EXAM_KEYS && EXAM_KEYS[id]) ? EXAM_KEYS[id] : null;
+}
+
+function colLetter_(n) {
+  var s = "";
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
+function examPost_(d) {
+  var key = examKey_(d.exam);
+  var book = SpreadsheetApp.openById(SHEET_ID);
+  var title = String((key && key.title) || d.lecture || "Exam").trim();
+  var cols = examColumns_(key);
+  var headers = cols.map(function (c) { return c.header; });
+  var sheet = book.getSheetByName(title);
+  if (!sheet) {
+    sheet = book.insertSheet(title);
+    sheet.appendRow(headers);
+    formatTab_(sheet, cols);
+    sortTabs_(book);
+  }
+  var idCol = headers.indexOf("Submission id") + 1;
+
+  // the page retries, and fires a beacon when closing: one student, one row
+  var last = sheet.getLastRow();
+  if (d.id && last > 1) {
+    var ids = sheet.getRange(2, idCol, last - 1, 1).getValues();
+    for (var i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]) === String(d.id)) return json_({ ok: true, duplicate: true, tab: sheet.getName(), row: i + 2 });
+    }
+  }
+
+  // the same name already handed in: flag it, never drop it
+  var dup = "";
+  var norm = function (s) { return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); };
+  if (last > 1) {
+    var names = sheet.getRange(2, headers.indexOf("Name") + 1, last - 1, 1).getValues();
+    for (var j = 0; j < names.length; j++) {
+      if (norm(names[j][0]) && norm(names[j][0]) === norm(d.name)) { dup = "same name as row " + (j + 2); break; }
+    }
+  }
+
+  var m = key ? markExam_(key, d) : null;
+  var written = (key && key.written) ? key.written.map(function (w) { return w.id; })
+                                     : Object.keys(d.written || {}).sort();
+  var given = Object.keys(d.mcq || {}).map(function (id) { return id.toUpperCase() + ": " + (d.mcq[id] || "-"); }).join(" | ");
+  var row = [new Date(), title, d.name || "", d["class"] || "",
+             m ? m.mark : "(no key)", m ? m.outOf : "", m ? m.note : "paste ExamKeys, then run markAgain()"];
+  written.forEach(function (id) { row.push(String((d.written || {})[id] || "")); });
+  while (row.length < headers.indexOf("Written mark")) row.push("");
+  row.push("", "", d.integrity || "", dup, String(d.id || ""), given);
+  sheet.appendRow(row);
+
+  var r = sheet.getLastRow();
+  var mcqCol = colLetter_(headers.indexOf("MCQ mark") + 1), wCol = colLetter_(headers.indexOf("Written mark") + 1);
+  sheet.getRange(r, headers.indexOf("Total") + 1)
+       .setFormula("=IF(" + wCol + r + "=\"\",\"\"," + mcqCol + r + "+" + wCol + r + ")");
+  if (r > 2) {
+    sheet.getRange(r - 1, 1, 1, cols.length).copyTo(sheet.getRange(r, 1, 1, cols.length), { formatOnly: true });
+  }
+  sheet.getRange(r, 1, 1, cols.length).setVerticalAlignment("top");
+  return json_({ ok: true, tab: sheet.getName(), row: r });     // never the mark
+}
+
+/** Run by hand: re-marks rows saved before ExamKeys was pasted ("(no key)"). */
+function markAgain() {
+  var book = SpreadsheetApp.openById(SHEET_ID);
+  if (typeof EXAM_KEYS !== "object" || !EXAM_KEYS) { Logger.log("Paste the ExamKeys file first."); return; }
+  Object.keys(EXAM_KEYS).forEach(function (id) {
+    var key = EXAM_KEYS[id], sheet = book.getSheetByName(key.title);
+    if (!sheet || sheet.getLastRow() < 2) return;
+    var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    var mk = headers.indexOf("MCQ mark"), gv = headers.indexOf("MCQ answers given");
+    var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, headers.length).getValues();
+    var fixed = 0;
+    data.forEach(function (row, i) {
+      if (row[mk] !== "(no key)") return;
+      var mcq = {};
+      String(row[gv] || "").split(" | ").forEach(function (part) {
+        var k = part.indexOf(": ");
+        if (k > 0) { var v = part.slice(k + 2); mcq[part.slice(0, k).toLowerCase()] = v === "-" ? "" : v; }
+      });
+      var m = markExam_(key, { mcq: mcq });
+      sheet.getRange(i + 2, mk + 1, 1, 3).setValues([[m.mark, m.outOf, m.note]]);
+      fixed++;
+    });
+    Logger.log(key.title + ": re-marked " + fixed + " row(s).");
+  });
+}
+
+/** Run by hand after pasting ExamKeys: one TEST row in the exam tab. Delete it after. */
+function testExamSubmission() {
+  var key = examKey_("chapter4");
+  if (!key) { Logger.log("EXAM_KEYS.chapter4 is missing: paste the ExamKeys file first."); return; }
+  var mcq = {}, n = 0;
+  Object.keys(key.mcq).forEach(function (id) {
+    n++;
+    mcq[id] = n === 1 ? "a wrong answer" : (n === 2 ? "" : key.mcq[id]);   // one wrong, one blank
+  });
+  var written = {};
+  key.written.forEach(function (w) { written[w.id] = "Test answer for " + w.id.toUpperCase() + "."; });
+  var out = doPost({ postData: { contents: JSON.stringify({
+    kind: "exam", exam: "chapter4", lecture: key.title, id: "test-" + Date.now(),
+    name: "TEST ROW — delete me", "class": "Test", mcq: mcq, written: written,
+    integrity: "handed in by the student · time used 12:34 · exits 1 (left the page at 3:10) · away 7 s · reloads 0 · paste attempts 0 · full screen: yes"
+  })}});
+  Logger.log(out.getContent());
+  Logger.log("Expected in the sheet: MCQ mark " + (Object.keys(key.mcq).length - 2) + " of " +
+             Object.keys(key.mcq).length + ", 'wrong: Q1; blank: Q2'.");
 }
 
 

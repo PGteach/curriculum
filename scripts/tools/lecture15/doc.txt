@@ -1,0 +1,34 @@
+Build Lecture 15's deck.
+
+    python scripts/build_lecture15_slides.py
+
+Reads the shell (head, CSS, LECTURE CONFIG, script) from
+scripts/lecture15_slides_base.html and writes lecture15/slides/index.html with
+the slide body below, the lightbox, the exam-code gate and the side drawings
+added. Always starts from the base, never from the published deck.
+
+Lesson 4-4, The Iterative Improvement Process for Websites, the English
+textbook pp. 95-101; it closes Unit 4. Where the Arabic textbook goes
+further, the deck follows it: in Act, keep or widen what worked, or change
+the plan; Check compares the result with the baseline and the goal; a change
+may be small or large depending on the goal and the evidence; design
+thinking is a flexible model whose steps you can move back and forth
+between, and Empathize uses observation, questions and research; an A/B test
+splits users or visits between the versions as randomly as possible, fixes
+its metric and analysis plan beforehand and collects enough data, and a
+bundle of changes measures the bundle, not each element. The ministry's
+assessment book, as read, stops at lesson 4-3.
+
+A longer lecture: three Qureo chapters follow the lesson -- 46 Functions /
+for of / Remainder, 47 switch statement (2) / Negation and 48, the
+comprehension check on 46-47. Their own lesson text is locked on the
+platform; the deck brings back functions with return (lecture 9), for ... of
+and % (lecture 12), and switch (lecture 12), and adds cases that share one
+block and the negation operator !.
+
+Everything but the content is lecture 5's builder, unchanged -- this file was
+derived from it. The Arabic follows the Arabic textbook's lesson 4-4 point by
+point, said in Egyptian Arabic. The demos (run the PDCA loop, which PDCA
+step, which design-thinking step, run an A/B test, the code tracer and the
+live JavaScript box) are this lecture's own; their script is
+tools/lecture15/script.js, added to the page's own script.

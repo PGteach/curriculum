@@ -44,9 +44,11 @@ scripts/build_lecture4.py         booklet, homework, answer key, chapter exam, e
 scripts/build_lecture4_slides.py  the deck, from scripts/lecture4_slides_base.html
 scripts/build_lecture4_quiz.py    the quiz (then run protect_answers.py 4)
 
-lecture5/ ... lecture14/          the same four pages and _teacher/, built from scripts/tools/lectureN/
-                              (lectures 12-14: 48-51 slides, 33-35 questions, the largest so far)
-revision/chapter1/, chapter2/   chapter revisions -- not lectures, see below
+lecture5/ ... lecture15/          the same four pages and _teacher/, built from scripts/tools/lectureN/
+                              (lectures 12-15: 42-51 slides, 32-35 questions, the largest so far)
+revision/chapter1/ ... chapter4/  chapter revisions -- not lectures, see below
+revision/all/                 one revision for the whole term (chapters 1-4)
+exam/chapter4/                the Chapter 4 exam online (questions encrypted, marked on the sheet)
 _config.yml                   excludes scripts/ from the published site -- see below
 
 dashboard/index.html          teacher dashboard (generated) with exam-code switch
@@ -781,7 +783,38 @@ statement font pushed the VPN slide off the top.
   accessibility in 4-2). Check against the platform when the account reaches
   chapter 43.
 
-## Chapter revisions -- revision/chapter1 and revision/chapter2
+## Lecture 15 -- lesson 4-4 and Qureo chapters 46-48, Unit 4 complete
+
+- **Lecture 15** is 4-4, The Iterative Improvement Process for Websites
+  (English book pp. 95-101), plus Qureo 46 Functions / for of / Remainder,
+  47 switch statement (2) / Negation and 48 (review of 46-47). 42 slides, a
+  32-question quiz in six sections, a 16-page booklet, six class exercises
+  and 18 homework exercises (one of them a whole-Unit-4 task), key and model
+  answers. Accent `#1B6B5A`, title "What makes a website better?". It closes
+  Unit 4; the Chapter 4 exam lives in its `_teacher/`.
+- **What the Arabic book adds to 4-4:** Check compares with the starting
+  point and the goal; Act keeps or widens what worked, or changes the plan;
+  a change may be small or large; design thinking is a flexible model you
+  move back and forth in, and Empathize uses observation, questions and
+  research; an A/B test fixes its metric and analysis plan beforehand,
+  splits users or visits as randomly as possible, and a bundle of changes
+  measures the bundle, not each element. **The assessment book, as read,
+  stops at lesson 4-3** -- there are no assessment-book items for 4-4.
+- **Demos** (`tools/lecture15/script.js`): "Run the PDCA loop" (a club's
+  event page at 12 sign-ups in 100 visits, goal 20; each round plan one
+  change, do it, check the number, keep or undo it -- one change makes it
+  worse on purpose); "Run an A/B test" (true rates 10% and 13%; with 20
+  visitors each the winner flips, with 1,000 it settles); two pick games
+  (which PDCA step; which design-thinking step); the code tracer; the live
+  JavaScript box.
+- **Qureo 46-48's own text is locked on the platform.** The deck brings back
+  functions with return (lecture 9), for ... of and % (lecture 12) and
+  switch (lecture 12), and adds cases that share one block and the negation
+  operator `!`. Check against the platform when the account reaches 46.
+- **Book text this time** came out of the session transcript again (the
+  Drive connector was not available): the English and Arabic books' 4-4.
+
+## Chapter revisions -- revision/chapter1 ... revision/chapter4
 
 - **Revisions are not lectures.** They first went in as lectures 12 and 13;
   the teacher asked for them to stand apart, so they live at
@@ -810,7 +843,31 @@ statement font pushed the VPN slide off the top.
   A new chapter's shell: `derive_revision.py N "Title" "#accent"`.
 - **Chapter 1** is Unit 1, lessons 1-1 to 1-4, "Ready for Chapter 1?",
   accent `#8A2B2B`. **Chapter 2** is Unit 2, lessons 2-1 to 2-3, "Ready for
-  Chapter 2?", `#36454F`.
+  Chapter 2?", `#36454F`. **Chapter 3** is Unit 3, lessons 3-1 to 3-3,
+  "Ready for Chapter 3?", `#6B4E16` (25 slides, 30 questions). **Chapter 4**
+  is Unit 4, lessons 4-1 to 4-4, "Ready for Chapter 4?", `#4A3F8F` (31
+  slides, 32 questions).
+- **Chapters 3 and 4 are book only, like their exams.** Their quizzes keep
+  only the book sections of lectures 9-11 and 12-14 (an assert refuses a
+  Qureo question). Lesson 4-4's quiz questions and exercises were written
+  from the book, because lecture 15 was being built at the same time; they
+  could be switched to lecture 15's own. Marking points and quick-fire
+  answers tick when revealed; only false traps cross. The printed booklet
+  has no `--wrong` colour variable, so revision diagrams use a literal red.
+- **`sheet_gate.py` writes `gate.html`/`gate.pdf` into the folder it is
+  given**: runs in parallel need separate folders.
+- **Chapters 1-4 Revision** is at `revision/all/`, a revision numbered 0
+  (`units.py`: CLI `ra`, tag `RA`, `PAGE_PATH` `revision/all`,
+  `LECTURE_NUM = 0`), "Ready for the term exam?", accent `#2E5E4E`. Book
+  only, one session: 31 slides (per chapter a divider, the lessons'
+  takeaways, one diagram, 10 flashcards, 5 traps, the chapter's 6-mark
+  question with its points), a 40-question quiz (10 a chapter), a 16-page
+  booklet, 16 homework exercises. Built by
+  `scripts/tools/derive_revision_all.py` (stand-in lecture number 977), then
+  `tools/revisionall/exercises.py`, `build_revisionall_quiz.py`,
+  `protect_answers.py ra` and the two builders. It only picks from the four
+  chapter revisions, so rebuild those first. `test_pages.js`, `vault.py`
+  and the dashboard all know about it.
 - **Nothing in them is new.** `tools/revisionN/data.py` holds, per lesson,
   the book's key takeaway, its key terms (English and Arabic), four exam
   traps and the lesson's exam-style question; `POINTS` at its foot are that
@@ -878,6 +935,66 @@ To rebuild: `python scripts/tools/chapter3_exam_data.py`, then
 builder). It is listed in `EXAMS` in `release_answers.py`, so the
 dashboard shows it with the other chapter exams and can publish the paper
 (never the marking scheme) once it has been sat.
+
+## The Chapter 4 exam
+
+Printed, like Chapters 1 to 3. The paper is
+`lecture15/_teacher/chapter4-exam.html` (7 pages) and the marking scheme
+`chapter4-exam-key.html` (6 pages); lecture 15 closes Unit 4. It covers
+Unit 4, Web and Media Design, lessons 4-1 to 4-4, in 70 minutes for 48
+marks. Section A has 24 MCQ: 6 per lesson, two at each level, six of each
+letter, easy to hard. Section B has 6 written answers worth 2, 3, 3, 4, 6
+and 6, placed so every lesson carries 6 written marks: 4-1 gets 2 + 4, 4-2
+gets 3 + 3, and 4-3 and 4-4 each get the book's own 6-mark exam-style
+question (pp. 91 and 99). Each lesson is worth 12 marks. **The school book
+and the ministry's assessment book only**, nothing from Qureo; every item
+names its source. The assessment book's copy stops at 4-3, so 4-4's items
+are all the book's own. To rebuild: `python
+scripts/tools/chapter4_exam_data.py`, then `python
+scripts/build_chapter4_exam.py` (derived from the Chapter 3 builder;
+`check()` is adapted to four lessons). It is listed in `EXAMS` in
+`release_answers.py`. **`chapter4_exam_data.py` holds the questions and
+answers, so it is gitignored** -- see "The repository is public".
+
+## The online Chapter 4 exam
+
+`exam/chapter4/` is the Chapter 4 exam online: the printed exam's 24 MCQ and
+6 written answers, 70 minutes, 48 marks. The teacher chose marking on the
+sheet, and the written answers typed online (marked by hand in the sheet).
+Because the repo is **public**, the page holds the questions only
+encrypted (AES-GCM-256, key from PBKDF2-SHA256 of an 8-character exam code,
+400k iterations, random salt) and no answers of any kind. Build it with
+`python scripts/build_online_exam.py` (`--new-code` for a new code). It
+reads the gitignored `lecture15/_teacher/chapter4-exam.json` and writes the
+gitignored `chapter4-exam-online.json` (code and salt), `ExamKeys.gs` (the
+answer key) and `chapter4-exam-online.html` (the teacher page: the code,
+setup steps and limits, in the dashboard under Chapter exams). It refuses to
+write a page with any question or correct option outside the ciphertext.
+
+The page sends each MCQ answer as option text keyed q1-q24 (the paper's
+numbers) and the written answers as q25-q30, with the quizzes' delivery code
+(read the reply, retry, local queue, beacon). `apps-script.gs` routes
+`kind:"exam"` to `examPost_`, which marks against `EXAM_KEYS` -- defined only
+in the ExamKeys file the teacher pastes into the Apps Script project, never
+committed. The reply never carries the mark. Rows saved before the key is
+pasted say "(no key)" and are fixed by `markAgain()`; `testExamSubmission()`
+checks the setup. **The teacher must paste the new apps-script.gs and
+ExamKeys.gs and deploy a new version before the exam** (the teacher page
+lists the steps).
+
+Anti-cheat: the code is shown only at the start; each student's own order of
+questions and options, stable over reloads; a 70-minute clock that survives
+a reload and hands the exam in at the end; full screen where the device
+allows it; a veil whenever the page is hidden, unfocused or out of full
+screen, each exit counted with seconds away, and `MAX_EXITS = 3` hands the
+exam in; copy, cut, paste, right-click, selection, drag, print and shortcuts
+off (paste attempts counted); a name watermark; one attempt per device, and
+same-name rows flagged. A reload is recorded, not counted as an exit.
+Limits: a second phone, a book or a person beside the student; photos of the
+screen (the watermark only shows whose); iPhones have no full-screen mode;
+another browser or a private window starts a new attempt (flagged by name);
+anyone can post a fake row to the endpoint; once a student has the code, the
+questions are in the browser -- the answers never are.
 
 ## Model answers for students (lectures 2-7)
 
@@ -997,6 +1114,26 @@ fingerprinting protected nothing. `_config.yml` now excludes `scripts/`;
 verified 404 live, with the site otherwise unchanged. Anything secret must
 live in a `_teacher/` folder or in `scripts/`, never anywhere else, and never
 add `.nojekyll`.
+
+## The repository is public -- scripts/ is NOT secret on GitHub
+
+Found 2026-12-23: `gh repo view PGteach/curriculum` says PUBLIC, and
+`raw.githubusercontent.com/PGteach/curriculum/main/scripts/...` serves every
+committed file. Excluding `scripts/` from Pages hides it from the *site*,
+not from GitHub. So these were readable by anyone who finds the repo:
+`scripts/tools/chapter2_exam_data.py` and `chapter3_exam_data.py` (the
+printed exams' questions and answer letters), every
+`scripts/tools/lectureN/exercises.py` (homework answers and model answers),
+and every `build_lectureN_quiz.py` / `build_revisionN_quiz.py` (quiz answers
+in plain text, before fingerprinting). Only `_teacher/` folders are really
+private: they are gitignored and reach the dashboard encrypted.
+
+From now on: **a file that holds an exam question or answer is gitignored,
+never committed** (`chapter4_exam_data.py` is the first). Fixing the past is
+the teacher's decision, not done: either make the repository private (Pages
+from a private repository needs a paid GitHub plan), or rewrite the history
+to remove the files (irreversible; every clone must be re-made), or treat the
+Chapter 2 and 3 exams as seen and set new questions.
 
 ## The dashboard
 

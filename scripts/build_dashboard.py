@@ -237,9 +237,10 @@ button.toggle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gh p{margin-top:8px}
 .pwin{font:inherit;flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
 .gh input{font:inherit;flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
-button.open{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);
+button.open,a.open{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);
   border-radius:6px;padding:4px 10px;background:var(--paper);color:var(--ink);margin:2px 4px 0 0}
-button.open:hover{border-color:var(--ink-2)}
+a.open{display:inline-block;text-decoration:none}
+button.open:hover,a.open:hover{border-color:var(--ink-2)}
 .cards{display:grid;gap:18px}
 .revh{font-family:"Fraunces",serif;font-size:clamp(22px,3vw,30px);margin:42px 0 4px}
 .revp{color:var(--soft);margin-bottom:16px}
@@ -708,8 +709,16 @@ def main() -> None:
         '<button class="open" type="button" data-open="%s">Chapter %d %s</button>' % (path, ch, what)
         for ch, (src, _) in sorted(EXAMS.items()) if (ROOT / src).is_file()
         for what, path in (("exam", src), ("marking scheme", src.replace("-exam.html", "-exam-key.html"))))
+    # an online exam (exam/chapterN/) has a teacher page with its code and setup
+    # steps beside the paper, sealed in the vault like the rest of _teacher/
+    exams += "".join(
+        ' <button class="open" type="button" data-open="%s">Chapter %d online exam: code and setup</button>'
+        ' <a class="open" href="%s/exam/chapter%d/" target="_blank" rel="noopener">Chapter %d online exam page</a>'
+        % (src.replace("-exam.html", "-exam-online.html"), ch, SITE, ch, ch)
+        for ch, (src, _) in sorted(EXAMS.items())
+        if (ROOT / src.replace("-exam.html", "-exam-online.html")).is_file() and (ROOT / "exam" / ("chapter%d" % ch) / "index.html").is_file())
     revs = ('<h2 class="revh">Chapter revisions</h2><p class="revp">Kept apart from the lectures: '
-            'one revision per chapter, at its own address.</p><div class="cards">\n'
+            'one revision per chapter, and one for the whole term, each at its own address.</p><div class="cards">\n'
             + "\n".join(card(L) for L in revisions) + '\n</div>') if revisions else ""
     html = (PAGE.replace("__CARDS__", "\n".join(card(L) for L in lectures))
                 .replace("__REVISIONS__", revs)

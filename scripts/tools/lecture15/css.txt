@@ -1,0 +1,91 @@
+.statement.def{font-size:clamp(18px,2.15vw,30px); line-height:1.28; max-width:46ch}
+/* code cards, as lecture 8; no ligatures, so === reads as typed */
+.code{display:block; background:var(--ink); color:#E6EDF3; text-align:left; padding:clamp(12px,1.7vw,22px); border-radius:12px; margin:.9rem 0 .4rem; font-family:"JetBrains Mono",monospace; font-size:clamp(13px,1.6vw,21px); line-height:1.6; white-space:pre; overflow-x:auto; max-width:100%}
+.code .k,.tcode .k{color:#FF9D7A} .code .s,.tcode .s{color:#8FE3D6} .code .n,.tcode .n{color:#F7C66B} .code .f,.tcode .f{color:#9DC7FF} .code .c,.tcode .c{color:#7C8B99}
+.code,.tcode,.mono,.codeline,code,.qcode,.jsrun textarea{font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0}
+.codeline{display:inline-block; background:var(--ink); color:#8FE3D6; padding:.25em .6em; border-radius:7px; font-family:"JetBrains Mono",monospace; font-size:.9em}
+.part{font:600 clamp(46px,9vw,120px)/1 Fraunces,serif; color:var(--gold)}
+.twocol{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(14px,2vw,30px); align-items:start; margin-top:.6rem}
+@media(max-width:760px){.twocol{grid-template-columns:1fr}}
+/* the diagrams' moving arrows */
+.slide.on svg .go{stroke-dasharray:10 7; animation:goDash 1.1s linear infinite}
+@keyframes goDash{to{stroke-dashoffset:-34}}
+/* the code tracer, as lectures 9 and 10 */
+.stepper{display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(12px,1.8vw,26px); margin-top:.9rem; align-items:start}
+@media(max-width:760px){.stepper{grid-template-columns:1fr}}
+.tcode{background:var(--ink); color:#E6EDF3; border-radius:12px; padding:clamp(10px,1.3vw,16px); font-family:"JetBrains Mono",monospace; font-size:clamp(12px,1.35vw,17px); line-height:1.6; overflow-x:auto}
+.tcode .ln{display:block; padding:0 .45em; border-radius:6px; white-space:pre; transition:background .25s,box-shadow .25s}
+.tcode .ln.hot{background:rgba(247,198,107,.2); box-shadow:inset 4px 0 0 #F7C66B}
+.tcons{margin-top:.6rem; background:#0B1324; color:#7CE38F; border-radius:10px; padding:.55em .9em; font-family:"JetBrains Mono",monospace; font-size:clamp(12px,1.4vw,18px); min-height:3.6em}
+.tcons .lbl{display:block; color:#7C8B99; font-size:.72em; margin-bottom:.2em}
+.tcons .line{display:block; white-space:pre-wrap; animation:typeIn .5s steps(16) both}
+.tcons .line.err{color:#FF8A80} .tcons .line.dim{color:#7C8B99}
+@keyframes typeIn{from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)}}
+.tlbl{font-size:clamp(12px,1.25vw,16px); font-weight:600; color:var(--soft); margin-bottom:.3rem}
+.boxes{display:flex; gap:.5rem; flex-wrap:wrap}
+.box{display:flex; align-items:center; gap:.35em; font-family:"JetBrains Mono",monospace; font-size:clamp(13px,1.55vw,20px)}
+.box b{min-width:3.2em; text-align:center; border:2px dashed var(--teal); border-radius:10px; padding:.15em .55em; color:var(--teal); background:var(--teal-pale)}
+.box b.pop{animation:revealPop .6s cubic-bezier(.2,.8,.3,1.1) both}
+.tstat{margin-top:.7rem; font-size:clamp(13px,1.45vw,19px); min-height:4.6em; line-height:1.45; color:var(--ink)}
+.tstat .ar{display:block; margin-top:.25em; color:var(--soft); direction:rtl}
+.tbtns{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.5rem}
+.tbtns button{font:inherit; font-size:clamp(13px,1.35vw,17px); font-weight:600; border-radius:9px; padding:.5em 1em; cursor:pointer; background:var(--teal); color:#fff; border:1px solid var(--teal)}
+.tbtns button.alt{background:#fff; color:var(--ink); border-color:var(--line)}
+.tbtns button:disabled{opacity:.4; cursor:default}
+/* rows of choice buttons and the note under a demo, as lecture 11 */
+.lbtns{display:flex; gap:.45rem; flex-wrap:wrap; margin:.5rem 0 .7rem}
+.lbtns button{font:inherit; font-size:clamp(13px,1.35vw,17px); font-weight:600; border-radius:9px; padding:.5em 1em; cursor:pointer; background:#fff; color:var(--ink); border:2px solid var(--line); transition:border-color .2s,background .2s,transform .2s}
+.lbtns button span{margin-right:.35em}
+.lbtns button.on{border-color:var(--teal); background:var(--teal-pale); color:var(--teal)}
+.lnote{margin-top:.7rem; font-size:clamp(13px,1.45vw,19px); min-height:3.2em; line-height:1.45; color:var(--ink)}
+.lnote .ar{display:block; margin-top:.25em; color:var(--soft); direction:rtl}
+/* the pick game (lecture 12) */
+.pick{max-width:900px}
+.pkhead{display:flex; justify-content:space-between; gap:1rem; font-weight:600; color:var(--soft); font-size:clamp(12px,1.3vw,17px)}
+.pkscore{color:var(--teal)}
+.pkq{margin:.5rem 0 .2rem; background:var(--gold-pale); border-radius:12px; padding:clamp(10px,1.4vw,18px)}
+.pkq .en{display:block; font-size:clamp(16px,1.9vw,25px); line-height:1.35; color:var(--ink)}
+.pkq .ar{display:block; margin-top:.3em; color:var(--soft); direction:rtl; font-size:clamp(13px,1.45vw,19px)}
+.pkb button.ok{border-color:#2D7A4B; background:#E3F4E8; color:#1F5C36; transform:scale(1.06)}
+.pkb button.also{border-color:#2D7A4B; border-style:dashed}
+.pkb button.no{border-color:var(--wrong); color:var(--wrong); opacity:.6; animation:pkShake .35s}
+@keyframes pkShake{25%{transform:translateX(-5px)} 75%{transform:translateX(5px)}}
+/* the live JavaScript box */
+.jsrun{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(12px,1.8vw,24px); margin-top:.7rem; align-items:start}
+@media(max-width:760px){.jsrun{grid-template-columns:1fr}}
+.jsrun textarea{width:100%; font-family:"JetBrains Mono",monospace; font-size:clamp(12px,1.35vw,17px); line-height:1.55; background:var(--ink); color:#E6EDF3; border:0; border-radius:12px; padding:.8rem; resize:vertical; tab-size:2}
+.jsrun .jout{margin-top:0; min-height:8em; max-height:min(16em,45vh); overflow-y:auto}
+/* run the PDCA loop */
+.pdca{max-width:980px}
+.pdsteps{display:flex; gap:.4rem; flex-wrap:wrap; margin:.3rem 0 .6rem}
+.pdsteps span{border:2px solid var(--line); border-radius:99px; padding:.2em .9em; font-weight:700; color:var(--soft); font-size:clamp(12px,1.3vw,16px); transition:all .3s}
+.pdsteps span.on{border-color:var(--teal); background:var(--teal); color:#fff; transform:scale(1.06)}
+.pdrow{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(12px,1.8vw,24px); align-items:start}
+@media(max-width:760px){.pdrow{grid-template-columns:1fr}}
+.pdch{flex-direction:column; align-items:stretch; margin:.2rem 0 .4rem}
+.pdch button{text-align:left; font-size:clamp(12px,1.25vw,16px); padding:.4em .8em}
+.pdch button:disabled{opacity:.4; cursor:default; text-decoration:line-through}
+.pdbars{position:relative; background:#fff; border:2px solid var(--line); border-radius:12px; padding:.6rem .7rem; display:grid; gap:.35rem}
+.pdbar{display:grid; grid-template-columns:5.2em minmax(0,1fr) 6.5em; align-items:center; gap:.4rem; font-size:clamp(12px,1.25vw,16px)}
+.pdl{color:var(--soft); font-weight:600}
+.pdt{position:relative; height:1.15em; background:#F3F4F6; border-radius:6px}
+.pdt::after{content:""; position:absolute; top:-3px; bottom:-3px; left:var(--goal); border-left:2px dashed var(--gold)}
+.pdb{display:block; height:100%; border-radius:6px; background:var(--teal); animation:pdGrow .6s ease-out both}
+.pdbar.hit .pdb{background:#2D7A4B}
+.pdbar.undone .pdb{background:#C9CED6}
+.pdbar b{font-family:"JetBrains Mono",monospace; color:var(--ink)}
+.pdbar.undone b{color:var(--soft); font-weight:400}
+@keyframes pdGrow{from{transform:scaleX(0); transform-origin:left} to{transform:scaleX(1); transform-origin:left}}
+/* run an A/B test */
+.abt{max-width:900px}
+.abrows{background:#fff; border:2px solid var(--line); border-radius:12px; padding:.5rem .7rem; display:grid; gap:.25rem; min-height:6em}
+.abh,.abr{display:grid; grid-template-columns:1fr 1.2fr 1.2fr .8fr; gap:.5rem; align-items:center; font-size:clamp(12px,1.35vw,17px)}
+.abh{font-weight:700; color:var(--soft); border-bottom:1px solid var(--line); padding-bottom:.2rem}
+.abr{animation:revealPop .45s cubic-bezier(.2,.8,.3,1.1) both; font-family:"JetBrains Mono",monospace; border-radius:6px; padding:.1rem .2rem}
+.abr span:last-child{font-family:Inter,sans-serif; font-weight:700}
+.abr.wA span:last-child{color:#C0392B}
+.abr.wB span:last-child{color:#2E6FB8}
+.abr:first-of-type{background:var(--gold-pale)}
+/* a run of code inside an Arabic line never breaks across two lines */
+.ar .mono,.ar [dir="ltr"]{white-space:nowrap}
+@media print{.lbtns,.tbtns{display:none}}

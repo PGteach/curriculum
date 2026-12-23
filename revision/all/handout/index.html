@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapters 1-4 Revision Booklet — Ready for the term exam?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233F;
+  --ink-2:#31405F;
+  --soft:#5B6472;
+  --teal:#0E7C7B;
+  --teal-pale:#EFF6F5;
+  --gold:#C9963B;
+  --gold-pale:#FAF1DF;
+  --line:#D8DDE4;
+  --rule:#C3CAD4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:#8A9099;
+  line-height:1.5;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.ar{
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
+  direction:rtl; unicode-bidi:isolate;
+  font-size:10.5pt; line-height:1.85; color:var(--ink-2);
+}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- one A4 page per .sheet ---------- */
+.sheet{
+  width:210mm; min-height:297mm;
+  padding:16mm 15mm 12mm;
+  background:#fff;
+  margin:0 auto 8mm;
+  display:flex; flex-direction:column;
+  box-shadow:0 2px 14px rgba(0,0,0,.28);
+}
+.sheet > .foot{margin-top:auto}
+.foot{
+  border-top:1px solid var(--line);
+  padding-top:3mm; margin-top:6mm;
+  display:flex; justify-content:space-between;
+  font-size:8.5pt; color:var(--soft);
+}
+
+/* ---------- type ---------- */
+.brand{
+  font-size:8.5pt; font-weight:600; color:var(--teal);
+  letter-spacing:.04em; text-transform:uppercase;
+  border-bottom:2px solid var(--ink); padding-bottom:2.5mm; margin-bottom:6mm;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:23pt; line-height:1.15; letter-spacing:-.01em; margin-bottom:2mm;
+}
+.docsub{font-size:11pt; color:var(--soft); margin-bottom:7mm}
+h2{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:14pt; margin:7mm 0 3mm;
+  padding-bottom:1.5mm; border-bottom:1px solid var(--line);
+}
+.sheet > h2:first-of-type{margin-top:0}
+h3{font-size:11pt; font-weight:600; margin:5mm 0 1.5mm}
+p{font-size:10.5pt; margin-bottom:2.5mm}
+p.lead{font-size:11pt; color:var(--ink-2)}
+b,strong{font-weight:600}
+
+/* ---------- stages ---------- */
+.stages{display:flex; gap:4mm; margin:4mm 0 3mm}
+.stage{
+  flex:1; border:1px solid var(--line); border-radius:2mm;
+  padding:4mm; background:#FCFCFA;
+}
+.stage .n{
+  width:7mm; height:7mm; border-radius:50%;
+  background:var(--teal); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9pt; font-weight:600; margin-bottom:2.5mm;
+}
+.stage h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.stage p{font-size:9.5pt; color:var(--soft); margin:0}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:3mm 0; font-size:9.5pt}
+th,td{border:1px solid var(--line); padding:2.2mm 2.6mm; text-align:left; vertical-align:top}
+th{background:var(--teal-pale); color:var(--teal); font-weight:600; font-size:9pt}
+td.k{width:30%; font-weight:600}
+
+/* ---------- term list ---------- */
+.term{
+  border-left:3px solid var(--gold); padding:0 0 0 4mm; margin-bottom:4mm;
+}
+.term h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.term p{font-size:10pt; margin-bottom:1.5mm}
+
+/* ---------- fields ---------- */
+.fields{display:flex; flex-wrap:wrap; gap:2.5mm; margin:4mm 0}
+.chip{
+  border:1px solid var(--line); border-radius:20mm;
+  padding:2mm 5mm; font-size:10pt; font-weight:500; background:#FCFCFA;
+}
+
+/* ---------- write-in areas ---------- */
+.write{margin:3mm 0 5mm}
+.write .label{font-size:10pt; font-weight:600; margin-bottom:1.5mm}
+.rule{border-bottom:1px solid var(--rule); height:8mm}
+.rule.tight{height:7mm}
+ol.qs{margin:3mm 0 0 6mm; font-size:10.5pt}
+ol.qs li{margin-bottom:2mm}
+ol.qs .rule{margin-top:1.5mm}
+
+/* ---------- summary + QR ---------- */
+.summary{
+  background:var(--gold-pale); border-radius:2mm;
+  padding:5mm; margin-bottom:5mm;
+}
+.summary p{font-size:10.5pt; margin-bottom:2mm}
+.qrbox{
+  display:flex; gap:6mm; align-items:flex-start;
+  border:1px solid var(--line); border-radius:2mm;
+  padding:5mm; background:#FCFCFA;
+}
+.qrbox img{width:34mm; height:34mm; background:#fff}
+.qrbox .txt{flex:1}
+.qrbox h3{margin-top:0}
+.qrurl{
+  font-family:"JetBrains Mono",monospace; font-size:9.5pt;
+  color:var(--teal); font-weight:600; word-break:break-all; margin-top:2mm;
+}
+#qrWarn{
+  display:none; margin-top:2mm; padding:2mm 3mm;
+  background:#FBF0EE; border-left:3px solid #9C3B2E;
+  font-size:9pt; color:#9C3B2E; font-weight:600;
+}
+
+/* ---------- screen-only helper ---------- */
+#printbar{
+  position:fixed; top:0; left:0; right:0; z-index:10;
+  background:var(--ink); color:#fff;
+  padding:8px 16px; font-size:13px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+}
+#printbar button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--gold); color:#1c1200; border:0;
+  border-radius:6px; padding:6px 14px;
+}
+#pagesTop{height:44px}
+
+@media print{
+  body{background:#fff}
+  #printbar,#pagesTop{display:none}
+  .sheet{
+    margin:0; box-shadow:none; width:auto;
+    /* keep full page height in print too, or margin-top:auto has nothing to
+       push the footer against and it rides up under the last paragraph.
+       296 not 297: a hair of slack stops rounding spilling a blank page. */
+    min-height:296mm;
+    /* the page margin is 0 so Chrome cannot print its own header and
+       footer; the sheet pads itself instead */
+    padding:16mm 15mm 12mm; page-break-after:always;
+  }
+  .sheet:last-child{page-break-after:auto}
+  h2,h3{break-after:avoid}
+  table,.stages,.qrbox,.term{break-inside:avoid}
+}
+@page{size:A4; margin:0}
+
+.tdar{font-size:9pt;color:var(--soft);margin-top:.6mm}
+.namebox{display:flex;gap:5mm;margin:0 0 6mm}.namebox>div{flex:1;display:flex;align-items:flex-end;gap:2mm}.namebox span{font-size:9pt;color:var(--soft);font-weight:600}.namebox i{flex:1;border-bottom:1px solid var(--rule);height:6mm}.ex{margin:0 0 5mm;break-inside:avoid}.exhead{display:flex;gap:3mm;align-items:baseline;margin-bottom:1.5mm}.exn{flex:0 0 auto;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--teal);color:#fff;font-size:9pt;font-weight:600;display:flex;align-items:center;justify-content:center}.exq{font-size:10.5pt;font-weight:600}.src{font-size:8pt;color:var(--soft);font-style:italic;margin:0 0 1.5mm 9.5mm}.passage{font-size:10pt;line-height:1.8;background:#FCFCFA;border:1px solid var(--line);padding:3mm}.marks{font-size:9pt;font-weight:600;color:var(--gold);margin:2mm 0}.key{margin-left:9.5mm;font-size:10pt}.teacherwarn{background:#FBF0EE;border-left:3px solid #9C3B2E;padding:3mm}.summary.hw{background:var(--teal-pale)}.keygroup{font-size:9.5pt;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:5mm 0 2mm}.key ul{margin-left:4mm}.key li{margin-bottom:1mm}.key .note{font-size:9.5pt;color:var(--soft);font-style:italic;margin-top:1.5mm}ol.blanks{list-style:none;margin:3mm 0 0}ol.blanks li{display:flex;align-items:flex-end;gap:3mm;margin-bottom:4.5mm}ol.blanks li b{flex:0 0 auto;font-size:10.5pt}ol.blanks .rule{flex:1;height:6mm;border-bottom:1px solid var(--rule)}.opt{display:block;margin:1.2mm 0 0 4mm}.srcinline{font-size:8pt;color:var(--soft);font-style:italic;margin-left:2mm}ol.qs li{margin-bottom:3mm}.optlead{font-size:10pt;font-weight:600;margin:2.5mm 0 1.5mm}.fields{display:flex;flex-wrap:wrap;gap:2.5mm;margin:0 0 2mm}.chip{border:1px solid var(--line);border-radius:20mm;padding:1.5mm 4mm;font-size:10pt;background:#FCFCFA}
+.key .mq-q{font-size:9.8pt;font-weight:600;margin:2.2mm 0 .4mm}.key .mq-a{font-size:10pt;margin:0}.key .ar{font-size:9.5pt}
+.dg{margin:3mm 0 4mm}.dg svg{display:block;width:100%;height:auto}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+.principles .pr{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:1.5mm;padding:2.5mm 3.5mm;background:#FCFCFA}
+.principles .pr h4{font-size:10.5pt;margin-bottom:1mm}.principles .pr p{font-size:9.5pt;margin:0}
+</style>
+</head>
+<body data-title="Chapters 1-4 Revision Booklet — Ready for the term exam?">
+
+<div id="printbar">
+  <span>Print or save as PDF — A4, margins already set. If your browser still adds a date or a file path, switch off &ldquo;Headers and footers&rdquo; in the print dialog.</span>
+  <button type="button" id="printBtn">Print this sheet</button>
+</div>
+<div id="pagesTop"></div><section class="sheet"><div class="brand" id="brand">Programming &amp; Artificial Intelligence</div><h1 id="docTitle">Ready for the term exam?</h1><div class="docsub">Revision Booklet &middot; Chapters 1-4 Revision</div><div class="namebox"><div><span>Name</span><i></i></div><div><span>Class</span><i></i></div><div><span>Date</span><i></i></div></div><h2>How to use this booklet</h2><p>Three pages for each chapter. Read the takeaways and explain the picture; cover the meaning of each key term and say it before you look; decide each trap true or false before you read the answer; and plan the exam question before you read its points. Then try the homework: one chapter at a time.</p><p class="ar">تلات صفحات لكل فصل. اقرا الأفكار الأساسية واشرح الرسمة، وغطّي عمود المعاني وقول التعريف قبل ما تبص، وقرّر صح ولا غلط قبل ما تقرا الإجابة، وخطّط سؤال الامتحان قبل ما تقرا النقط.</p><h2>The term at a glance</h2><table><tr><th style="width:24%">Chapter</th><th>Lessons</th></tr><tr><td class="k">1 &middot; Information Technology and Society</td><td>1-1 Development of Information Technology and Social Transformation<br>1-2 How AI Works<br>1-3 AI in Daily Life and Industry<br>1-4 Ethical Issues with AI</td></tr><tr><td class="k">2 &middot; Cybersecurity</td><td>2-1 Cryptographic Technologies and Authentication<br>2-2 Network Security Design<br>2-3 Incident Response and Risk Management</td></tr><tr><td class="k">3 &middot; Web Applications</td><td>3-1 The Overall Structure of Web Applications<br>3-2 Web Application Communication Methods<br>3-3 Fundamentals of Frontend Technology</td></tr><tr><td class="k">4 &middot; Web and Media Design</td><td>4-1 Types and Characteristics of Media<br>4-2 Information Design and User Experience for Websites<br>4-3 Methods for Evaluating Websites<br>4-4 The Iterative Improvement Process for Websites</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 1 &middot; Information Technology and Society</h2><table><tr><th style="width:10%">Lesson</th><th>Remember</th></tr><tr><td class="k">1-1</td><td>Information technology developed in stages — computers, the Internet, smartphones, and cloud computing. At each stage it introduced a new technology or service and also changed how society communicates, works, learns, and pays.<div class="ar tdar">تكنولوجيا المعلومات اتطورت على مراحل: الكمبيوتر، والإنترنت، والموبايل الذكي، والحوسبة السحابية — وكل مرحلة غيّرت طريقة تواصلنا وشغلنا وتعليمنا ودفعنا.</div></td></tr><tr><td class="k">1-2</td><td>AI is the broad field; machine learning sits inside it, deep learning inside machine learning, and today's generative AI is built on deep learning — from the broadest idea to the most specialized.<div class="ar tdar">الذكاء الاصطناعي هو المجال الواسع؛ جوّاه التعلم الآلي، وجوّه التعلم الآلي التعلم العميق، والذكاء الاصطناعي التوليدي مبني على التعلم العميق.</div></td></tr><tr><td class="k">1-3</td><td>AI is good at finding and classifying patterns in data — recommendations, voice, translation, face recognition, and many industry tasks — but human judgment is still needed where ethics, privacy, and responsibility are involved.<div class="ar tdar">الذكاء الاصطناعي شاطر في إيجاد الأنماط وتصنيفها، بس لسه محتاجين حكم الإنسان لما يكون فيه أخلاق أو خصوصية أو مسؤولية.</div></td></tr><tr><td class="k">1-4</td><td>If training data is biased, an AI can reproduce that bias; using AI responsibly means checking for bias, being able to explain decisions, and knowing who is accountable — guided by fairness, transparency, privacy protection, and accountability.<div class="ar tdar">لو بيانات التدريب متحيزة، الذكاء الاصطناعي هيكرر التحيز. الاستخدام المسؤول: نفحص التحيز، ونقدر نفسّر القرار، ونعرف مين المسؤول — بالعدالة والشفافية وحماية الخصوصية والمساءلة.</div></td></tr></table><h2>In one picture &middot; AI, machine learning, deep learning, generative AI</h2><div class="dg"><svg viewBox="0 0 860 300" role="img" aria-label="AI contains machine learning, which contains deep learning, which contains generative AI">
+  <rect x="20" y="20" width="820" height="260" rx="16" fill="var(--teal)" opacity=".07" stroke="var(--teal)" stroke-width="2.5"><animate attributeName="opacity" values=".07;.20;.07" dur="8s" begin="0s" repeatCount="indefinite"/></rect>
+  <text x="40" y="48" font-size="15" font-weight="600" fill="var(--teal)">AI</text>
+  <text x="40" y="68" font-size="11" fill="var(--soft)">intelligent behaviour on a computer</text>
+
+  <rect x="150" y="56" width="670" height="204" rx="14" fill="var(--teal)" opacity=".10" stroke="var(--teal)" stroke-width="2"><animate attributeName="opacity" values=".10;.24;.10" dur="8s" begin="2s" repeatCount="indefinite"/></rect>
+  <text x="170" y="84" font-size="14" font-weight="600" fill="var(--teal)">Machine learning</text>
+  <text x="170" y="103" font-size="11" fill="var(--soft)">learns from data</text>
+
+  <rect x="300" y="92" width="500" height="148" rx="12" fill="var(--teal)" opacity=".14" stroke="var(--teal)" stroke-width="2"><animate attributeName="opacity" values=".14;.30;.14" dur="8s" begin="4s" repeatCount="indefinite"/></rect>
+  <text x="320" y="120" font-size="14" font-weight="600" fill="var(--teal)">Deep learning</text>
+  <text x="320" y="139" font-size="11" fill="var(--soft)">neural networks</text>
+
+  <rect x="470" y="128" width="310" height="92" rx="10" fill="var(--gold)" opacity=".20" stroke="var(--gold)" stroke-width="2.5"><animate attributeName="opacity" values=".20;.42;.20" dur="8s" begin="6s" repeatCount="indefinite"/></rect>
+  <text x="492" y="156" font-size="14" font-weight="600" fill="#8A6420">Generative AI</text>
+  <text x="492" y="175" font-size="11" fill="var(--soft)">makes new text, images, audio</text>
+  <text x="492" y="196" font-size="10.5" fill="var(--soft)">e.g. ChatGPT</text>
+
+  <text x="40" y="272" font-size="11.5" fill="var(--soft)">each box is inside the one before it &#8212; not beside it</text>
+</svg></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 1 &middot; Key terms</h2><p>Cover the right-hand column and say each meaning before you look.</p><table><tr><th style="width:9%">Lesson</th><th style="width:25%">Key term</th><th>Meaning</th></tr><tr><td>1-1</td><td class="k">Moore's Law</td><td>the number of transistors on an integrated circuit doubles approximately every two years<div class="ar tdar">عدد الترانزستورات في الشريحة بيتضاعف تقريبًا كل سنتين</div></td></tr><tr><td>1-1</td><td class="k">Cloud computing</td><td>IT delivered as a service over the Internet (2010s onward)<div class="ar tdar">الحوسبة السحابية: التكنولوجيا كخدمة عبر الإنترنت</div></td></tr><tr><td>1-2</td><td class="k">AI (Artificial Intelligence)</td><td>the broad field: technologies that perform intelligent human behaviour on a computer, e.g. speech recognition<div class="ar tdar">الذكاء الاصطناعي: الكمبيوتر بيعمل سلوك ذكي زي الإنسان</div></td></tr><tr><td>1-2</td><td class="k">Machine learning</td><td>learns patterns from data to make predictions and judgments, e.g. a spam filter<div class="ar tdar">التعلم الآلي: بيتعلم أنماط من البيانات</div></td></tr><tr><td>1-2</td><td class="k">Deep learning</td><td>uses neural networks on large-scale data to learn complex patterns, e.g. image analysis<div class="ar tdar">التعلم العميق: شبكات عصبية وبيانات كتير</div></td></tr><tr><td>1-2</td><td class="k">Generative AI</td><td>uses deep learning to generate new data such as text, images and audio, e.g. ChatGPT<div class="ar tdar">الذكاء الاصطناعي التوليدي: بيولّد بيانات جديدة</div></td></tr><tr><td>1-3</td><td class="k">Black-box problem</td><td>when it is unclear how an AI reached its judgment<div class="ar tdar">مشكلة الصندوق الأسود: مش عارفين وصل للنتيجة إزاي</div></td></tr><tr><td>1-3</td><td class="k">Hallucination</td><td>generative AI producing information that sounds plausible but is wrong<div class="ar tdar">الهلوسة: إجابة شكلها مقنع بس غلط</div></td></tr><tr><td>1-4</td><td class="k">Algorithmic bias</td><td>bias in AI judgments caused by bias in the training data<div class="ar tdar">التحيز الخوارزمي: سببه تحيز في بيانات التدريب</div></td></tr><tr><td>1-4</td><td class="k">Explainable AI (XAI)</td><td>technology that lets humans understand why an AI made a particular judgment<div class="ar tdar">الذكاء الاصطناعي القابل للتفسير</div></td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 1 &middot; Exam traps</h2><table><tr><th style="width:8%">Lesson</th><th>Statement</th><th style="width:9%">T / F</th><th style="width:30%">Why</th></tr><tr><td>1-1</td><td>E-commerce means buying goods in physical stores with cash.</td><td><b>False</b></td><td>It is buying and selling through the Internet.</td></tr><tr><td>1-2</td><td>Deep learning is a completely different technology from machine learning.</td><td><b>False</b></td><td>Deep learning is a type of machine learning.</td></tr><tr><td>1-3</td><td>AI is good at high-speed processing of large amounts of data.</td><td><b>True</b></td><td>One of its strengths, with recognising images and audio.</td></tr><tr><td>1-4</td><td>Algorithmic bias is caused by the AI's processing speed.</td><td><b>False</b></td><td>It comes from bias in the training data.</td></tr><tr><td>1-1</td><td>VR overlays digital information on real-world images.</td><td><b>False</b></td><td>That is AR. VR replaces the real world with a virtual one.</td></tr></table><h2>Exam-style question &middot; 1-2 &middot; 6 marks</h2><p><b>Analyse the relationship between AI, machine learning, deep learning and generative AI, with an example of each.</b></p><p class="src">p.16 — Exam-style question [6]</p><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><h2>The marking points</h2><ol class="qs"><li>AI is the broad field: technologies that perform intelligent human behaviour on a computer. Example: speech recognition.</li><li>Machine learning sits inside AI: it learns patterns from data to make predictions and judgments. Example: a spam filter.</li><li>Deep learning sits inside machine learning: it uses neural networks and large-scale data. Example: image analysis for autonomous driving.</li><li>Generative AI is built on deep learning and generates new data. Example: ChatGPT.</li><li>The four are nested categories, each more specialised than the one before, not four separate technologies.</li></ol><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 2 &middot; Cybersecurity</h2><table><tr><th style="width:10%">Lesson</th><th>Remember</th></tr><tr><td class="k">2-1</td><td>HTTPS uses public-key cryptography to share a key safely and common-key cryptography to move data quickly. Services stay safe by layering encryption, certificates, signatures, and multi-factor authentication.<div class="ar tdar">HTTPS بيستخدم تشفير المفتاح العام عشان يشارك المفتاح بأمان، وتشفير المفتاح المشترك عشان ينقل البيانات بسرعة. والخدمات بتفضل آمنة بالتشفير والشهادات والتوقيعات والمصادقة متعددة العوامل مع بعض.</div></td></tr><tr><td class="k">2-2</td><td>Layer your defenses — firewall, VPN, DMZ, endpoints — and verify every access (zero trust). One breach is then far less likely to expose the whole network.<div class="ar tdar">اعمل حمايتك طبقات — جدار حماية، VPN، منطقة معزولة، والأجهزة الطرفية — واتحقق من كل وصول (انعدام الثقة). كده اختراق واحد صعب يكشف الشبكة كلها.</div></td></tr><tr><td class="k">2-3</td><td>Follow the six stages in order (prepare → detect → contain → eradicate → recover → prevent), and prioritize risks by impact × likelihood.<div class="ar tdar">امشي على المراحل الست بالترتيب (تحضير ← اكتشاف ← احتواء ← استئصال ← استعادة ← منع التكرار)، ورتّب المخاطر بالتأثير × الاحتمالية.</div></td></tr></table><h2>In one picture &middot; The three stages of HTTPS</h2><div class="dg"><svg viewBox="0 0 900 360" role="img" aria-label="HTTPS in three stages: the server sends its certificate and public key, the browser sends a common key locked with that public key, then data flows locked with the common key">
+  <rect x="20" y="10" width="170" height="52" rx="10" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+  <text x="105" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">Browser</text>
+  <rect x="710" y="10" width="170" height="52" rx="10" fill="var(--ink)"/>
+  <text x="795" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Web server</text>
+  <line x1="105" y1="62" x2="105" y2="350" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"/>
+  <line x1="795" y1="62" x2="795" y2="350" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"/>
+
+  <circle cx="40" cy="112" r="15" fill="var(--teal)"/><text x="40" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+  <text x="450" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">digital certificate + public key</text>
+  <line x1="780" y1="112" x2="124" y2="112" stroke="var(--gold)" stroke-width="3"/>
+  <polygon points="118,112 130,105 130,119" fill="var(--gold)"/>
+  <text x="450" y="138" text-anchor="middle" font-size="14" fill="var(--soft)">the browser checks the certificate with a certificate authority (CA)</text>
+
+  <circle cx="40" cy="202" r="15" fill="var(--teal)"/><text x="40" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">2</text>
+  <text x="450" y="184" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">common key, locked with the server&#8217;s public key</text>
+  <line x1="120" y1="202" x2="776" y2="202" stroke="var(--gold)" stroke-width="3"/>
+  <polygon points="782,202 770,195 770,209" fill="var(--gold)"/>
+  <text x="450" y="228" text-anchor="middle" font-size="14" fill="var(--soft)">the server unlocks it with its private key &#8212; now both have the common key</text>
+
+  <circle cx="40" cy="292" r="15" fill="var(--teal)"/><text x="40" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">3</text>
+  <text x="450" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">data, locked with the shared common key</text>
+  <line x1="124" y1="292" x2="776" y2="292" stroke="var(--teal)" stroke-width="3"/>
+  <polygon points="118,292 130,285 130,299" fill="var(--teal)"/><polygon points="782,292 770,285 770,299" fill="var(--teal)"/>
+  <text x="450" y="318" text-anchor="middle" font-size="14" fill="var(--soft)">fast, in both directions, for the rest of the session</text>
+
+  <rect x="230" y="334" width="190" height="22" rx="6" fill="var(--gold)" opacity=".25"/>
+  <text x="325" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">1&#8211;2 public-key</text>
+  <rect x="480" y="334" width="190" height="22" rx="6" fill="var(--teal)" opacity=".18"/>
+  <text x="575" y="350" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">3 common-key</text>
+</svg></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 2 &middot; Key terms</h2><p>Cover the right-hand column and say each meaning before you look.</p><table><tr><th style="width:9%">Lesson</th><th style="width:25%">Key term</th><th>Meaning</th></tr><tr><td>2-1</td><td class="k">Common-key cryptography</td><td>the same key locks and unlocks; fast, so it exchanges the data<div class="ar tdar">تشفير المفتاح المشترك: مفتاح واحد للقفل والفتح، وسريع</div></td></tr><tr><td>2-1</td><td class="k">Public-key cryptography</td><td>a public key locks, only the private key unlocks; slow, so it shares the key safely<div class="ar tdar">تشفير المفتاح العام: العام بيقفل والخاص بس بيفتح</div></td></tr><tr><td>2-1</td><td class="k">HTTPS</td><td>HTTP with SSL/TLS encryption; uses both kinds of cryptography<div class="ar tdar">HTTPS: HTTP مع تشفير TLS</div></td></tr><tr><td>2-1</td><td class="k">Digital signature</td><td>detects tampering and impersonation, and gives non-repudiation<div class="ar tdar">التوقيع الرقمي: يكشف التلاعب وانتحال الشخصية</div></td></tr><tr><td>2-1</td><td class="k">Multi-factor authentication</td><td>combining two or more of the three factors: knowledge, possession, biometric<div class="ar tdar">المصادقة متعددة العوامل: عاملين أو أكتر من التلاتة</div></td></tr><tr><td>2-2</td><td class="k">Firewall</td><td>allows or denies communication at a network's entry/exit point, based on rules set in advance<div class="ar tdar">جدار الحماية: يسمح أو يمنع حسب قواعد</div></td></tr><tr><td>2-2</td><td class="k">VPN</td><td>an encrypted virtual private line over the Internet; for remote work and connecting offices<div class="ar tdar">الشبكة الافتراضية الخاصة: خط خاص متشفر</div></td></tr><tr><td>2-2</td><td class="k">DMZ</td><td>a zone for public-facing servers, separated from the internal network<div class="ar tdar">المنطقة المعزولة: سيرفرات الجمهور بعيد عن الشبكة الداخلية</div></td></tr><tr><td>2-2</td><td class="k">Defense in depth</td><td>layering several measures, so if one is breached the next still protects<div class="ar tdar">الدفاع في العمق: حماية في طبقات</div></td></tr><tr><td>2-3</td><td class="k">Risk</td><td>the possibility of a problem occurring in the future, and its impact<div class="ar tdar">الخطر: احتمال حدوث مشكلة وحجم أثرها</div></td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 2 &middot; Exam traps</h2><table><tr><th style="width:8%">Lesson</th><th>Statement</th><th style="width:9%">T / F</th><th style="width:30%">Why</th></tr><tr><td>2-1</td><td>HTTPS exchanges all of its data using public-key cryptography.</td><td><b>False</b></td><td>Public-key only shares the key; common-key moves the data.</td></tr><tr><td>2-2</td><td>A VPN automatically deletes files infected with viruses.</td><td><b>False</b></td><td>That is antivirus software on the endpoints.</td></tr><tr><td>2-3</td><td>Detection → Eradication → Containment → Recovery is the right order.</td><td><b>False</b></td><td>Containment comes before eradication.</td></tr><tr><td>2-1</td><td>Setting two passwords is multi-factor authentication.</td><td><b>False</b></td><td>Both are knowledge: one factor twice.</td></tr><tr><td>2-1</td><td>A digital certificate verifies that the communication partner is genuine.</td><td><b>True</b></td><td>That is its job.</td></tr></table><h2>Exam-style question &middot; 2-1 &middot; 6 marks</h2><p><b>Explain why HTTPS uses public-key cryptography to share the key and common-key cryptography to exchange the data.</b></p><p class="src">p.37 — Exam-style question [6]</p><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><h2>The marking points</h2><ol class="qs"><li>Both sides need the same common key, and sharing it openly is not safe</li><li>Public-key cryptography shares the key safely — public key locks, private key unlocks</li><li>Public-key cryptography is slow for large amounts of data</li><li>Common-key cryptography exchanges large amounts of data quickly</li><li>So public-key is used only to share the key, common-key for the data</li><li>Result: security and speed together</li></ol><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 3 &middot; Web Applications</h2><table><tr><th style="width:10%">Lesson</th><th>Remember</th></tr><tr><td class="k">3-1</td><td>Frontend shows and collects, backend decides and processes, database stores and retrieves — three tiers cooperating make a web application work.<div class="ar tdar">الواجهة الأمامية بتعرض وتجمع، والخلفية بتقرر وتعالج، وقاعدة البيانات بتخزّن وترجّع — التلات طبقات مع بعض بيشغّلوا تطبيق الويب.</div></td></tr><tr><td class="k">3-2</td><td>Client requests, server responds — over HTTP/HTTPS, with a method (GET/POST), a status code, and often an API returning JSON.<div class="ar tdar">العميل بيطلب والخادم بيرد — عن طريق HTTP أو HTTPS، بطريقة (GET أو POST)، وكود حالة، وغالبًا API بيرجّع بيانات JSON.</div></td></tr><tr><td class="k">3-3</td><td>HTML structures, CSS styles, JavaScript behaves — and semantic HTML, responsive design, and frameworks make a modern frontend meaningful, adaptable, and efficient.<div class="ar tdar">HTML للبنية، و CSS للشكل، و JavaScript للسلوك — والـ HTML الدلالي والتصميم المتجاوب والأطر بيخلّوا الواجهة الحديثة واضحة ومرنة وأسرع في التطوير.</div></td></tr></table><h2>In one picture &middot; Three tiers, three jobs</h2><div class="dg"><svg viewBox="0 0 900 250" role="img" aria-label="The three tiers of a web application: the frontend, the backend and the database. A request goes from the frontend to the backend to the database, and the reply comes back the other way">
+  <g font-size="15" text-anchor="middle">
+    <rect x="20" y="40" width="230" height="150" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="135" y="88" font-size="30">&#128187;</text>
+    <text x="135" y="122" font-size="20" font-weight="700" fill="var(--ink)">Frontend</text>
+    <text x="135" y="146" fill="var(--soft)">runs on the browser</text>
+    <text x="135" y="170" font-weight="600" fill="var(--teal)">shows and collects</text>
+    <rect x="335" y="40" width="230" height="150" rx="14" fill="#fff" stroke="var(--gold)" stroke-width="3"/>
+    <text x="450" y="88" font-size="30">&#9881;</text>
+    <text x="450" y="122" font-size="20" font-weight="700" fill="var(--ink)">Backend</text>
+    <text x="450" y="146" fill="var(--soft)">runs on the server</text>
+    <text x="450" y="170" font-weight="600" fill="var(--gold)">decides and processes</text>
+    <rect x="650" y="40" width="230" height="150" rx="14" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+    <text x="765" y="88" font-size="30">&#128451;</text>
+    <text x="765" y="122" font-size="20" font-weight="700" fill="var(--ink)">Database</text>
+    <text x="765" y="146" fill="var(--soft)">organizes the data</text>
+    <text x="765" y="170" font-weight="600" fill="var(--ink)">stores and retrieves</text>
+    <line x1="256" y1="92" x2="322" y2="92" stroke="var(--teal)" stroke-width="3"/><polygon points="330,92 318,85 318,99" fill="var(--teal)"/>
+    <line x1="571" y1="92" x2="637" y2="92" stroke="var(--teal)" stroke-width="3"/><polygon points="645,92 633,85 633,99" fill="var(--teal)"/>
+    <line x1="329" y1="140" x2="264" y2="140" stroke="var(--gold)" stroke-width="3"/><polygon points="256,140 268,133 268,147" fill="var(--gold)"/>
+    <line x1="644" y1="140" x2="579" y2="140" stroke="var(--gold)" stroke-width="3"/><polygon points="571,140 583,133 583,147" fill="var(--gold)"/>
+    <text x="293" y="80" font-size="14" fill="var(--teal)">request</text>
+    <text x="293" y="164" font-size="14" fill="var(--gold)">reply</text>
+    <text x="608" y="80" font-size="14" fill="var(--teal)">request</text>
+    <text x="608" y="164" font-size="14" fill="var(--gold)">reply</text>
+    <text x="450" y="232" font-weight="600" fill="var(--ink)">three tiers cooperating = one web application</text>
+  </g>
+</svg></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 3 &middot; Key terms</h2><p>Cover the right-hand column and say each meaning before you look.</p><table><tr><th style="width:9%">Lesson</th><th style="width:25%">Key term</th><th>Meaning</th></tr><tr><td>3-1</td><td class="k">Frontend</td><td>the screen users see directly; it runs on the browser and accepts user input<div class="ar tdar">الواجهة الأمامية: الشاشة اللي المستخدم بيشوفها وبيكتب فيها</div></td></tr><tr><td>3-1</td><td class="k">Backend</td><td>the server-side processing users do not see; it processes data and makes decisions<div class="ar tdar">الواجهة الخلفية: المعالجة على الخادم اللي المستخدم مش شايفها</div></td></tr><tr><td>3-1</td><td class="k">Database</td><td>a system that organizes, stores and manages data, retrieving it when needed<div class="ar tdar">قاعدة البيانات: بتنظّم وتخزّن وتدير البيانات</div></td></tr><tr><td>3-2</td><td class="k">Client</td><td>the side that requests data or processing from the server: web browsers and smartphone apps<div class="ar tdar">العميل: اللي بيطلب، زي المتصفح والتطبيق</div></td></tr><tr><td>3-2</td><td class="k">Server</td><td>the side that receives requests, processes them and returns responses<div class="ar tdar">الخادم: بيستقبل الطلب ويعالجه ويرد</div></td></tr><tr><td>3-2</td><td class="k">HTTP method</td><td>says what is wanted: GET retrieves data, POST sends data<div class="ar tdar">طريقة HTTP: GET بيجيب، POST بيبعت</div></td></tr><tr><td>3-2</td><td class="k">Status code</td><td>the result of the request: 200 success, 404 not found, 500 server error (a 500 alone does not say the detailed cause)<div class="ar tdar">كود الحالة: 200 نجاح، 404 مش موجود، 500 خطأ في الخادم</div></td></tr><tr><td>3-2</td><td class="k">API</td><td>a system for exchanging data between different pieces of software<div class="ar tdar">واجهة برمجة التطبيقات: تبادل البيانات بين برامج مختلفة</div></td></tr><tr><td>3-3</td><td class="k">Semantic HTML</td><td>tags that say what each part means: header, nav, main, footer<div class="ar tdar">HTML الدلالي: tags بتقول كل جزء معناه إيه</div></td></tr><tr><td>3-3</td><td class="k">Responsive design</td><td>the layout adjusts automatically to the screen size: one page for PC, tablet and phone; mobile-first designs for small screens first<div class="ar tdar">التصميم المتجاوب: صفحة واحدة لكل الشاشات</div></td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 3 &middot; Exam traps</h2><table><tr><th style="width:8%">Lesson</th><th>Statement</th><th style="width:9%">T / F</th><th style="width:30%">Why</th></tr><tr><td>3-1</td><td>The backend is the part that runs on the browser.</td><td><b>False</b></td><td>It runs on the server; the frontend runs on the browser.</td></tr><tr><td>3-2</td><td>The GET method is for sending data to the server.</td><td><b>False</b></td><td>GET retrieves; POST sends.</td></tr><tr><td>3-3</td><td>CSS is a technology that adds behaviour to a web page.</td><td><b>False</b></td><td>CSS is appearance; behaviour is JavaScript.</td></tr><tr><td>3-1</td><td>A web application operates with the frontend alone.</td><td><b>False</b></td><td>Frontend, backend and database cooperate.</td></tr><tr><td>3-2</td><td>Status code 404 indicates that the page is not found.</td><td><b>True</b></td><td>404: the URL does not exist.</td></tr></table><h2>Exam-style question &middot; 3-1 &middot; 6 marks</h2><p><b>Explain how the three tiers of a web application cooperate when a user posts a photo on a social media app. Refer to: the role of the frontend, backend, and database.</b></p><p class="src">p.58 — Exam-style question [6]</p><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><h2>The marking points</h2><ol class="qs"><li>The frontend collects the photo and caption on the post screen</li><li>The frontend sends them to the backend</li><li>The backend processes the request and decides the audience</li><li>The backend sends the data to the database</li><li>The database stores the post data</li><li>The result returns to the frontend, which displays the post</li></ol><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 4 &middot; Web and Media Design</h2><table><tr><th style="width:10%">Lesson</th><th>Remember</th></tr><tr><td class="k">4-1</td><td>No medium is best for everything — match the medium to the purpose and audience, and combine media so each does what it does best.<div class="ar tdar">مفيش وسيلة هي الأحسن في كل حاجة — اختار الوسيلة حسب الغرض والجمهور، واجمع بين الوسائط بحيث كل واحدة تعمل اللي هي شاطرة فيه.</div></td></tr><tr><td class="k">4-2</td><td>Persona (who) → wireframe (where) → CRAP (make it clear) → UCD (decide for the user). Design from the user inward.<div class="ar tdar">شخصية المستخدم (مين) ← المخطط الهيكلي (فين) ← CRAP (اجعله واضح) ← التصميم المتمحور حول المستخدم (قرّر لصالحه). صمّم من المستخدم للداخل.</div></td></tr><tr><td class="k">4-3</td><td>Quantitative (PV, bounce rate, CVR) shows how much; qualitative (usability tests, interviews, heuristic checks) shows why. Combine both to evaluate a site clearly.<div class="ar tdar">الكمّي (PV ومعدل الارتداد و CVR) بيوضّح قد إيه، والنوعي (اختبارات قابلية الاستخدام والمقابلات والتقييم الإرشادي) بيوضّح ليه. اجمع بينهم.</div></td></tr><tr><td class="k">4-4</td><td>Improve in loops: PDCA (Plan, Do, Check, Act) for continuous improvement, design thinking (Empathize, Define, Ideate, Prototype, Test) from the user's side, and A/B testing to settle one change with data.<div class="ar tdar">حسّن في حلقات: دورة PDCA (خطّط، نفّذ، تحقّق، تصرّف) للتحسين المستمر، والتفكير التصميمي (التعاطف، التعريف، توليد الأفكار، النموذج الأولي، الاختبار) من جانب المستخدم، واختبار A/B يحسم تغيير واحد بالبيانات.</div></td></tr></table><h2>In one picture &middot; Plan, Do, Check, Act &#8212; again</h2><div class="dg"><svg viewBox="0 0 900 310" role="img" aria-label="The PDCA cycle: Plan, Do, Check and Act, repeated in a loop so the site improves a little each time">
+  <defs>
+    <marker id="c4-pdA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+  </defs>
+  <g font-size="15" text-anchor="middle">
+    <circle cx="450" cy="155" r="58" fill="var(--gold-pale)" stroke="var(--gold)" stroke-width="3"/>
+    <text x="450" y="152" font-size="20" font-weight="700" fill="var(--ink)">repeat</text>
+    <text x="450" y="176" fill="var(--soft)">a little better</text>
+    <rect x="325" y="8" width="250" height="64" rx="12" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="450" y="34" font-size="19" font-weight="700" fill="var(--ink)">Plan</text>
+    <text x="450" y="58" fill="var(--soft)">set a goal: bounce rate &#8722;10%</text>
+    <rect x="630" y="123" width="250" height="64" rx="12" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="755" y="149" font-size="19" font-weight="700" fill="var(--ink)">Do</text>
+    <text x="755" y="173" fill="var(--soft)">change the home page</text>
+    <rect x="325" y="238" width="250" height="64" rx="12" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="450" y="264" font-size="19" font-weight="700" fill="var(--ink)">Check</text>
+    <text x="450" y="288" fill="var(--soft)">measure the bounce rate again</text>
+    <rect x="20" y="123" width="250" height="64" rx="12" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="145" y="149" font-size="19" font-weight="700" fill="var(--ink)">Act</text>
+    <text x="145" y="173" fill="var(--soft)">keep it, or plan the next change</text>
+    <path class="go" d="M580,40 Q720,45 752,117" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#c4-pdA)"/>
+    <path class="go" d="M756,192 Q745,262 582,270" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#c4-pdA)"/>
+    <path class="go" d="M320,270 Q158,262 146,193" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#c4-pdA)"/>
+    <path class="go" d="M146,118 Q170,45 318,40" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#c4-pdA)"/>
+  </g>
+</svg></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 4 &middot; Key terms</h2><p>Cover the right-hand column and say each meaning before you look.</p><table><tr><th style="width:9%">Lesson</th><th style="width:25%">Key term</th><th>Meaning</th></tr><tr><td>4-1</td><td class="k">Two-way</td><td>users can respond and share: SNS, or a website through forms and comments<div class="ar tdar">اتجاهين: المستخدمين يقدروا يردّوا ويشاركوا</div></td></tr><tr><td>4-2</td><td class="k">Persona</td><td>a typical user pictured as a concrete person — age, occupation, purpose, challenges — built on data where possible<div class="ar tdar">شخصية المستخدم: مستخدم نموذجي كأنه شخص حقيقي</div></td></tr><tr><td>4-2</td><td class="k">Wireframe</td><td>a rough layout blueprint, with no colour or decoration, that fixes the placement and priority of information<div class="ar tdar">المخطط الهيكلي: مكان وأولوية المعلومات من غير ألوان</div></td></tr><tr><td>4-2</td><td class="k">Proximity</td><td>puts related information close together, so it reads as one group<div class="ar tdar">التقارب: المرتبط جنب بعض</div></td></tr><tr><td>4-2</td><td class="k">User-centered design (UCD)</td><td>designs from the user's perspective, not the creator's convenience; tests with users and improves<div class="ar tdar">التصميم المتمحور حول المستخدم: من منظور المستخدم</div></td></tr><tr><td>4-3</td><td class="k">Bounce rate</td><td>the share of visits that ended after viewing only the first page (each tool defines it its own way)<div class="ar tdar">معدل الارتداد: اللي مشيوا بعد أول صفحة</div></td></tr><tr><td>4-3</td><td class="k">Conversion rate (CVR)</td><td>the share of visits that achieved a target action, such as a purchase or a registration<div class="ar tdar">معدل التحويل: اللي حققوا الهدف</div></td></tr><tr><td>4-3</td><td class="k">Heuristic evaluation</td><td>experts check the UI against rules of thumb: consistency, error prevention, visibility of system status<div class="ar tdar">التقييم الإرشادي: خبراء بقواعد عملية</div></td></tr><tr><td>4-4</td><td class="k">PDCA cycle</td><td>Plan → Do → Check → Act, repeated, so a site improves continuously<div class="ar tdar">دورة PDCA: خطّط ← نفّذ ← تحقّق ← تصرّف، وتتكرر</div></td></tr><tr><td>4-4</td><td class="k">A/B testing</td><td>two versions shown to real users and compared on a metric decided in advance; change only one element, and decide only after enough data<div class="ar tdar">اختبار A/B: نسختين ومقياس واحد، وعنصر واحد يتغيّر</div></td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Chapter 4 &middot; Exam traps</h2><table><tr><th style="width:8%">Lesson</th><th>Statement</th><th style="width:9%">T / F</th><th style="width:30%">Why</th></tr><tr><td>4-1</td><td>Information on a website automatically reaches users without them accessing it.</td><td><b>False</b></td><td>Users must come to the site: that is a constraint.</td></tr><tr><td>4-2</td><td>A wireframe is a final design that includes colour and decoration.</td><td><b>False</b></td><td>It fixes placement and priority, with no colour.</td></tr><tr><td>4-3</td><td>Qualitative evaluation uses numerical data to evaluate a site.</td><td><b>False</b></td><td>Numbers are quantitative evaluation.</td></tr><tr><td>4-4</td><td>The PDCA cycle is complete after one execution.</td><td><b>False</b></td><td>It is meaningful when it is repeated.</td></tr><tr><td>4-1</td><td>SNS is highly effective at spreading information rapidly.</td><td><b>True</b></td><td>Users post and share it themselves.</td></tr></table><h2>Exam-style question &middot; 4-4 &middot; 6 marks</h2><p><b>Explain why a website team improves in repeated PDCA cycles instead of trying to build a perfect site in one go. Refer to: measuring results and acting on them.</b></p><p class="src">p.99 — Exam-style question [6]</p><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><h2>The marking points</h2><ol class="qs"><li>A first version is only a best guess: what works is learned after real people use it</li><li>Plan: set a measurable goal (e.g. reduce the bounce rate by 10%) and plan one change</li><li>Do: make the change as planned</li><li>Check: measure the result and compare it with the goal</li><li>Act: keep what worked, or change the plan and decide the next step</li><li>Repeating the loop improves the site gradually; small measured changes, not one perfect launch</li></ol><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work</h2><p class="ar">شغل الحصة — نحل دول سوا.</p><div class="ex"><div class="exhead"><span class="exn">1</span><span class="exq">Write A, B or C: A = machine learning, B = deep learning, C = generative AI.</span></div><p class="ar">اكتب A أو B أو C: A machine learning، B deep learning، C generative AI.</p><div class="src">Chapter 1 · Lesson 1-2 · p.18 — Exercise 3(1)</div><table class="cattbl"><tr><th style="width:14%">Letter</th><th>Situation</th></tr><tr><td class="blank"></td><td>Sorting spam emails</td></tr><tr><td class="blank"></td><td>Recognising pedestrians for autonomous driving</td></tr><tr><td class="blank"></td><td>Generating an image from text</td></tr></table></div><div class="ex"><div class="exhead"><span class="exn">2</span><span class="exq">Match each need to the most appropriate security technology.</span></div><p class="ar">وصّل كل احتياج بأنسب تقنية أمان.</p><div class="src">Chapter 2 · Lesson 2-1 · p.36 — Worked Example (2)</div><table class="matchtbl"><tr><th>Description</th><th style="width:18%">Letter</th></tr><tr><td>I want to prevent communication content from being read by third parties.</td><td class="blank"></td></tr><tr><td>I want to verify that data has not been altered during communication.</td><td class="blank"></td></tr><tr><td>I want to verify that the communication partner is authentic.</td><td class="blank"></td></tr></table><p class="optlead">Choose from:</p><div class="fields"><span class="chip"><b>A</b> Digital certificate</span><span class="chip"><b>B</b> Encryption</span><span class="chip"><b>C</b> Digital signature</span></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work</h2><p class="ar">كمّل مع زميلك.</p><div class="ex"><div class="exhead"><span class="exn">3</span><span class="exq">Write the tier each part of an e-commerce site belongs to — A: Frontend, B: Backend, C: Database.</span></div><p class="ar">اكتب كل جزء من موقع التجارة الإلكترونية تابع لأنهي طبقة.</p><div class="src">Chapter 3 · Lesson 3-1 · p.59 — Try 2(2)</div><table class="cattbl"><tr><th style="width:14%">Letter</th><th>Situation</th></tr><tr><td class="blank"></td><td>Product listing page</td></tr><tr><td class="blank"></td><td>Stock checking processing</td></tr><tr><td class="blank"></td><td>Storage of customer information</td></tr><tr><td class="blank"></td><td>Cart screen</td></tr><tr><td class="blank"></td><td>Payment processing</td></tr><tr><td class="blank"></td><td>Storage of order history</td></tr></table></div><div class="ex"><div class="exhead"><span class="exn">4</span><span class="exq">Match each description with the most appropriate principle of design.</span></div><p class="ar">اربط كل وصف بمبدأ التصميم الأنسب.</p><div class="src">Chapter 4 · Lesson 4-2 · p.84 — Worked Example (2)</div><table class="matchtbl"><tr><th>Description</th><th style="width:18%">Letter</th></tr><tr><td>Highlight important information and visually indicate priority</td><td class="blank"></td></tr><tr><td>Repeat the same style to give a unified appearance</td><td class="blank"></td></tr><tr><td>Align the positions of elements to give an organized look</td><td class="blank"></td></tr><tr><td>Group related information close together</td><td class="blank"></td></tr></table><p class="optlead">Choose from:</p><div class="fields"><span class="chip"><b>A</b> Proximity</span><span class="chip"><b>B</b> Contrast</span><span class="chip"><b>C</b> Alignment</span><span class="chip"><b>D</b> Repetition</span></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>What to revise</h2><div class="summary"><p>Go chapter by chapter: the lessons&#8217; key takeaways, then every key term word for word, then the exam traps, then plan the chapter&#8217;s 6-mark question in about six points. Where a chapter is weak, go back to that chapter&#8217;s own revision: it has every lesson in full.</p><p class="ar">راجع فصل فصل: الأفكار الأساسية، وبعدين كل مصطلح بالنص، وبعدين فخاخ الامتحان، وبعدين خطّط سؤال الـ 6 درجات. ولو فصل ضعيف، ارجع لمراجعة الفصل ده نفسه.</p></div><div class="summary hw"><p><b>The exam is done in class.</b> Your teacher will show the code to scan during the lesson.</p><p class="ar">الامتحان بيتحل في الحصة. المدرّس هيعرض الكود تمسحوه وقتها.</p></div><h2>My notes</h2><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><script>
+/* ============================================================
+   LECTURE CONFIG
+   This is the only block scripts/new_lecture.py rewrites.
+   The QR code and the printed URL both come from it, so a
+   reprinted handout can never point at a stale link.
+   ============================================================ */
+const SITE_BASE     = "https://pgteach.github.io/curriculum";
+const LECTURE_NUM   = 0;
+const PAGE_PATH     = "revision/all";   /* a revision, not a lecture */
+const PAGE_LABEL    = "Chapters 1-4 Revision";
+const LECTURE_TITLE = "Ready for the term exam?";
+const LECTURE_TOPIC = "Programming & Artificial Intelligence";
+/* One knob for this lecture's colour: every teal accent on the page follows
+   it, so lecture 2 does not have to look identical to lecture 1. The quiz is
+   deliberately left on the standard palette, where green and red mean right
+   and wrong and must not drift. */
+const LECTURE_ACCENT = "#2E5E4E";
+
+const LECTURE = {
+  num:     LECTURE_NUM,
+  label:   PAGE_LABEL,
+  title:   LECTURE_TITLE,
+  quizUrl: SITE_BASE + "/" + PAGE_PATH + "/quiz"
+};
+
+
+/* a very light version of the accent, for panel backgrounds */
+function tint(hex, amount){
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  const mix = v => Math.round(v + (255 - v) * amount);
+  return "rgb(" + mix((n >> 16) & 255) + "," + mix((n >> 8) & 255) + "," + mix(n & 255) + ")";
+}
+
+function applyAccent(){
+  const root = document.documentElement.style;
+  root.setProperty('--teal', LECTURE_ACCENT);
+  root.setProperty('--teal-pale', tint(LECTURE_ACCENT, 0.90));
+}
+
+(function(){
+  /* Printing must never depend on anything below this line working. Bound
+     first and unconditionally, because binding it last is exactly what
+     broke it: a getElementById() further down returned null on a page
+     that has no QR panel (the teacher's answer key does not), the .textContent
+     on it threw, and the IIFE stopped three lines before ever reaching the
+     print button -- with no error the user could see, the button just did
+     nothing. */
+  const printBtn = document.getElementById('printBtn');
+  if(printBtn) printBtn.onclick = () => window.print();
+
+  applyAccent();
+  /* The browser names a saved or printed PDF after the title, so every
+     document names itself through data-title on the body element. Without it all
+     of them -- homework, answer key, exam -- saved as "Handout". */
+  const named = (document.body && document.body.getAttribute)
+    ? document.body.getAttribute("data-title") : null;
+  document.title = named || (LECTURE.label + " Handout — " + LECTURE.title + " · PGteach");
+
+  const brand = document.getElementById('brand');
+  if(brand) brand.textContent = LECTURE.label + " · " + LECTURE_TOPIC;
+
+  const docTitle = document.getElementById('docTitle');
+  if(docTitle) docTitle.textContent = LECTURE.title;
+
+  /* Not every page that shares this script prints a QR -- the teacher's
+     answer key has none, on purpose, so this whole block is skipped
+     rather than assumed present. */
+  const quizUrlEl = document.getElementById('quizUrl');
+  if(quizUrlEl) quizUrlEl.textContent = LECTURE.quizUrl.replace(/^https?:\/\//, '');
+
+  /* A printed sheet is unfixable once it is on paper, so the QR is built
+     from the config and its loading is checked before you print. */
+  const qr = document.getElementById('qr');
+  if(qr){
+    qr.alt = "QR code linking to the " + LECTURE.label + " quiz";
+    qr.onerror = () => {
+      const warn = document.getElementById('qrWarn');
+      if(warn) warn.style.display = 'block';
+    };
+    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data="
+           + encodeURIComponent(LECTURE.quizUrl);
+  }
+
+  /* Page numbers are counted, not typed, so adding or removing a sheet
+     needs no renumbering. */
+  const sheets = document.querySelectorAll('.sheet');
+  sheets.forEach((sheet, k) => {
+    const slot = sheet.querySelector('.pageno');
+    if(slot) slot.textContent = "Page " + (k + 1) + " / " + sheets.length;
+  });
+})();
+</script>
+</body>
+</html>

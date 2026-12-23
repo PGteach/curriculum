@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chapter 4 Exam · PGteach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  An ONLINE chapter exam. Built by scripts/build_online_exam.py from a
+  teacher file that is never published; do not edit this page by hand.
+
+  What this page holds: the questions, ENCRYPTED (AES-GCM, key from the exam
+  code through PBKDF2), and nothing else. It holds no answers -- no index, no
+  fingerprint, nothing a console can compute them from. The multiple-choice
+  answers are marked by the Google Apps Script, against a key that lives only
+  in the teacher's script project; the written answers go to the sheet as
+  typed, for the teacher to mark.
+
+  The exam code is shown by the teacher when the exam starts. Before that,
+  this page cannot show a single question.
+-->
+<style>
+  :root{
+    --ink:#16233F; --ink-soft:#5B6472; --teal:#1B6B5A; --gold:#C9963B;
+    --paper:#FAFAF7; --line:#E2E5E9; --wrong:#9C3B2E; --wrong-bg:#FDF3F2;
+    --green:#2A854E; --green-bg:#EFF6F5; --gold-pale:#FBF3E4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--paper);
+       color:var(--ink);line-height:1.55;padding:22px 16px 60px;max-width:760px;margin:0 auto}
+  header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+  .kicker{font-size:13px;color:var(--teal);font-weight:600}
+  h1{font-family:"Fraunces",Georgia,serif;font-size:27px;line-height:1.2;margin-top:4px;font-weight:600}
+  .byline{font-size:13px;color:var(--ink-soft);margin-top:6px}
+  h2{font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:600;margin:26px 0 12px;display:flex;
+     justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  h2 small{font-family:"Inter",sans-serif;font-size:13px;color:var(--ink-soft);font-weight:500}
+  p{margin:0 0 12px}
+  .ar{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic","Inter",sans-serif;color:var(--ink-soft)}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--teal)}
+  #fCode{font-family:"Courier New",monospace;letter-spacing:3px;text-transform:uppercase}
+  button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;padding:13px 18px;border:0;background:var(--ink);color:#fff;font-size:16px}
+  button.wide{display:block;width:100%;margin-top:20px}
+  button.soft{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  .msg{margin-top:12px;font-weight:600;color:var(--wrong);min-height:1.5em}
+  .rules{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin:6px 0 12px}
+  .rules li{margin:0 0 8px 18px}
+  .rules.ar li{margin:0 18px 8px 0}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 16px 12px;margin-bottom:14px}
+  .qn{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.3px;margin-bottom:4px}
+  .qt{font-weight:600;font-size:17px;line-height:1.45;margin-bottom:12px}
+  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);
+       border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-weight:500;font-size:15.5px}
+  .opt .l{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;
+          align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ink-soft)}
+  .opt.on{border-color:var(--teal);background:var(--green-bg)}
+  .opt.on .l{background:var(--teal);border-color:var(--teal);color:#fff}
+  textarea{width:100%;font:inherit;font-size:15.5px;line-height:1.5;padding:11px 13px;border:1.5px solid var(--line);
+           border-radius:10px;resize:vertical;min-height:120px;background:#fff;color:var(--ink)}
+  textarea:focus{outline:none;border-color:var(--teal)}
+  .marks{font-size:12px;font-weight:700;color:var(--gold)}
+  .top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;border-radius:0 0 12px 12px;margin:-22px -16px 16px;
+       padding:10px 16px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .top b{font-family:"Courier New",monospace;font-size:20px}
+  .top .warn{color:#FFB4A8}
+  .top span{white-space:nowrap}
+  .notice{background:var(--gold-pale);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-weight:600;font-size:14.5px}
+  .advice{border-left:4px solid var(--teal);background:#fff;border-radius:8px;padding:12px 14px;margin:14px 0;font-weight:600}
+  .big{font-family:"Fraunces",Georgia,serif;font-size:22px;font-weight:600;margin-bottom:8px}
+  /* while the exam runs: no selecting, no callouts; typing still works */
+  body.on{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body.on textarea{-webkit-user-select:text;user-select:text}
+  #veil{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+  #veil[hidden]{display:none}
+  #veil .vbox{max-width:440px}
+  #veil b{display:block;font-family:"Fraunces",Georgia,serif;font-size:24px;margin-bottom:10px}
+  #veil p{color:#D6DBE3}
+  #veil .ar{color:#D6DBE3;text-align:center}
+  #veil button{background:#fff;color:var(--ink);margin-top:10px}
+  #ask{position:fixed;inset:0;z-index:40;background:rgba(22,35,63,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+  #ask[hidden]{display:none}
+  #ask .box{background:#fff;border-radius:14px;padding:20px;max-width:440px;width:100%}
+  #ask .row{display:flex;gap:10px;margin-top:14px}
+  #ask .row button{flex:1}
+  #wm{position:fixed;inset:-30%;z-index:30;pointer-events:none;display:flex;flex-wrap:wrap;gap:46px 70px;align-content:flex-start;
+      transform:rotate(-24deg);opacity:.075;font-weight:700;font-size:15px;color:var(--ink);overflow:hidden}
+  #wm[hidden]{display:none}
+  @media print{ body *{visibility:hidden !important} body::before{content:"Printing is not allowed during the exam.";visibility:visible} }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">PGteach &middot; Programming &amp; Artificial Intelligence</div>
+  <h1>Chapter 4 Exam</h1>
+  <div class="byline">Web and Media Design &middot; Lessons 4-1 to 4-4 &middot; 70 minutes &middot; 48 marks</div>
+</header>
+<main>
+  <section id="sStart">
+    <p>Write your name and class. The exam code appears when your teacher starts the exam.</p>
+    <p class="ar">اكتب اسمك وفصلك. كود الامتحان بيظهر لما المدرّس يبدأ الامتحان.</p>
+    <label for="fName">Full name</label>
+    <input type="text" id="fName" autocomplete="off" maxlength="80">
+    <label for="fClass">Class / group</label>
+    <input type="text" id="fClass" autocomplete="off" maxlength="60">
+    <label for="fCode">Exam code</label>
+    <input type="text" id="fCode" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="12" placeholder="XXXX-XXXX">
+    <button type="button" class="wide" id="bOpen">Open the exam</button>
+    <p class="msg" id="startMsg"></p>
+  </section>
+
+  <section id="sRules" hidden>
+    <p class="big">Before you start</p>
+    <ul class="rules">
+      <li>You have <b>70 minutes</b>. The clock does not stop, not even if you close or reload the page. When it ends, the exam hands itself in.</li>
+      <li>The page goes <b>full screen</b>. Leaving it &mdash; another tab, another app, leaving full screen &mdash; hides the exam, and <b>every exit is recorded</b> with how long you were away. Your teacher sees this.</li>
+      <li>After <b>3 exits</b>, the exam hands itself in, as it is.</li>
+      <li>Copying, pasting and printing are switched off. Type your own answers.</li>
+      <li>One attempt only. After you hand in, this device cannot open the exam again.</li>
+      <li>Your mark is not shown here. Your teacher marks the exam and gives you your result.</li>
+    </ul>
+    <ul class="rules ar">
+      <li>معاك <b>70 دقيقة</b>. الوقت مش بيقف حتى لو قفلت الصفحة أو عملتلها ريفريش، ولما يخلص الامتحان بيتسلّم لوحده.</li>
+      <li>الصفحة بتبقى ملء الشاشة. لو خرجت منها — تابة تانية، أو تطبيق تاني، أو خرجت من ملء الشاشة — الامتحان بيختفي، و<b>كل خروج بيتسجّل</b> ومدته. المدرّس بيشوف ده.</li>
+      <li>بعد <b>3 مرات خروج</b>، الامتحان بيتسلّم لوحده زي ما هو.</li>
+      <li>النسخ واللصق والطباعة مقفولين. اكتب إجاباتك بنفسك.</li>
+      <li>محاولة واحدة بس. بعد ما تسلّم، الجهاز ده مش هيفتح الامتحان تاني.</li>
+      <li>الدرجة مش هتظهر هنا. المدرّس بيصحح ويقولك نتيجتك.</li>
+    </ul>
+    <button type="button" class="wide" id="bBegin">I understand &mdash; start the exam</button>
+  </section>
+
+  <section id="sResume" hidden>
+    <p class="big">Your exam is still running</p>
+    <p>The clock did not stop while the page was closed. Press to go back in; this reload has been recorded.</p>
+    <p class="ar">الوقت مش وقف وانت قافل الصفحة. دوس عشان ترجع؛ والريفريش ده اتسجّل.</p>
+    <button type="button" class="wide" id="bResume">Continue the exam</button>
+  </section>
+
+  <section id="sExam" hidden>
+    <div class="top"><span>Time left <b id="tLeft">--:--</b></span><span id="tAns"></span><span id="tExits"></span></div>
+    <div class="notice" id="notice" hidden></div>
+    <h2>Section A &middot; Multiple choice <small>24 marks &middot; 1 mark each</small></h2>
+    <div id="mcqList"></div>
+    <h2>Section B &middot; Written answers <small>24 marks</small></h2>
+    <div id="wList"></div>
+    <button type="button" class="wide" id="bHand">Hand in my exam</button>
+  </section>
+
+  <section id="sDone" hidden>
+    <p class="big">Handed in</p>
+    <p id="doneWhy"></p>
+    <div class="advice" id="sendBox">&hellip;</div>
+    <p>Your mark is not shown here: your teacher marks the exam.</p>
+    <p class="ar">الدرجة مش هتظهر هنا: المدرّس هو اللي بيصحح.</p>
+  </section>
+
+  <section id="sLocked" hidden>
+    <p class="big">This exam was already handed in on this device</p>
+    <p id="lockedWhen"></p>
+    <p class="ar">الامتحان اتسلّم قبل كده من الجهاز ده. لو فيه مشكلة، كلّم المدرّس.</p>
+    <div class="advice" id="lockBox" hidden></div>
+  </section>
+</main>
+
+<div id="veil" hidden><div class="vbox">
+  <b>The exam is hidden</b>
+  <p id="veilWhy"></p>
+  <p class="ar">الامتحان مستخبي لأنك خرجت منه. الخروج ده اتسجّل.</p>
+  <button type="button" id="bBack">Back to the exam</button>
+</div></div>
+
+<div id="ask" hidden><div class="box">
+  <p class="big">Hand in now?</p>
+  <p id="askText"></p>
+  <p class="ar">بعد التسليم مش هتقدر تغيّر أي حاجة.</p>
+  <div class="row"><button type="button" class="soft" id="bNo">Keep working</button><button type="button" id="bYes">Hand in</button></div>
+</div></div>
+
+<div id="wm" hidden aria-hidden="true"></div>
+
+<script>
+(function(){
+"use strict";
+var META = {"id": "chapter4", "title": "Chapter 4 Exam", "minutes": 70, "maxExits": 3, "iter": 400000, "salt": "P7frl+VK6FclRBw4Wy87lg==", "iv": "ZW9N9r4c6tKIXDJg", "ct": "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"};
+var RESULTS_URL = "https://script.google.com/macros/s/AKfycbxfgPaAaOTuOhyyaRI4fWLclsYF1VsDXpkDQoURb_yUIsG35Lmf2wgg0IJ7Zff_BnHn/exec";
+var KEY = "pgteach:exam:" + META.id;       /* the attempt in progress */
+var LOCK = KEY + ":done";                    /* handed in on this device */
+var QUEUE_KEY = "pgteach:exam-unsent";
+var TRY_AFTER = [0, 5000, 15000], TRY_LIMIT = 30000;
+
+function $(id){ return document.getElementById(id); }
+var S = null, Q = null, ORDER = null, timer = null, armed = false, pendingSend = null, saveT = null;
+/* A reload or a closed tab also hides the page on its way out. That is not
+   leaving the exam to look elsewhere; it is recorded as a reload instead. */
+var unloading = false;
+addEventListener("beforeunload", function(){ unloading = true; });
+
+function store(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function loadState(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } }
+function show(id){
+  ["sStart", "sRules", "sResume", "sExam", "sDone", "sLocked"].forEach(function(x){ $(x).hidden = x !== id; });
+  window.scrollTo(0, 0);
+}
+function norm(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function bytes(s){ var b = atob(s), u = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function mmss(sec){ sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+function clock(){ return S && S.startAt ? mmss((Date.now() - S.startAt) / 1000) : "0:00"; }
+function newId(){ return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+/* ---- the questions: encrypted until the code is given ---- */
+function decrypt(code){
+  if(!(window.crypto && crypto.subtle)) return Promise.reject(new Error("no crypto"));
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey("raw", enc.encode(norm(code)), "PBKDF2", false, ["deriveKey"]).then(function(base){
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(META.salt), iterations: META.iter, hash: "SHA-256" },
+                                   base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }).then(function(key){
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(META.iv) }, key, bytes(META.ct));
+  }).then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); });
+}
+
+/* ---- each student's own order, the same after a reload ---- */
+function rng(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(n, r){
+  var a = []; for(var i = 0; i < n; i++) a.push(i);
+  for(var j = n - 1; j > 0; j--){ var k = Math.floor(r() * (j + 1)), t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+
+/* ---- the exam ---- */
+function counts(){
+  var m = Q.mcq.filter(function(q){ return S.answers[q.id]; }).length;
+  var w = Q.written.filter(function(q){ return (S.written[q.id] || "").trim(); }).length;
+  return { m: m, w: w };
+}
+function bar(){
+  var c = counts();
+  $("tAns").textContent = "Answered " + c.m + "/" + Q.mcq.length + " · written " + c.w + "/" + Q.written.length;
+  $("tExits").textContent = "Exits " + S.exits + " of " + META.maxExits;
+  $("tExits").className = S.exits ? "warn" : "";
+}
+function build(){
+  var r = rng(S.seed);
+  var mo = shuffled(Q.mcq.length, r);
+  var oo = Q.mcq.map(function(q){ return shuffled(q.o.length, r); });
+  ORDER = mo.map(function(i){ return Q.mcq[i].id; });
+  var list = $("mcqList"); list.innerHTML = "";
+  mo.forEach(function(qi, n){
+    var q = Q.mcq[qi], card = document.createElement("div");
+    card.className = "card";
+    var num = document.createElement("div"); num.className = "qn"; num.textContent = "Question " + (n + 1);
+    var qt = document.createElement("div"); qt.className = "qt"; qt.textContent = q.q;
+    card.appendChild(num); card.appendChild(qt);
+    oo[qi].forEach(function(oi, j){
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt";
+      var l = document.createElement("span"); l.className = "l"; l.textContent = "ABCD".charAt(j);
+      var t = document.createElement("span"); t.textContent = q.o[oi];
+      b.appendChild(l); b.appendChild(t);
+      if(S.answers[q.id] === q.o[oi]) b.classList.add("on");
+      b.addEventListener("click", function(){
+        if(!armed) return;
+        S.answers[q.id] = q.o[oi]; store();
+        card.querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("on", x === b); });
+        bar();
+      });
+      card.appendChild(b);
+    });
+    list.appendChild(card);
+  });
+  var wl = $("wList"); wl.innerHTML = "";
+  Q.written.forEach(function(w, n){
+    var card = document.createElement("div"); card.className = "card";
+    var num = document.createElement("div"); num.className = "qn";
+    num.textContent = "Question " + (Q.mcq.length + n + 1) + " ";
+    var mk = document.createElement("span"); mk.className = "marks"; mk.textContent = "[" + w.marks + (w.marks === 1 ? " mark]" : " marks]");
+    num.appendChild(mk);
+    var qt = document.createElement("div"); qt.className = "qt"; qt.textContent = w.q;
+    var ta = document.createElement("textarea");
+    ta.rows = Math.max(4, Math.min(12, w.marks * 2 + 2));
+    ta.spellcheck = false; ta.setAttribute("autocomplete", "off"); ta.setAttribute("autocorrect", "off");
+    ta.value = S.written[w.id] || "";
+    ta.addEventListener("input", function(){
+      S.written[w.id] = ta.value;
+      if(saveT) clearTimeout(saveT);
+      saveT = setTimeout(function(){ store(); bar(); }, 400);
+    });
+    card.appendChild(num); card.appendChild(qt); card.appendChild(ta);
+    wl.appendChild(card);
+  });
+  var wm = $("wm"), label = S.name + " · " + S.cls + " · " + META.title, frag = "";
+  for(var i = 0; i < 420; i++) frag += label + "      ";   /* enough to cover a wide screen, rotated */
+  wm.textContent = frag; wm.hidden = false;
+  bar();
+}
+function tick(){
+  var left = META.minutes * 60 - (Date.now() - S.startAt) / 1000;
+  $("tLeft").textContent = mmss(left);
+  $("tLeft").className = left < 300 ? "warn" : "";
+  if(left <= 0) submit("time up");
+}
+
+/* ---- leaving the exam: hidden, counted, and at the limit, handed in ---- */
+function notice(t){ var n = $("notice"); n.textContent = t; n.hidden = false; }
+function veil(on, why){
+  $("veil").hidden = !on;
+  if(on) $("veilWhy").textContent = "You " + why + ". Exit " + S.exits + " of " + META.maxExits + " is recorded, and your teacher sees it. At " + META.maxExits + " the exam hands itself in.";
+  $("bBack").textContent = S && S.fsOn ? "Back to full screen" : "Back to the exam";
+}
+function away(why){
+  if(unloading || !armed || !S || S.submitted || S.awaySince) return;
+  S.awaySince = Date.now(); S.exits++;
+  S.log.push(why + " at " + clock());
+  store(); veil(true, why); bar();
+  if(S.exits >= META.maxExits) submit(META.maxExits + " exits");
+}
+function back(){
+  if(!armed || !S || !S.awaySince) return;
+  if(document.visibilityState === "hidden") return;
+  if(S.fsOn && !document.fullscreenElement) return;
+  if(typeof document.hasFocus === "function" && !document.hasFocus()) return;
+  S.away += Math.round((Date.now() - S.awaySince) / 1000);
+  S.awaySince = 0; store(); veil(false);
+  notice("Exit " + S.exits + " of " + META.maxExits + " recorded — your teacher sees this. At " + META.maxExits + " the exam hands itself in.");
+}
+function goFull(){
+  var el = document.documentElement;
+  if(!el.requestFullscreen) { S.fs = S.fs || "not supported"; S.fsOn = false; store(); return Promise.resolve(); }
+  return el.requestFullscreen().then(function(){ S.fs = "yes"; S.fsOn = true; store(); })
+                               .catch(function(){ if(!S.fsOn){ S.fs = "refused"; } store(); });
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden") away("left the page"); else back();
+});
+window.addEventListener("blur", function(){ away("switched away from the page"); });
+window.addEventListener("focus", back);
+document.addEventListener("fullscreenchange", function(){
+  if(!S) return;
+  if(S.fsOn && !document.fullscreenElement) away("left full screen"); else back();
+});
+$("bBack").addEventListener("click", function(){
+  if(S && S.fsOn && !document.fullscreenElement) goFull().then(back); else back();
+});
+
+/* ---- copying, pasting, printing, right-click: off while the exam runs ---- */
+["copy", "cut", "paste", "dragstart", "drop", "contextmenu"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(!armed && ev !== "contextmenu") return;
+    e.preventDefault();
+    if(ev === "paste" && S){ S.pastes++; store(); notice("Pasting is switched off in the exam. Type your answer."); }
+  }, true);
+});
+document.addEventListener("selectstart", function(e){
+  if(armed && !(e.target && e.target.closest && e.target.closest("textarea"))) e.preventDefault();
+}, true);
+document.addEventListener("keydown", function(e){
+  if(!armed) return;
+  var k = (e.key || "").toLowerCase();
+  if((e.ctrlKey || e.metaKey) && "cxvapsufgjkoi".indexOf(k) !== -1) e.preventDefault();
+  if(e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey)) e.preventDefault();
+  if(e.key === "PrintScreen" && S){ S.log.push("print-screen key at " + clock()); store(); }
+}, true);
+window.addEventListener("beforeprint", function(){ if(armed && S){ S.log.push("print at " + clock()); store(); } });
+
+/* ---- handing in ---- */
+function integrity(reason, used, away){
+  var parts = [reason === "handed in" ? "handed in by the student" : "AUTO-SUBMITTED: " + reason,
+               "time used " + mmss(used),
+               "exits " + S.exits + (S.log.length ? " (" + S.log.join("; ") + ")" : ""),
+               "away " + away + " s", "reloads " + S.reloads, "paste attempts " + S.pastes,
+               "full screen: " + (S.fs || "no")];
+  return parts.join(" · ");
+}
+function payload(reason){
+  var now = Date.now(), end = S.startAt + META.minutes * 60000;
+  var used = Math.round((Math.min(now, end) - S.startAt) / 1000);
+  var away = S.away + (S.awaySince ? Math.round((now - S.awaySince) / 1000) : 0);
+  var mcq = {}, written = {};
+  Q.mcq.forEach(function(q){ mcq[q.id] = S.answers[q.id] || ""; });
+  Q.written.forEach(function(w){ written[w.id] = S.written[w.id] || ""; });
+  return { kind: "exam", exam: META.id, lecture: META.title, id: S.id, name: S.name, "class": S.cls,
+           startedAt: new Date(S.startAt).toISOString(), submittedAt: new Date(now).toISOString(),
+           timeUsed: used, auto: reason === "handed in" ? "" : reason, exits: S.exits, secondsAway: away,
+           reloads: S.reloads, pastes: S.pastes, fullscreen: S.fs || "no", log: S.log.join("; "),
+           integrity: integrity(reason, used, away), order: ORDER || [], mcq: mcq, written: written };
+}
+function submit(reason){
+  if(!S || S.submitted) return;
+  var p = payload(reason);
+  S.submitted = reason; store();
+  armed = false; document.body.classList.remove("on");
+  if(timer){ clearInterval(timer); timer = null; }
+  try { localStorage.setItem(LOCK, JSON.stringify({ id: S.id, at: Date.now(), name: S.name, why: reason })); } catch(e){}
+  $("veil").hidden = true; $("ask").hidden = true; $("wm").hidden = true;
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+  show("sDone");
+  $("doneWhy").textContent = reason === "handed in" ? "You handed in your exam."
+    : reason === "time up" ? "Time is up: the exam handed itself in."
+    : "You left the exam " + META.maxExits + " times: it handed itself in, as it was.";
+  deliver(p, $("sendBox"));
+}
+$("bHand").addEventListener("click", function(){
+  var c = counts();
+  $("askText").textContent = "You answered " + c.m + " of " + Q.mcq.length + " multiple-choice questions and " + c.w + " of " +
+    Q.written.length + " written ones. After you hand in, you cannot change anything.";
+  $("ask").hidden = false;
+});
+$("bNo").addEventListener("click", function(){ $("ask").hidden = true; });
+$("bYes").addEventListener("click", function(){ submit("handed in"); });
+
+/* ---- delivery: the quizzes' own, read the reply and retry ---- */
+function queueRead(){ try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch(e){ return []; } }
+function queueWrite(l){ try { localStorage.setItem(QUEUE_KEY, JSON.stringify(l.slice(-5))); } catch(e){} }
+function queueAdd(p){ queueWrite(queueRead().filter(function(x){ return x.id !== p.id; }).concat([p])); }
+function queueDrop(id){ queueWrite(queueRead().filter(function(x){ return x.id !== id; })); }
+function postOnce(p){
+  var ctl = typeof AbortController === "function" ? new AbortController() : null;
+  var t = setTimeout(function(){ if(ctl) ctl.abort(); }, TRY_LIMIT);
+  return fetch(RESULTS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                              body: JSON.stringify(p), signal: ctl ? ctl.signal : undefined })
+    .then(function(res){ return res.text(); })
+    .then(function(txt){
+      clearTimeout(t);
+      var reply = null; try { reply = JSON.parse(txt); } catch(e){}
+      if(!reply || reply.ok !== true) throw new Error(reply && reply.error ? reply.error : "unreadable reply");
+      return reply;
+    }, function(err){ clearTimeout(t); throw err; });
+}
+function say(box, colour, text){ box.hidden = false; box.style.borderLeftColor = "var(--" + colour + ")"; box.textContent = text; }
+function deliver(p, box){
+  queueAdd(p); pendingSend = p;
+  var i = 0;
+  function attempt(){
+    say(box, "gold", i === 0 ? "Sending your answers…" : "The connection is slow — trying again…");
+    postOnce(p).then(function(reply){
+      queueDrop(p.id); pendingSend = null;
+      say(box, "teal", reply.duplicate ? "Sent. Your teacher already had these answers." : "Sent. Your teacher has your answers.");
+    }, function(){
+      i++;
+      if(i < TRY_AFTER.length) setTimeout(attempt, TRY_AFTER[i]);
+      else say(box, "wrong", "Not sent yet — the connection would not hold. Keep this page open and show it to your teacher. "
+                             + "It will also try again by itself the next time this page is opened on this device.");
+    });
+  }
+  attempt();
+}
+addEventListener("pagehide", function(){
+  unloading = true;
+  if(!pendingSend || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(RESULTS_URL, new Blob([JSON.stringify(pendingSend)], { type: "text/plain;charset=utf-8" })); } catch(e){}
+});
+function retryUnsent(box){
+  var list = queueRead();
+  if(!list.length) return;
+  if(box) say(box, "gold", "Sending the answers saved on this device…");
+  list.forEach(function(p){
+    postOnce(p).then(function(){ queueDrop(p.id); if(box) say(box, "teal", "Sent. Your teacher has your answers."); },
+                     function(){ if(box) say(box, "wrong", "Still not sent. Show this page to your teacher."); });
+  });
+}
+
+/* ---- start, resume, or refuse ---- */
+function run(){
+  armed = true; document.body.classList.add("on");
+  build(); show("sExam"); tick();
+  timer = setInterval(tick, 500);
+}
+$("bOpen").addEventListener("click", function(){
+  var name = $("fName").value.trim(), cls = $("fClass").value.trim(), code = $("fCode").value;
+  var msg = $("startMsg");
+  if(name.length < 3){ msg.textContent = "Write your full name."; return; }
+  if(!cls){ msg.textContent = "Write your class."; return; }
+  if(norm(code).length !== 8){ msg.textContent = "The exam code has 8 letters and numbers."; return; }
+  $("bOpen").disabled = true; msg.style.color = "var(--ink-soft)"; msg.textContent = "Checking the code…";
+  decrypt(code).then(function(q){
+    Q = q;
+    var seed = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296);
+    S = { name: name, cls: cls, code: norm(code), seed: seed, id: newId(), startAt: 0, answers: {}, written: {},
+          exits: 0, away: 0, awaySince: 0, reloads: 0, pastes: 0, log: [], fs: "", fsOn: false, submitted: "" };
+    store(); show("sRules");
+  }, function(){
+    $("bOpen").disabled = false; msg.style.color = ""; msg.textContent = "That code is not right. Check it with your teacher.";
+  });
+});
+$("bBegin").addEventListener("click", function(){
+  if(!S.startAt){ S.startAt = Date.now(); store(); }
+  goFull().then(run);
+});
+$("bResume").addEventListener("click", function(){
+  (S.fs === "yes" ? goFull() : Promise.resolve()).then(run);
+});
+
+(function boot(){
+  var lock = null;
+  try { lock = JSON.parse(localStorage.getItem(LOCK) || "null"); } catch(e){}
+  if(lock){
+    show("sLocked");
+    $("lockedWhen").textContent = "Handed in" + (lock.name ? " by " + lock.name : "") + " at " + new Date(lock.at).toLocaleString() + ".";
+    retryUnsent($("lockBox"));
+    return;
+  }
+  S = loadState();
+  if(!S || !S.code){ show("sStart"); return; }
+  decrypt(S.code).then(function(q){
+    Q = q;
+    if(!S.startAt){ show("sRules"); return; }
+    S.reloads++;
+    if(S.awaySince){ S.away += Math.round((Date.now() - S.awaySince) / 1000); S.awaySince = 0; }
+    S.log.push("reloaded at " + clock()); store();
+    if(Date.now() - S.startAt >= META.minutes * 60000){ armed = true; build(); submit("time up"); return; }
+    show("sResume");
+  }, function(){ try { localStorage.removeItem(KEY); } catch(e){} S = null; show("sStart"); });
+})();
+})();
+</script>
+</body>
+</html>

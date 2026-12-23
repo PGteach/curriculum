@@ -16,3 +16,10 @@ scripts/.dashboard-password
 scripts/.dashboard-key
 lecture*/_teacher/
 revision/*/_teacher/
+
+# the online Chapter 4 exam's questions and answers, in the clear. The repo is
+# public (raw.githubusercontent.com serves every committed file), so this data
+# file stays local; its output goes to the ignored lecture15/_teacher/, and the
+# published exam page carries the questions only encrypted. See
+# scripts/build_online_exam.py.
+scripts/tools/chapter4_exam_data.py

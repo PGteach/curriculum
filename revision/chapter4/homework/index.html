@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 Revision Homework — Ready for Chapter 4?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233F;
+  --ink-2:#31405F;
+  --soft:#5B6472;
+  --teal:#0E7C7B;
+  --teal-pale:#EFF6F5;
+  --gold:#C9963B;
+  --gold-pale:#FAF1DF;
+  --line:#D8DDE4;
+  --rule:#C3CAD4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:#8A9099;
+  line-height:1.5;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.ar{
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
+  direction:rtl; unicode-bidi:isolate;
+  font-size:10.5pt; line-height:1.85; color:var(--ink-2);
+}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- one A4 page per .sheet ---------- */
+.sheet{
+  width:210mm; min-height:297mm;
+  padding:16mm 15mm 12mm;
+  background:#fff;
+  margin:0 auto 8mm;
+  display:flex; flex-direction:column;
+  box-shadow:0 2px 14px rgba(0,0,0,.28);
+}
+.sheet > .foot{margin-top:auto}
+.foot{
+  border-top:1px solid var(--line);
+  padding-top:3mm; margin-top:6mm;
+  display:flex; justify-content:space-between;
+  font-size:8.5pt; color:var(--soft);
+}
+
+/* ---------- type ---------- */
+.brand{
+  font-size:8.5pt; font-weight:600; color:var(--teal);
+  letter-spacing:.04em; text-transform:uppercase;
+  border-bottom:2px solid var(--ink); padding-bottom:2.5mm; margin-bottom:6mm;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:23pt; line-height:1.15; letter-spacing:-.01em; margin-bottom:2mm;
+}
+.docsub{font-size:11pt; color:var(--soft); margin-bottom:7mm}
+h2{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:14pt; margin:7mm 0 3mm;
+  padding-bottom:1.5mm; border-bottom:1px solid var(--line);
+}
+.sheet > h2:first-of-type{margin-top:0}
+h3{font-size:11pt; font-weight:600; margin:5mm 0 1.5mm}
+p{font-size:10.5pt; margin-bottom:2.5mm}
+p.lead{font-size:11pt; color:var(--ink-2)}
+b,strong{font-weight:600}
+
+/* ---------- stages ---------- */
+.stages{display:flex; gap:4mm; margin:4mm 0 3mm}
+.stage{
+  flex:1; border:1px solid var(--line); border-radius:2mm;
+  padding:4mm; background:#FCFCFA;
+}
+.stage .n{
+  width:7mm; height:7mm; border-radius:50%;
+  background:var(--teal); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9pt; font-weight:600; margin-bottom:2.5mm;
+}
+.stage h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.stage p{font-size:9.5pt; color:var(--soft); margin:0}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:3mm 0; font-size:9.5pt}
+th,td{border:1px solid var(--line); padding:2.2mm 2.6mm; text-align:left; vertical-align:top}
+th{background:var(--teal-pale); color:var(--teal); font-weight:600; font-size:9pt}
+td.k{width:30%; font-weight:600}
+
+/* ---------- term list ---------- */
+.term{
+  border-left:3px solid var(--gold); padding:0 0 0 4mm; margin-bottom:4mm;
+}
+.term h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.term p{font-size:10pt; margin-bottom:1.5mm}
+
+/* ---------- fields ---------- */
+.fields{display:flex; flex-wrap:wrap; gap:2.5mm; margin:4mm 0}
+.chip{
+  border:1px solid var(--line); border-radius:20mm;
+  padding:2mm 5mm; font-size:10pt; font-weight:500; background:#FCFCFA;
+}
+
+/* ---------- write-in areas ---------- */
+.write{margin:3mm 0 5mm}
+.write .label{font-size:10pt; font-weight:600; margin-bottom:1.5mm}
+.rule{border-bottom:1px solid var(--rule); height:8mm}
+.rule.tight{height:7mm}
+ol.qs{margin:3mm 0 0 6mm; font-size:10.5pt}
+ol.qs li{margin-bottom:2mm}
+ol.qs .rule{margin-top:1.5mm}
+
+/* ---------- summary + QR ---------- */
+.summary{
+  background:var(--gold-pale); border-radius:2mm;
+  padding:5mm; margin-bottom:5mm;
+}
+.summary p{font-size:10.5pt; margin-bottom:2mm}
+.qrbox{
+  display:flex; gap:6mm; align-items:flex-start;
+  border:1px solid var(--line); border-radius:2mm;
+  padding:5mm; background:#FCFCFA;
+}
+.qrbox img{width:34mm; height:34mm; background:#fff}
+.qrbox .txt{flex:1}
+.qrbox h3{margin-top:0}
+.qrurl{
+  font-family:"JetBrains Mono",monospace; font-size:9.5pt;
+  color:var(--teal); font-weight:600; word-break:break-all; margin-top:2mm;
+}
+#qrWarn{
+  display:none; margin-top:2mm; padding:2mm 3mm;
+  background:#FBF0EE; border-left:3px solid #9C3B2E;
+  font-size:9pt; color:#9C3B2E; font-weight:600;
+}
+
+/* ---------- screen-only helper ---------- */
+#printbar{
+  position:fixed; top:0; left:0; right:0; z-index:10;
+  background:var(--ink); color:#fff;
+  padding:8px 16px; font-size:13px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+}
+#printbar button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--gold); color:#1c1200; border:0;
+  border-radius:6px; padding:6px 14px;
+}
+#pagesTop{height:44px}
+
+@media print{
+  body{background:#fff}
+  #printbar,#pagesTop{display:none}
+  .sheet{
+    margin:0; box-shadow:none; width:auto;
+    /* keep full page height in print too, or margin-top:auto has nothing to
+       push the footer against and it rides up under the last paragraph.
+       296 not 297: a hair of slack stops rounding spilling a blank page. */
+    min-height:296mm;
+    /* the page margin is 0 so Chrome cannot print its own header and
+       footer; the sheet pads itself instead */
+    padding:16mm 15mm 12mm; page-break-after:always;
+  }
+  .sheet:last-child{page-break-after:auto}
+  h2,h3{break-after:avoid}
+  table,.stages,.qrbox,.term{break-inside:avoid}
+}
+@page{size:A4; margin:0}
+
+.tdar{font-size:9pt;color:var(--soft);margin-top:.6mm}
+.namebox{display:flex;gap:5mm;margin:0 0 6mm}.namebox>div{flex:1;display:flex;align-items:flex-end;gap:2mm}.namebox span{font-size:9pt;color:var(--soft);font-weight:600}.namebox i{flex:1;border-bottom:1px solid var(--rule);height:6mm}.ex{margin:0 0 5mm;break-inside:avoid}.exhead{display:flex;gap:3mm;align-items:baseline;margin-bottom:1.5mm}.exn{flex:0 0 auto;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--teal);color:#fff;font-size:9pt;font-weight:600;display:flex;align-items:center;justify-content:center}.exq{font-size:10.5pt;font-weight:600}.src{font-size:8pt;color:var(--soft);font-style:italic;margin:0 0 1.5mm 9.5mm}.passage{font-size:10pt;line-height:1.8;background:#FCFCFA;border:1px solid var(--line);padding:3mm}.marks{font-size:9pt;font-weight:600;color:var(--gold);margin:2mm 0}.key{margin-left:9.5mm;font-size:10pt}.teacherwarn{background:#FBF0EE;border-left:3px solid #9C3B2E;padding:3mm}.summary.hw{background:var(--teal-pale)}.keygroup{font-size:9.5pt;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:5mm 0 2mm}.key ul{margin-left:4mm}.key li{margin-bottom:1mm}.key .note{font-size:9.5pt;color:var(--soft);font-style:italic;margin-top:1.5mm}ol.blanks{list-style:none;margin:3mm 0 0}ol.blanks li{display:flex;align-items:flex-end;gap:3mm;margin-bottom:4.5mm}ol.blanks li b{flex:0 0 auto;font-size:10.5pt}ol.blanks .rule{flex:1;height:6mm;border-bottom:1px solid var(--rule)}.opt{display:block;margin:1.2mm 0 0 4mm}.srcinline{font-size:8pt;color:var(--soft);font-style:italic;margin-left:2mm}ol.qs li{margin-bottom:3mm}.optlead{font-size:10pt;font-weight:600;margin:2.5mm 0 1.5mm}.fields{display:flex;flex-wrap:wrap;gap:2.5mm;margin:0 0 2mm}.chip{border:1px solid var(--line);border-radius:20mm;padding:1.5mm 4mm;font-size:10pt;background:#FCFCFA}
+.key .mq-q{font-size:9.8pt;font-weight:600;margin:2.2mm 0 .4mm}.key .mq-a{font-size:10pt;margin:0}.key .ar{font-size:9.5pt}
+.dg{margin:3mm 0 4mm}.dg svg{display:block;width:100%;height:auto}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+.principles .pr{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:1.5mm;padding:2.5mm 3.5mm;background:#FCFCFA}
+.principles .pr h4{font-size:10.5pt;margin-bottom:1mm}.principles .pr p{font-size:9.5pt;margin:0}
+</style>
+</head>
+<body data-title="Chapter 4 Revision Homework — Ready for Chapter 4?">
+
+<div id="printbar">
+  <span>Print or save as PDF — A4, margins already set. If your browser still adds a date or a file path, switch off &ldquo;Headers and footers&rdquo; in the print dialog.</span>
+  <button type="button" id="printBtn">Print this sheet</button>
+</div>
+<div id="pagesTop"></div><section class="sheet"><div class="brand" id="brand">Programming &amp; Artificial Intelligence</div><h1 id="docTitle">Ready for Chapter 4?</h1><div class="docsub">Homework &middot; Chapter 4 Revision</div><div class="namebox"><div><span>Name</span><i></i></div><div><span>Class</span><i></i></div><div><span>Date</span><i></i></div></div><div class="summary hw"><p>Everything here was taught in the session. Bring this sheet to the next class.</p><p class="ar">كل ده اتشرح في الحصة. هات الورقة المرة الجاية.</p></div><h2>Lesson 4-1 &middot; Types and characteristics of media</h2><p class="ar">الدرس 4-1 — أنواع الوسائط وخصائصها</p><div class="ex"><div class="exhead"><span class="exn">1</span><span class="exq">Fill in ( a ) to ( c ).</span></div><p class="ar">املا الفراغات من ( أ ) لـ ( جـ ).</p><div class="src">Lesson 4-1 · p.80 — Exercise 2</div><p class="passage">Each medium for conveying information has different characteristics. A website has the strengths of being able to present diverse information such as text, images, and video, and being updatable at any time. On the other hand, it has the constraints that it cannot be viewed without an ( a ) connection, and that information does not reach users unless they actively ( b ) it. In actual information dissemination, ( c ) media are often combined, such as directing viewers from a TV commercial to a website.</p><ol class="blanks"><li><b>( a )</b><span class="rule tight"></span></li><li><b>( b )</b><span class="rule tight"></span></li><li><b>( c )</b><span class="rule tight"></span></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">2</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-1 · p.78 Try 2(1); p.80 Exercise 3(1)-(2)</div><ol class="qs"><li>Choose the one that is NOT an appropriate characteristic of websites.<span class="opt">A: Information can be updated at any time.</span><span class="opt">B: Information automatically reaches users without them actively accessing it.</span><span class="opt">C: Text, images, and video can be combined and presented.</span><span class="opt">D: Two-way interaction is possible through forms and comments.</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes the characteristics of media.<span class="opt">A: Radio is a medium that conveys information through video and audio.</span><span class="opt">B: Newspapers are media highly effective at spreading information rapidly.</span><span class="opt">C: SNS is a medium that allows users to post and share information.</span><span class="opt">D: TV is a medium that allows two-way interaction with users.</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes the choice of media.<span class="opt">A: Information dissemination should always use only one medium.</span><span class="opt">B: Regardless of purpose or target audience, a website is sufficient.</span><span class="opt">C: It is important to choose the most suitable medium according to the purpose and target audience.</span><span class="opt">D: With SNS, TV and websites are not needed.</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">3</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-1 · Ministry assessments, periods 1-2 — MCQ</div><ol class="qs"><li>Which medium carries sound only, is usually one-way, and can be listened to while on the move?<span class="opt">A: TV</span><span class="opt">B: Radio</span><span class="opt">C: Newspaper</span><span class="opt">D: Website</span><div class="rule tight"></div></li><li>Which is one of the constraints of websites?<span class="opt">A: Their information cannot be updated at any time</span><span class="opt">B: They cannot offer two-way interaction</span><span class="opt">C: Most of their functions need a network connection</span><span class="opt">D: They can show text only, with no multimedia</span><div class="rule tight"></div></li><li>What does &quot;two-way&quot; communication mean in digital media?<span class="opt">A: From sender to receiver only, with no reply</span><span class="opt">B: Users can respond and share, through forms and comments</span><span class="opt">C: Reading printed content with no Internet</span><span class="opt">D: Listening to a broadcast while doing other tasks</span><div class="rule tight"></div></li><li>Which medium remains physically, as a printed medium, and can be read without the Internet?<span class="opt">A: TV</span><span class="opt">B: SNS</span><span class="opt">C: Newspaper</span><span class="opt">D: Website</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">4</span><span class="exq">Explain why an organization might use a website, TV, and SNS together rather than only one, to promote a new service. Refer to: reach, depth, and spreading by word of mouth.</span></div><p class="ar">اشرح ليه مؤسسة ممكن تستخدم موقع وتلفزيون وسوشيال مع بعض بدل وسيلة واحدة، عشان تروّج لخدمة جديدة. راجع: الانتشار، والعمق، والتناقل الشفهي.</p><div class="src">Lesson 4-1 · p.78 — Exam-style question [6]</div><div class="marks">[6 marks]</div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Lesson 4-2 &middot; Information design and user experience</h2><p class="ar">الدرس 4-2 — تصميم المعلومات وتجربة المستخدم</p><div class="ex"><div class="exhead"><span class="exn">5</span><span class="exq">Fill in ( a ) to ( c ).</span></div><p class="ar">املا الفراغات من ( أ ) لـ ( جـ ).</p><div class="src">Lesson 4-2 · p.87 — Exercise 2</div><p class="passage">When designing a website, it is important to view it from the user’s perspective. First, create a ( a ), in which a typical user image is set up as a concrete person, and clarify “what this user needs.” Next, create a ( b ), a blueprint for determining the placement and priority of information. In design, to improve viewability and clarity, the ( c ) — contrast, repetition, alignment, and proximity — should be kept in mind.</p><ol class="blanks"><li><b>( a )</b><span class="rule tight"></span></li><li><b>( b )</b><span class="rule tight"></span></li><li><b>( c )</b><span class="rule tight"></span></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">6</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-2 · p.85 Try 2(1); p.87 Exercise 3(1)-(2)</div><ol class="qs"><li>Choose the one that is NOT an appropriate piece of information to include in setting up a persona.<span class="opt">A: The user’s age and occupation</span><span class="opt">B: The user’s purpose for using the website</span><span class="opt">C: The performance of the website’s server</span><span class="opt">D: The challenges the user faces</span><div class="rule tight"></div></li><li>Choose the one that is NOT included in the four principles of design (CRAP principles).<span class="opt">A: Contrast</span><span class="opt">B: Encryption</span><span class="opt">C: Alignment</span><span class="opt">D: Proximity</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes user-centered design.<span class="opt">A: Prioritize the design that the developer finds easy to use.</span><span class="opt">B: Place the highest importance on visual design.</span><span class="opt">C: Begin the design from what the user needs.</span><span class="opt">D: Use as many of the latest technologies as possible.</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">7</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-2 · Ministry assessments, periods 2-3 and form A — MCQ</div><ol class="qs"><li>Which action applies the principle of repetition?<span class="opt">A: Making headings huge, in random colours on each page</span><span class="opt">B: Using one colour, size and font for headings on every page, and matching bullet icons</span><span class="opt">C: Scattering elements far apart in the corners of the screen</span><span class="opt">D: Hiding the main menu buttons inside complex sub-menus</span><div class="rule tight"></div></li><li>The basic rule of alignment for an interface in Arabic:<span class="opt">A: Align the main text and elements from left to right, freely</span><span class="opt">B: Place elements anywhere, with no common baseline</span><span class="opt">C: Align elements with the language direction and the design grid, main text right to left, with consistent rules</span><span class="opt">D: Fill empty space with complex decoration</span><div class="rule tight"></div></li><li>Good web design begins with:<span class="opt">A: Understanding the user, their needs and their situation — not only the designer’s taste</span><span class="opt">B: Choosing rich colours and decoration first</span><span class="opt">C: Writing back-end code and databases</span><span class="opt">D: Only making the hosting server faster</span><div class="rule tight"></div></li><li>The purpose of the principle of contrast:<span class="opt">A: Make headings clear and highlight the important elements at once</span><span class="opt">B: Use one font and colour for headings on all pages</span><span class="opt">C: Group related elements close together</span><span class="opt">D: Align texts to a common baseline</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">8</span><span class="exq">Explain why a designer creates a persona and a wireframe before choosing colors and fonts. Refer to: the user’s needs and reaching agreement with stakeholders.</span></div><p class="ar">اشرح ليه المصمم بيعمل شخصية مستخدم ومخطط هيكلي قبل ما يختار الألوان والخطوط. راجع: احتياجات المستخدم، والوصول لاتفاق مع أصحاب المصلحة.</p><div class="src">Lesson 4-2 · p.85 — Exam-style question [6]</div><div class="marks">[6 marks]</div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Lesson 4-3 &middot; Methods for evaluating websites</h2><p class="ar">الدرس 4-3 — طرق تقييم المواقع</p><div class="ex"><div class="exhead"><span class="exn">9</span><span class="exq">Fill in ( a ) to ( e ).</span></div><p class="ar">املا الفراغات من ( أ ) لـ ( هـ ).</p><div class="src">Lesson 4-3 · p.94 — Exercise 2</div><p class="passage">Methods for evaluating a website include ( a ) evaluation, which observes user voices and behavior, and ( b ) evaluation, which analyzes using numerical data. Typical indicators used in ( b ) evaluation are ( c ), which shows the number of times a page has been viewed; ( d ), which shows the proportion of visits that ended after viewing only the first page; and ( e ), which shows the proportion of visits that achieved a target action.</p><ol class="blanks"><li><b>( a )</b><span class="rule tight"></span></li><li><b>( b )</b><span class="rule tight"></span></li><li><b>( c )</b><span class="rule tight"></span></li><li><b>( d )</b><span class="rule tight"></span></li><li><b>( e )</b><span class="rule tight"></span></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">10</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-3 · p.91-92 — Try 2(1)-(2); p.94 — Exercise 3(2)</div><ol class="qs"><li>Choose ALL the terms that are part of quantitative evaluation methods.<span class="opt">A: Usability testing</span><span class="opt">B: Web analytics</span><span class="opt">C: Interviews</span><span class="opt">D: A/B testing</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes the conversion rate.<span class="opt">A: The proportion of times a page has been viewed</span><span class="opt">B: The proportion of visits that ended after viewing only the first page</span><span class="opt">C: The proportion of visits that achieved a target action (product purchase, member registration, etc.)</span><span class="opt">D: The proportion of viewed pages relative to the total number of pages on the site</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes heuristic evaluation.<span class="opt">A: Users explore the site and its usability is observed</span><span class="opt">B: Numerical data is tallied and site usage is analyzed</span><span class="opt">C: Experts identify UI problems based on rules of thumb</span><span class="opt">D: Two patterns are prepared and compared with data to see which is more effective</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">11</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-3 · Ministry assessments, periods 1-2 — MCQ</div><ol class="qs"><li>Which is a tool of qualitative evaluation, for understanding the user&#x27;s experience and the reasons for their behaviour?<span class="opt">A: Usability testing</span><span class="opt">B: Web analytics</span><span class="opt">C: A/B testing</span><span class="opt">D: The conversion rate (CVR)</span><div class="rule tight"></div></li><li>The evaluation that focuses on measuring with numbers, numerical data and clearly defined measures:<span class="opt">A: Qualitative evaluation</span><span class="opt">B: Heuristic evaluation</span><span class="opt">C: Quantitative evaluation</span><span class="opt">D: Direct interviews</span><div class="rule tight"></div></li><li>What does PV represent in web analytics?<span class="opt">A: The share of users who reached a goal</span><span class="opt">B: The total number of times a page was viewed</span><span class="opt">C: The share of users who left after the first page</span><span class="opt">D: The site&#x27;s overall bounce rate</span><div class="rule tight"></div></li><li>Which indicator measures the share of users or sessions that achieved a target action, such as registering or buying?<span class="opt">A: Page views (PV)</span><span class="opt">B: Bounce rate</span><span class="opt">C: Conversion rate (CVR)</span><span class="opt">D: Heuristic evaluation</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">12</span><span class="exq">Explain why a website team should use both qualitative and quantitative evaluation rather than only one. Refer to: what numbers show and what users’ voices show.</span></div><p class="ar">اشرح ليه فريق الموقع لازم يستخدم التقييم النوعي والكمّي مع بعض بدل واحد بس. راجع: الأرقام بتوضّح إيه، وآراء المستخدمين بتوضّح إيه.</p><div class="src">Lesson 4-3 · p.91 — Exam-style question [6]</div><div class="marks">[6 marks]</div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Lesson 4-4 &middot; The iterative improvement process</h2><p class="ar">الدرس 4-4 — عملية التحسين التكراري</p><div class="ex"><div class="exhead"><span class="exn">13</span><span class="exq">Answer the following questions.</span></div><p class="ar">جاوب على الأسئلة دي.</p><div class="src">Lesson 4-4 · p.99 — Try 1</div><ol class="qs"><li>What is the term for the improvement method that repeats the four steps Plan → Do → Check → Act?<div class="rule tight"></div></li><li>What is the term for the way of thinking that discovers problems and generates solutions from the perspective of the user?<div class="rule tight"></div></li><li>What is the term for the method in which two patterns are prepared and compared with data to see which is more effective?<div class="rule tight"></div></li><li>Name the five steps of design thinking, in order.<div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">14</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">Lesson 4-4 · p.99 — Try 2(1)-(2); p.101 — Exercise 3(1)-(2)</div><ol class="qs"><li>Choose the one that corresponds to “Check” in the PDCA cycle.<span class="opt">A: Set the goal of reducing the bounce rate by 10%.</span><span class="opt">B: Change the design of the homepage.</span><span class="opt">C: Measure the bounce rate after the change.</span><span class="opt">D: Consider another improvement measure.</span><div class="rule tight"></div></li><li>Choose the one that is NOT an appropriate way of conducting A/B testing.<span class="opt">A: Prepare two patterns and compare them.</span><span class="opt">B: Change multiple elements at the same time.</span><span class="opt">C: Make decisions only after collecting a sufficient amount of data.</span><span class="opt">D: Show each pattern to actual users.</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes design thinking.<span class="opt">A: A method that uses numerical data to analyze website usage.</span><span class="opt">B: A way of thinking that leads to discovering problems and generating solutions from the perspective of the user.</span><span class="opt">C: A method in which experts identify UI problems based on rules of thumb.</span><span class="opt">D: A method of creating a blueprint that roughly shows the layout of a web page.</span><div class="rule tight"></div></li><li>Choose the one that most appropriately describes the website improvement process.<span class="opt">A: If a perfect website is built initially, no improvement is needed.</span><span class="opt">B: It is enough to improve only the visual design.</span><span class="opt">C: It is important to gradually improve by repeating evaluation and improvement.</span><span class="opt">D: All improvements should be done with A/B testing alone.</span><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">15</span><span class="exq">Fill in ( a ) to ( f ).</span></div><p class="ar">املا الفراغات من ( أ ) لـ ( و ).</p><div class="src">Lesson 4-4 · p.101 — Exercise 2</div><p class="passage">As a method for improving websites, there is the ( a ) cycle. It repeats four steps: ( b ), in which goals are set; ( c ), in which the plan is executed; ( d ), in which results are measured; and ( e ), in which improvement measures are considered. Also, ( f ), in which two patterns are prepared and compared with data to see which is more effective, is a useful method.</p><ol class="blanks"><li><b>( a )</b><span class="rule tight"></span></li><li><b>( b )</b><span class="rule tight"></span></li><li><b>( c )</b><span class="rule tight"></span></li><li><b>( d )</b><span class="rule tight"></span></li><li><b>( e )</b><span class="rule tight"></span></li><li><b>( f )</b><span class="rule tight"></span></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Homework</h2><p class="ar">كمّل بهدوء وراجع الكتيّب لو احتجت.</p><div class="ex"><div class="exhead"><span class="exn">16</span><span class="exq">Explain why a website team improves in repeated PDCA cycles instead of trying to build a perfect site in one go. Refer to: measuring results and acting on them.</span></div><p class="ar">اشرح ليه فريق الموقع بيحسّن في دورات PDCA متكررة بدل ما يحاول يبني موقع مثالي مرة واحدة. راجع: قياس النتايج والتصرف على أساسها.</p><div class="src">Lesson 4-4 · p.99 — Exam-style question [6]</div><div class="marks">[6 marks]</div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Before you hand this in</h2><div class="summary"><p>Check every answer against the booklet. Bring anything you could not work out to the next session.</p><p class="ar">راجع كل إجابة على الكتيّب. وأي حاجة معرفتش تحلها هاتها معاك المرة الجاية.</p></div><div class="summary hw"><p><b>The exam is done in class.</b> Your teacher will show the code to scan during the lesson.</p><p class="ar">الامتحان بيتحل في الحصة. المدرّس هيعرض الكود تمسحوه وقتها.</p></div><h2>My notes</h2><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><script>
+/* ============================================================
+   LECTURE CONFIG
+   This is the only block scripts/new_lecture.py rewrites.
+   The QR code and the printed URL both come from it, so a
+   reprinted handout can never point at a stale link.
+   ============================================================ */
+const SITE_BASE     = "https://pgteach.github.io/curriculum";
+const LECTURE_NUM   = 4;
+const PAGE_PATH     = "revision/chapter4";   /* a revision, not a lecture */
+const PAGE_LABEL    = "Chapter 4 Revision";
+const LECTURE_TITLE = "Ready for Chapter 4?";
+const LECTURE_TOPIC = "Programming & Artificial Intelligence";
+/* One knob for this lecture's colour: every teal accent on the page follows
+   it, so lecture 2 does not have to look identical to lecture 1. The quiz is
+   deliberately left on the standard palette, where green and red mean right
+   and wrong and must not drift. */
+const LECTURE_ACCENT = "#4A3F8F";
+
+const LECTURE = {
+  num:     LECTURE_NUM,
+  label:   PAGE_LABEL,
+  title:   LECTURE_TITLE,
+  quizUrl: SITE_BASE + "/" + PAGE_PATH + "/quiz"
+};
+
+
+/* a very light version of the accent, for panel backgrounds */
+function tint(hex, amount){
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  const mix = v => Math.round(v + (255 - v) * amount);
+  return "rgb(" + mix((n >> 16) & 255) + "," + mix((n >> 8) & 255) + "," + mix(n & 255) + ")";
+}
+
+function applyAccent(){
+  const root = document.documentElement.style;
+  root.setProperty('--teal', LECTURE_ACCENT);
+  root.setProperty('--teal-pale', tint(LECTURE_ACCENT, 0.90));
+}
+
+(function(){
+  /* Printing must never depend on anything below this line working. Bound
+     first and unconditionally, because binding it last is exactly what
+     broke it: a getElementById() further down returned null on a page
+     that has no QR panel (the teacher's answer key does not), the .textContent
+     on it threw, and the IIFE stopped three lines before ever reaching the
+     print button -- with no error the user could see, the button just did
+     nothing. */
+  const printBtn = document.getElementById('printBtn');
+  if(printBtn) printBtn.onclick = () => window.print();
+
+  applyAccent();
+  /* The browser names a saved or printed PDF after the title, so every
+     document names itself through data-title on the body element. Without it all
+     of them -- homework, answer key, exam -- saved as "Handout". */
+  const named = (document.body && document.body.getAttribute)
+    ? document.body.getAttribute("data-title") : null;
+  document.title = named || (LECTURE.label + " Handout — " + LECTURE.title + " · PGteach");
+
+  const brand = document.getElementById('brand');
+  if(brand) brand.textContent = LECTURE.label + " · " + LECTURE_TOPIC;
+
+  const docTitle = document.getElementById('docTitle');
+  if(docTitle) docTitle.textContent = LECTURE.title;
+
+  /* Not every page that shares this script prints a QR -- the teacher's
+     answer key has none, on purpose, so this whole block is skipped
+     rather than assumed present. */
+  const quizUrlEl = document.getElementById('quizUrl');
+  if(quizUrlEl) quizUrlEl.textContent = LECTURE.quizUrl.replace(/^https?:\/\//, '');
+
+  /* A printed sheet is unfixable once it is on paper, so the QR is built
+     from the config and its loading is checked before you print. */
+  const qr = document.getElementById('qr');
+  if(qr){
+    qr.alt = "QR code linking to the " + LECTURE.label + " quiz";
+    qr.onerror = () => {
+      const warn = document.getElementById('qrWarn');
+      if(warn) warn.style.display = 'block';
+    };
+    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data="
+           + encodeURIComponent(LECTURE.quizUrl);
+  }
+
+  /* Page numbers are counted, not typed, so adding or removing a sheet
+     needs no renumbering. */
+  const sheets = document.querySelectorAll('.sheet');
+  sheets.forEach((sheet, k) => {
+    const slot = sheet.querySelector('.pageno');
+    if(slot) slot.textContent = "Page " + (k + 1) + " / " + sheets.length;
+  });
+})();
+</script>
+</body>
+</html>

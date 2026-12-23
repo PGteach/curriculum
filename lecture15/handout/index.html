@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 15 Booklet — What makes a website better?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233F;
+  --ink-2:#31405F;
+  --soft:#5B6472;
+  --teal:#0E7C7B;
+  --teal-pale:#EFF6F5;
+  --gold:#C9963B;
+  --gold-pale:#FAF1DF;
+  --line:#D8DDE4;
+  --rule:#C3CAD4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:#8A9099;
+  line-height:1.5;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.ar{
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
+  direction:rtl; unicode-bidi:isolate;
+  font-size:10.5pt; line-height:1.85; color:var(--ink-2);
+}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- one A4 page per .sheet ---------- */
+.sheet{
+  width:210mm; min-height:297mm;
+  padding:16mm 15mm 12mm;
+  background:#fff;
+  margin:0 auto 8mm;
+  display:flex; flex-direction:column;
+  box-shadow:0 2px 14px rgba(0,0,0,.28);
+}
+.sheet > .foot{margin-top:auto}
+.foot{
+  border-top:1px solid var(--line);
+  padding-top:3mm; margin-top:6mm;
+  display:flex; justify-content:space-between;
+  font-size:8.5pt; color:var(--soft);
+}
+
+/* ---------- type ---------- */
+.brand{
+  font-size:8.5pt; font-weight:600; color:var(--teal);
+  letter-spacing:.04em; text-transform:uppercase;
+  border-bottom:2px solid var(--ink); padding-bottom:2.5mm; margin-bottom:6mm;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:23pt; line-height:1.15; letter-spacing:-.01em; margin-bottom:2mm;
+}
+.docsub{font-size:11pt; color:var(--soft); margin-bottom:7mm}
+h2{
+  font-family:"Fraunces",Georgia,serif; font-weight:600;
+  font-size:14pt; margin:7mm 0 3mm;
+  padding-bottom:1.5mm; border-bottom:1px solid var(--line);
+}
+.sheet > h2:first-of-type{margin-top:0}
+h3{font-size:11pt; font-weight:600; margin:5mm 0 1.5mm}
+p{font-size:10.5pt; margin-bottom:2.5mm}
+p.lead{font-size:11pt; color:var(--ink-2)}
+b,strong{font-weight:600}
+
+/* ---------- stages ---------- */
+.stages{display:flex; gap:4mm; margin:4mm 0 3mm}
+.stage{
+  flex:1; border:1px solid var(--line); border-radius:2mm;
+  padding:4mm; background:#FCFCFA;
+}
+.stage .n{
+  width:7mm; height:7mm; border-radius:50%;
+  background:var(--teal); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9pt; font-weight:600; margin-bottom:2.5mm;
+}
+.stage h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.stage p{font-size:9.5pt; color:var(--soft); margin:0}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:3mm 0; font-size:9.5pt}
+th,td{border:1px solid var(--line); padding:2.2mm 2.6mm; text-align:left; vertical-align:top}
+th{background:var(--teal-pale); color:var(--teal); font-weight:600; font-size:9pt}
+td.k{width:30%; font-weight:600}
+
+/* ---------- term list ---------- */
+.term{
+  border-left:3px solid var(--gold); padding:0 0 0 4mm; margin-bottom:4mm;
+}
+.term h4{font-size:11pt; font-weight:600; margin-bottom:1mm}
+.term p{font-size:10pt; margin-bottom:1.5mm}
+
+/* ---------- fields ---------- */
+.fields{display:flex; flex-wrap:wrap; gap:2.5mm; margin:4mm 0}
+.chip{
+  border:1px solid var(--line); border-radius:20mm;
+  padding:2mm 5mm; font-size:10pt; font-weight:500; background:#FCFCFA;
+}
+
+/* ---------- write-in areas ---------- */
+.write{margin:3mm 0 5mm}
+.write .label{font-size:10pt; font-weight:600; margin-bottom:1.5mm}
+.rule{border-bottom:1px solid var(--rule); height:8mm}
+.rule.tight{height:7mm}
+ol.qs{margin:3mm 0 0 6mm; font-size:10.5pt}
+ol.qs li{margin-bottom:2mm}
+ol.qs .rule{margin-top:1.5mm}
+
+/* ---------- summary + QR ---------- */
+.summary{
+  background:var(--gold-pale); border-radius:2mm;
+  padding:5mm; margin-bottom:5mm;
+}
+.summary p{font-size:10.5pt; margin-bottom:2mm}
+.qrbox{
+  display:flex; gap:6mm; align-items:flex-start;
+  border:1px solid var(--line); border-radius:2mm;
+  padding:5mm; background:#FCFCFA;
+}
+.qrbox img{width:34mm; height:34mm; background:#fff}
+.qrbox .txt{flex:1}
+.qrbox h3{margin-top:0}
+.qrurl{
+  font-family:"JetBrains Mono",monospace; font-size:9.5pt;
+  color:var(--teal); font-weight:600; word-break:break-all; margin-top:2mm;
+}
+#qrWarn{
+  display:none; margin-top:2mm; padding:2mm 3mm;
+  background:#FBF0EE; border-left:3px solid #9C3B2E;
+  font-size:9pt; color:#9C3B2E; font-weight:600;
+}
+
+/* ---------- screen-only helper ---------- */
+#printbar{
+  position:fixed; top:0; left:0; right:0; z-index:10;
+  background:var(--ink); color:#fff;
+  padding:8px 16px; font-size:13px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+}
+#printbar button{
+  font:inherit; font-weight:600; cursor:pointer;
+  background:var(--gold); color:#1c1200; border:0;
+  border-radius:6px; padding:6px 14px;
+}
+#pagesTop{height:44px}
+
+@media print{
+  body{background:#fff}
+  #printbar,#pagesTop{display:none}
+  .sheet{
+    margin:0; box-shadow:none; width:auto;
+    /* keep full page height in print too, or margin-top:auto has nothing to
+       push the footer against and it rides up under the last paragraph.
+       296 not 297: a hair of slack stops rounding spilling a blank page. */
+    min-height:296mm;
+    /* the page margin is 0 so Chrome cannot print its own header and
+       footer; the sheet pads itself instead */
+    padding:16mm 15mm 12mm; page-break-after:always;
+  }
+  .sheet:last-child{page-break-after:auto}
+  h2,h3{break-after:avoid}
+  table,.stages,.qrbox,.term{break-inside:avoid}
+}
+@page{size:A4; margin:0}
+
+.code{font-family:'JetBrains Mono',monospace;font-size:9pt;line-height:1.5;background:#F4F6F8;border:1px solid var(--line);border-radius:2mm;padding:2.5mm 3.5mm;margin:1.5mm 0 2.5mm 9.5mm;white-space:pre;font-variant-ligatures:none}.sheet>.code,.summary .code,.fcrow .code{margin-left:0}.fcrow{display:flex;gap:6mm;align-items:flex-start;margin:2mm 0 3mm}.fcrow>div{flex:1;min-width:0}.key li,.key .mq-a{white-space:pre-line}.key .anscode{font-family:'JetBrains Mono',monospace;font-size:8.8pt;line-height:1.45;white-space:pre;font-variant-ligatures:none}
+.namebox{display:flex;gap:5mm;margin:0 0 6mm}.namebox>div{flex:1;display:flex;align-items:flex-end;gap:2mm}.namebox span{font-size:9pt;color:var(--soft);font-weight:600}.namebox i{flex:1;border-bottom:1px solid var(--rule);height:6mm}.ex{margin:0 0 5mm;break-inside:avoid}.exhead{display:flex;gap:3mm;align-items:baseline;margin-bottom:1.5mm}.exn{flex:0 0 auto;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--teal);color:#fff;font-size:9pt;font-weight:600;display:flex;align-items:center;justify-content:center}.exq{font-size:10.5pt;font-weight:600}.src{font-size:8pt;color:var(--soft);font-style:italic;margin:0 0 1.5mm 9.5mm}.passage{font-size:10pt;line-height:1.8;background:#FCFCFA;border:1px solid var(--line);padding:3mm}.marks{font-size:9pt;font-weight:600;color:var(--gold);margin:2mm 0}.key{margin-left:9.5mm;font-size:10pt}.teacherwarn{background:#FBF0EE;border-left:3px solid #9C3B2E;padding:3mm}.summary.hw{background:var(--teal-pale)}.keygroup{font-size:9.5pt;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:5mm 0 2mm}.key ul{margin-left:4mm}.key li{margin-bottom:1mm}.key .note{font-size:9.5pt;color:var(--soft);font-style:italic;margin-top:1.5mm}ol.blanks{list-style:none;margin:3mm 0 0}ol.blanks li{display:flex;align-items:flex-end;gap:3mm;margin-bottom:4.5mm}ol.blanks li b{flex:0 0 auto;font-size:10.5pt}ol.blanks .rule{flex:1;height:6mm;border-bottom:1px solid var(--rule)}.opt{display:block;margin:1.2mm 0 0 4mm}.srcinline{font-size:8pt;color:var(--soft);font-style:italic;margin-left:2mm}ol.qs li{margin-bottom:3mm}.optlead{font-size:10pt;font-weight:600;margin:2.5mm 0 1.5mm}.fields{display:flex;flex-wrap:wrap;gap:2.5mm;margin:0 0 2mm}.chip{border:1px solid var(--line);border-radius:20mm;padding:1.5mm 4mm;font-size:10pt;background:#FCFCFA}
+.key .mq-q{font-size:9.8pt;font-weight:600;margin:2.2mm 0 .4mm}.key .mq-a{font-size:10pt;margin:0}.key .ar{font-size:9.5pt}
+.dg{margin:3mm 0 4mm}.dg svg{display:block;width:100%;height:auto}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+.principles .pr{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:1.5mm;padding:2.5mm 3.5mm;background:#FCFCFA}
+.principles .pr h4{font-size:10.5pt;margin-bottom:1mm}.principles .pr p{font-size:9.5pt;margin:0}
+</style>
+</head>
+<body data-title="Lecture 15 Booklet — What makes a website better?">
+
+<div id="printbar">
+  <span>Print or save as PDF — A4, margins already set. If your browser still adds a date or a file path, switch off &ldquo;Headers and footers&rdquo; in the print dialog.</span>
+  <button type="button" id="printBtn">Print this sheet</button>
+</div>
+<div id="pagesTop"></div><section class="sheet"><div class="brand" id="brand">Programming &amp; Artificial Intelligence</div><h1 id="docTitle">What makes a website better?</h1><div class="docsub">Student Booklet &middot; Lecture 15</div><div class="namebox"><div><span>Name</span><i></i></div><div><span>Class</span><i></i></div><div><span>Date</span><i></i></div></div><h2>Before we start &middot; lesson 4-3 and Qureo 43-45</h2><table><tr><th style="width:30%">Word</th><th>Meaning</th></tr><tr><td class="k">Qualitative / quantitative</td><td>why, from users&#8217; voices / how much, from numbers</td></tr><tr><td class="k">PV, bounce rate, CVR</td><td>views / visits that left after page 1 / visits that reached the goal</td></tr><tr><td class="k">Heuristic evaluation</td><td>experts check the UI by rules of thumb</td></tr><tr><td class="k">margin, .class, &lt;nav&gt;</td><td>space outside / many elements / the menu</td></tr></table><p><b>Unit 4 &middot; Web and Media Design.</b> 4-1 media, 4-2 design for the user, 4-3 evaluation (done) &middot; <b>4-4 The iterative improvement process for websites (today)</b> &mdash; the last lesson of the unit.</p><h2>The first version is only a guess</h2><p>A website is never truly finished. The first version is only a best guess, and a team learns what truly works only after real people use it. That is why good teams improve in loops: they plan a change, make it, measure the result, and act on what they learn &mdash; the PDCA cycle. They also design from the user&#8217;s side (design thinking) and test real choices with data (A/B testing). Small, repeated improvements are better than waiting for one perfect launch.</p><div class="summary"><p><b>Today&#8217;s question.</b> Why is improving a website a repeated loop rather than a one-time job, and how do teams decide what to change?</p><p class="ar">ليه تحسين الموقع عملية متكررة مش مهمة بتتعمل مرة واحدة، وإزاي الفرق بتقرر تغيّر إيه؟</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 1 &middot; The PDCA cycle</h2><div class="dg"><svg viewBox="0 0 900 300" role="img" aria-label="The PDCA cycle: Plan, Do, Check, Act, and round again, each round improving the site a little">
+  <defs>
+    <marker id="pdA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+  </defs>
+  <g font-size="16" text-anchor="middle">
+    <circle cx="450" cy="150" r="58" fill="var(--gold-pale)" stroke="var(--gold)" stroke-width="3"/>
+    <text x="450" y="146" font-weight="700" fill="var(--ink)">a better</text>
+    <text x="450" y="168" font-weight="700" fill="var(--ink)">website</text>
+    <rect x="335" y="8" width="230" height="62" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="450" y="34" font-size="20" font-weight="700" fill="var(--ink)">1 &#183; Plan</text>
+    <text x="450" y="58" fill="var(--soft)">set a goal, plan a change</text>
+    <rect x="640" y="119" width="240" height="62" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="760" y="145" font-size="20" font-weight="700" fill="var(--ink)">2 &#183; Do</text>
+    <text x="760" y="169" fill="var(--soft)">make the change</text>
+    <rect x="335" y="230" width="230" height="62" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="450" y="256" font-size="20" font-weight="700" fill="var(--ink)">3 &#183; Check</text>
+    <text x="450" y="280" fill="var(--soft)">measure the result</text>
+    <rect x="20" y="119" width="240" height="62" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="140" y="145" font-size="20" font-weight="700" fill="var(--ink)">4 &#183; Act</text>
+    <text x="140" y="169" fill="var(--soft)">keep it, or change the plan</text>
+    <path class="go" d="M570,40 Q740,45 760,112" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#pdA)"/>
+    <path class="go" d="M760,186 Q740,255 572,261" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#pdA)"/>
+    <path class="go" d="M330,261 Q160,255 140,188" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#pdA)"/>
+    <path class="go" d="M140,112 Q160,45 328,40" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#pdA)"/>
+  </g>
+</svg></div><div class="term"><h4>PDCA cycle</h4><p>A method that continuously advances improvement by repeating four steps &mdash; Plan, Do, Check, Act. Used widely, in business improvement and quality management, not just websites.</p><p class="ar">طريقة بتدفع التحسين باستمرار بتكرار أربع خطوات: خطّط، نفّذ، تحقّق، تصرّف.</p></div><table><tr><th style="width:11%">Step</th><th style="width:36%">Description</th><th>Example in website improvement</th></tr><tr><td class="k">Plan</td><td>Set goals and create a plan for improvement</td><td>Set the goal &#8220;reduce the bounce rate by 10%&#8221; and plan a redesign of the home page</td></tr><tr><td class="k">Do</td><td>Execute according to the plan</td><td>Change the design of the home page</td></tr><tr><td class="k">Check</td><td>Measure results and evaluate how far the goal was reached</td><td>Measure the bounce rate after the change: was the 10% reduction reached?</td></tr><tr><td class="k">Act</td><td>Based on the evaluation, consider the next measures</td><td>If the effect is enough, continue; if not, try the headings or image placement next</td></tr></table><p>The important point: not to aim for completion in one round, but to improve gradually through repetition. The Arabic book: Check compares the result with the starting point and the goal; Act keeps or widens what worked, or changes the plan; a change may be small or large, depending on the goal and the evidence.</p><div class="summary hw"><p><b>Pause &amp; think.</b> Which step tells you whether your change worked? Check &mdash; you measure the result. Why change one thing at a time? So that at Check you know which change made the difference.</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Run the PDCA loop &middot; the club&#8217;s event page</h2><p>12 sign-ups in every 100 visits; goal: 20. One change per round.</p><table><tr><th style="width:12%">Round</th><th>Plan: one change</th><th style="width:14%">Check</th><th style="width:28%">Act</th></tr><tr><td>1</td><td>A big moving photo banner</td><td>10</td><td>undo it: it made things worse</td></tr><tr><td>2</td><td>A shorter form: 3 boxes, not 8</td><td>18</td><td>keep it; not at 20 yet</td></tr><tr><td>3</td><td>A big Sign up button at the top</td><td>22</td><td>keep it: goal reached &mdash; set a new goal</td></tr></table><h2>Which PDCA step?</h2><table><tr><th>Action</th><th style="width:16%">Step</th></tr><tr><td>Set the goal &#8220;reduce the bounce rate by 10%&#8221; and plan a new home page</td><td>Plan</td></tr><tr><td>Change the design of the home page, as planned</td><td>Do</td></tr><tr><td>Measure the bounce rate after the change and compare it with the goal</td><td>Check</td></tr><tr><td>It worked only a little, so plan to move the headings and pictures next</td><td>Act</td></tr><tr><td>Count how many of ten classmates find Sign up in five seconds, after the change</td><td>Check</td></tr><tr><td>The new button raised sign-ups from 40% to 50%: keep it on every page</td><td>Act</td></tr><tr><td>Decide the goal &#8220;8 of 10 students find Sign up in five seconds&#8221;</td><td>Plan</td></tr><tr><td>Upload the new, shorter form to the site</td><td>Do</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 2 &middot; Design thinking</h2><div class="dg"><svg viewBox="0 0 900 230" role="img" aria-label="Design thinking in five steps: empathize, define, ideate, prototype, test; after testing you may go back to an earlier step">
+  <defs>
+    <marker id="dtA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--teal)"/></marker>
+    <marker id="dtB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"/></marker>
+  </defs>
+  <g font-size="16" text-anchor="middle">
+    <rect x="8" y="60" width="152" height="96" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="84" y="98" font-size="28">&#129309;</text>
+    <text x="84" y="130" font-weight="700" fill="var(--ink)">1 Empathize</text>
+    <rect x="192" y="60" width="152" height="96" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="268" y="98" font-size="28">&#127919;</text>
+    <text x="268" y="130" font-weight="700" fill="var(--ink)">2 Define</text>
+    <rect x="376" y="60" width="152" height="96" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="452" y="98" font-size="28">&#128161;</text>
+    <text x="452" y="130" font-weight="700" fill="var(--ink)">3 Ideate</text>
+    <rect x="560" y="60" width="152" height="96" rx="14" fill="#fff" stroke="var(--teal)" stroke-width="3"/>
+    <text x="636" y="98" font-size="28">&#9999;&#65039;</text>
+    <text x="636" y="130" font-weight="700" fill="var(--ink)">4 Prototype</text>
+    <rect x="744" y="60" width="148" height="96" rx="14" fill="var(--teal-pale)" stroke="var(--teal)" stroke-width="3"/>
+    <text x="818" y="98" font-size="28">&#129514;</text>
+    <text x="818" y="130" font-weight="700" fill="var(--ink)">5 Test</text>
+    <path class="go" d="M162,108 L186,108" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#dtA)"/>
+    <path class="go" d="M346,108 L370,108" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#dtA)"/>
+    <path class="go" d="M530,108 L554,108" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#dtA)"/>
+    <path class="go" d="M714,108 L738,108" stroke="var(--teal)" stroke-width="3" fill="none" marker-end="url(#dtA)"/>
+    <path d="M818,160 L818,200 L84,200 L84,162" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#dtB)"/>
+    <path d="M818,56 L818,22 L268,22 L268,54" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#dtB)"/>
+    <text x="450" y="222" font-weight="700" fill="var(--gold)">go back when the test says so</text>
+    <text x="540" y="16" fill="var(--gold)">or back to Define</text>
+  </g>
+</svg></div><div class="term"><h4>design thinking</h4><p>A way of thinking that leads to discovering problems and generating solutions from the perspective of the user, in five steps. Based on the test, you may go back to Empathize or Define.</p><p class="ar">طريقة مرنة لفهم المشكلة من منظور المستخدم وتجربة حلول؛ وممكن نرجع بين الخطوات.</p></div><table><tr><th style="width:18%">Step</th><th style="width:44%">Description</th><th>The club&#8217;s page</th></tr><tr><td class="k">1 Empathize</td><td>Put yourself in the user&#8217;s position; understand their challenges and needs (observation, questions, research)</td><td>watch five students try to sign up on their phones</td></tr><tr><td class="k">2 Define</td><td>From what you learned, clarify the problem to be solved</td><td>&#8220;students on phones cannot find Sign up&#8221;</td></tr><tr><td class="k">3 Ideate</td><td>Generate many ideas to solve the problem</td><td>twenty ideas in ten minutes</td></tr><tr><td class="k">4 Prototype</td><td>Quickly create a prototype from the ideas</td><td>a paper sketch with a big button at the top</td></tr><tr><td class="k">5 Test</td><td>Have users try it; collect their feedback</td><td>five students try the sketch</td></tr></table><table><tr><th>Worked example &middot; statement</th><th style="width:30%">Answer</th></tr><tr><td>The PDCA cycle repeats Plan &rarr; Do &rarr; Check &rarr; Act.</td><td>True</td></tr><tr><td>Design thinking solves problems from the developer&#8217;s perspective.</td><td><b>False</b> &mdash; the user&#8217;s</td></tr><tr><td>In A/B testing, change only one element at a time.</td><td>True</td></tr><tr><td>The PDCA cycle is complete after one execution.</td><td><b>False</b> &mdash; it is repeated</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 3 &middot; A/B testing</h2><div class="dg"><svg viewBox="0 0 900 230" role="img" aria-label="A/B testing: the same page with a red Buy button for half the visitors and a blue one for the other half; only one thing differs, and the clicks decide">
+  <defs>
+    <marker id="abA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--soft)"/></marker>
+  </defs>
+  <g font-size="16" text-anchor="middle">
+    <text x="80" y="105" font-size="40">&#128101;</text>
+    <text x="80" y="138" fill="var(--soft)">visitors,</text>
+    <text x="80" y="158" fill="var(--soft)">split at random</text>
+    <path class="go" d="M140,100 L290,55" stroke="var(--soft)" stroke-width="3" fill="none" marker-end="url(#abA)"/>
+    <path class="go" d="M140,120 L290,170" stroke="var(--soft)" stroke-width="3" fill="none" marker-end="url(#abA)"/>
+    <rect x="300" y="12" width="270" height="90" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="330" y="64" font-size="22" font-weight="700" fill="var(--ink)">A</text>
+    <rect x="360" y="26" width="190" height="16" rx="4" fill="var(--line)"/>
+    <rect x="360" y="56" width="110" height="34" rx="8" fill="#C0392B"/>
+    <text x="415" y="79" font-weight="700" fill="#fff">Buy</text>
+    <rect x="300" y="126" width="270" height="90" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="330" y="178" font-size="22" font-weight="700" fill="var(--ink)">B</text>
+    <rect x="360" y="140" width="190" height="16" rx="4" fill="var(--line)"/>
+    <rect x="360" y="170" width="110" height="34" rx="8" fill="#2E6FB8"/>
+    <text x="415" y="193" font-weight="700" fill="#fff">Buy</text>
+    <path class="go" d="M578,57 L650,57" stroke="var(--soft)" stroke-width="3" fill="none" marker-end="url(#abA)"/>
+    <path class="go" d="M578,171 L650,171" stroke="var(--soft)" stroke-width="3" fill="none" marker-end="url(#abA)"/>
+    <text x="760" y="52" font-size="20" font-weight="700" fill="var(--ink)">clicks on A</text>
+    <text x="760" y="78" fill="var(--soft)">one difference only</text>
+    <text x="760" y="166" font-size="20" font-weight="700" fill="var(--ink)">clicks on B</text>
+    <text x="760" y="192" fill="var(--soft)">enough data, then decide</text>
+  </g>
+</svg></div><div class="term"><h4>A/B testing</h4><p>Two patterns, A and B, are prepared, each is shown to real users, and the data decides which is more effective. e.g., a red Buy button (A) against a blue one (B).</p><p class="ar">مقارنة نسختين A و B بمقياس محدد من الأول، والزوار بيتوزّعوا عشوائيًا قدر الإمكان.</p></div><table><tr><th style="width:42%">Key point</th><th>Why</th></tr><tr><td class="k">Change only one element at a time</td><td>if several change, you cannot tell which change produced the effect</td></tr><tr><td class="k">Decide only after enough data</td><td>with a few visitors, chance can pick the &#8220;winner&#8221;</td></tr></table><p>The Arabic book adds: decide the metric and the analysis plan before the test; split users or visits between A and B as randomly as possible; a bundle of changes measures the bundle, not each element.</p><table><tr><th>Run an A/B test (true rates: A 10%, B 13%)</th><th style="width:30%">What you see</th></tr><tr><td>20 visitors each, several runs</td><td>the winner changes from run to run</td></tr><tr><td>1,000 visitors each</td><td>B wins almost every time</td></tr></table><table><tr><th>Looks right, but is wrong</th><th style="width:40%">Why</th></tr><tr><td>Change several elements at once in an A/B test.</td><td>You cannot tell which one worked.</td></tr><tr><td>A perfect first website needs no improvement.</td><td>Improve gradually by repeating.</td></tr><tr><td>All improvements should be done with A/B testing alone.</td><td>PDCA and design thinking matter too.</td></tr></table><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><div class="summary"><p><b>Exam-style question &middot; 6 marks.</b> Explain why a website team improves in repeated PDCA cycles instead of trying to build a perfect site in one go. Refer to: measuring results and acting on them.</p><p class="ar">خطة الإجابة: أول نسخة تخمين؛ خطّط هدف، نفّذ تغيير، قيس النتيجة بالهدف، تصرّف: ثبّت اللي نجح أو غيّر الخطة، وكرّر.</p></div><h2>Think as an engineer &middot; the club&#8217;s event page</h2><div class="summary hw"><p>1 &middot; Check first: measure a starting number (how many of ten classmates find Sign up in five seconds). 2 &middot; Plan one change for one group (e.g. small phones), with a goal as a number (&#8220;8 of 10&#8221;). 3 &middot; Do, Check, Act &mdash; and choose one element for an A/B test, saying why only that one.</p><p class="ar">تلميح: ابدأ من رقمك المقاس، واختار عائق واحد، وخطّط لإصلاح واحد، وكرّر — متغيّرش كل حاجة مرة واحدة.</p></div><h2>In a new context &middot; a Buy button nobody clicks</h2><table><tr><th style="width:28%">Describe&#8230;</th><th>One answer</th></tr><tr><td class="k">one A/B test</td><td>A: the grey button; B: the same button in a bright colour; visits split at random</td></tr><tr><td class="k">one PDCA loop</td><td>Plan the goal (clicks from 2% to 4%), Do the test, Check the clicks, Act: keep the winner, plan the next change</td></tr><tr><td class="k">the number</td><td>the click rate on Buy (or the conversion rate)</td></tr></table><h2>Reflect &amp; challenge</h2><div class="summary hw"><p>Which one small change would help most on a website you use, and how would you measure it? With only one A/B test this month on the event page: which element, which option will win and why, and what number would prove you right or wrong?</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Unit 4 &middot; the whole picture</h2><div class="dg"><svg viewBox="0 0 900 220" role="img" aria-label="Unit 4 in one picture: choose the medium, design for the user, evaluate with numbers and voices, improve in loops, and back to design">
+  <defs>
+    <marker id="u4A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+  </defs>
+  <g font-size="16" text-anchor="middle">
+    <rect x="8" y="30" width="196" height="120" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="106" y="74" font-size="30">&#128250;</text>
+    <text x="106" y="106" font-weight="700" fill="var(--ink)">4-1 Choose</text>
+    <text x="106" y="130" fill="var(--soft)">the medium</text>
+    <rect x="236" y="30" width="196" height="120" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="334" y="74" font-size="30">&#128105;</text>
+    <text x="334" y="106" font-weight="700" fill="var(--ink)">4-2 Design</text>
+    <text x="334" y="130" fill="var(--soft)">for the user</text>
+    <rect x="464" y="30" width="196" height="120" rx="14" fill="#fff" stroke="var(--line)" stroke-width="3"/>
+    <text x="562" y="74" font-size="30">&#128202;</text>
+    <text x="562" y="106" font-weight="700" fill="var(--ink)">4-3 Evaluate</text>
+    <text x="562" y="130" fill="var(--soft)">numbers and voices</text>
+    <rect x="692" y="30" width="200" height="120" rx="14" fill="var(--teal-pale)" stroke="var(--teal)" stroke-width="3"/>
+    <text x="792" y="74" font-size="30">&#128260;</text>
+    <text x="792" y="106" font-weight="700" fill="var(--ink)">4-4 Improve</text>
+    <text x="792" y="130" fill="var(--soft)">in loops</text>
+    <path class="go" d="M206,90 L230,90" stroke="var(--ink)" stroke-width="3" fill="none" marker-end="url(#u4A)"/>
+    <path class="go" d="M434,90 L458,90" stroke="var(--ink)" stroke-width="3" fill="none" marker-end="url(#u4A)"/>
+    <path class="go" d="M662,90 L686,90" stroke="var(--ink)" stroke-width="3" fill="none" marker-end="url(#u4A)"/>
+    <path d="M792,154 L792,190 L334,190 L334,156" stroke="var(--teal)" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#u4A)"/>
+    <text x="563" y="212" font-weight="700" fill="var(--teal)">and back to design, again and again</text>
+  </g>
+</svg></div><p>Each lesson of Unit 4 is one step of making a website for people: choose the right medium (4-1), design it for the user (4-2), evaluate it with numbers and voices (4-3), and improve it in loops (4-4) &mdash; which sends you back to design.</p><table><tr><th style="width:12%">Lesson</th><th>Remember</th></tr><tr><td class="k">4-1</td><td>No medium is best for everything: match the medium to the purpose and audience, and combine media.</td></tr><tr><td class="k">4-2</td><td>Persona (who) &rarr; wireframe (where) &rarr; CRAP (make it clear) &rarr; UCD (decide for the user).</td></tr><tr><td class="k">4-3</td><td>Quantitative (PV, bounce rate, CVR) shows how much; qualitative shows why. Combine both.</td></tr><tr><td class="k">4-4</td><td>Improve in loops: PDCA, design thinking from the user&#8217;s side, A/B testing for one change.</td></tr></table><h2>Key takeaway &middot; lesson 4-4</h2><div class="summary"><p>Improve in loops: PDCA (Plan, Do, Check, Act) for continuous improvement, design thinking (Empathize, Define, Ideate, Prototype, Test) from the user&#8217;s side, and A/B testing to settle one change with data.</p><p class="ar">حسّن في دورات: PDCA، والتفكير التصميمي من جانب المستخدم، واختبار A/B لحسم تغيير واحد بالبيانات.</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 5 &middot; On the platform: functions, for of, % (Qureo chapter 46)</h2><div class="fcrow"><div><div class="code">function isEven(n) {
+  return n % 2 === 0;
+}
+
+let numbers = [3, 8, 5];
+for (let n of numbers) {
+  if (isEven(n)) {
+    console.log(n + &quot; is even&quot;);
+  } else {
+    console.log(n + &quot; is odd&quot;);
+  }
+}</div></div><div><table><tr><th>n</th><th>isEven(n)</th><th>Prints</th></tr><tr><td>3</td><td>false</td><td>3 is odd</td></tr><tr><td>8</td><td>true</td><td>8 is even</td></tr><tr><td>5</td><td>false</td><td>5 is odd</td></tr></table><p><b>return</b> gives the function&#8217;s answer back to the place that called it.</p></div></div><div class="fcrow"><div><div class="code">function total(prices) {
+  let sum = 0;
+  for (let p of prices) {
+    sum = sum + p;
+  }
+  return sum;
+}
+
+console.log(total([10, 25, 5]));</div><p>Prints <b>40</b>.</p></div><div><div class="code">function lastDigit(n) {
+  return n % 10;
+}
+
+let years = [2024, 2026, 1999];
+for (let y of years) {
+  console.log(lastDigit(y));
+}</div><p>Prints <b>4</b>, <b>6</b>, <b>9</b>. Without return: undefined, three times.</p></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 6 &middot; On the platform: switch (2), and the ! sign (Qureo chapter 47)</h2><div class="fcrow"><div><div class="code">let day = &quot;Sat&quot;;
+
+switch (day) {
+  case &quot;Fri&quot;:
+  case &quot;Sat&quot;:
+    console.log(&quot;Weekend: rest&quot;);
+    break;
+  case &quot;Sun&quot;:
+  case &quot;Mon&quot;:
+  case &quot;Tue&quot;:
+  case &quot;Wed&quot;:
+  case &quot;Thu&quot;:
+    console.log(&quot;School day&quot;);
+    break;
+  default:
+    console.log(&quot;Not a day&quot;);
+}</div></div><div><p>Cases written one under the other, with nothing between them, run the <b>same</b> block. &#8220;Fri&#8221; has no lines of its own, so it carries on into &#8220;Sat&#8221;&#8217;s lines &mdash; on purpose.</p><table><tr><th>day</th><th>Prints</th></tr><tr><td>"Sat", "Fri"</td><td>Weekend: rest</td></tr><tr><td>"Mon"</td><td>School day</td></tr><tr><td>"Holiday"</td><td>Not a day</td></tr></table></div></div><div class="fcrow"><div><div class="code">let loggedIn = false;
+
+if (!loggedIn) {
+  console.log(&quot;Please log in&quot;);
+}
+
+console.log(!true);
+console.log(!(5 &gt; 3));</div><p>Prints <b>Please log in</b>, <b>false</b>, <b>false</b>.</p></div><div><table><tr><th>Code</th><th>Gives</th></tr><tr><td class="k">!true</td><td>false</td></tr><tr><td class="k">!false</td><td>true</td></tr><tr><td class="k">!(3 === 3)</td><td>false</td></tr><tr><td class="k">!(10 &lt; 2)</td><td>true</td></tr><tr><td class="k">!isEven(4)</td><td>false</td></tr><tr><td class="k">7 !== 7</td><td>false</td></tr></table></div></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Part 7 &middot; Review of chapters 46-47 (Qureo chapter 48)</h2><div class="fcrow"><div><div class="code">function isWeekend(day) {
+  switch (day) {
+    case &quot;Fri&quot;:
+    case &quot;Sat&quot;:
+      return true;
+    default:
+      return false;
+  }
+}
+
+let days = [&quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;];
+for (let d of days) {
+  if (!isWeekend(d)) {
+    console.log(d + &quot;: school&quot;);
+  } else {
+    console.log(d + &quot;: rest&quot;);
+  }
+}</div></div><div><p>Prints <b>Thu: school</b>, <b>Fri: rest</b>, <b>Sat: rest</b>, <b>Sun: school</b>. No break after return: return already leaves the function.</p><table><tr><th>Quick-fire</th><th style="width:34%">Answer</th></tr><tr><td>Gives a function&#8217;s answer back</td><td>return</td></tr><tr><td>isEven(9) / !isEven(9)</td><td>false / true</td></tr><tr><td>Two cases, one under the other</td><td>the same block</td></tr></table></div></div><h2>What we learned</h2><div class="summary"><p>PDCA: Plan (goal, plan), Do (change), Check (measure against the goal), Act (keep it or change the plan) &mdash; repeated. Design thinking: Empathize, Define, Ideate, Prototype, Test &mdash; from the user&#8217;s side, back and forth. A/B testing: two versions to real users; change one element; decide after enough data.</p><p>A function can return true or false; switch cases can share a block; ! means not.</p></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work</h2><p class="ar">شغل الحصة — نحل دول سوا.</p><div class="ex"><div class="exhead"><span class="exn">1</span><span class="exq">Write ✓ if the statement is true, ✗ if it is false.</span></div><p class="ar">حط ✓ لو الجملة صح، و ✗ لو غلط.</p><div class="src">p.98 — Worked Example (1) A-D</div><table class="tftbl"><tr><th style="width:14%">&#10003; / &#10005;</th><th>Statement</th></tr><tr><td class="blank"></td><td>The PDCA cycle is a method that repeats the four steps Plan→Do→Check→Act.</td></tr><tr><td class="blank"></td><td>Design thinking is a way of thinking that solves problems from the developer&#x27;s perspective.</td></tr><tr><td class="blank"></td><td>In A/B testing, it is important to change only one element at a time.</td></tr><tr><td class="blank"></td><td>The PDCA cycle is a method that is complete after one execution.</td></tr></table></div><div class="ex"><div class="exhead"><span class="exn">2</span><span class="exq">Write the design-thinking step for each — A: Empathize, B: Define, C: Ideate, D: Prototype, E: Test.</span></div><p class="ar">اكتب خطوة التفكير التصميمي لكل واحدة.</p><div class="src">p.98 — Worked Example (2)</div><table class="cattbl"><tr><th style="width:14%">Letter</th><th>Situation</th></tr><tr><td class="blank"></td><td>Understand the user&#x27;s challenges and needs.</td></tr><tr><td class="blank"></td><td>Clarify the problem to be solved.</td></tr><tr><td class="blank"></td><td>Generate many ideas.</td></tr><tr><td class="blank"></td><td>Quickly create a prototype.</td></tr><tr><td class="blank"></td><td>Have users try the prototype.</td></tr></table></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work</h2><p class="ar">كمّل مع زميلك.</p><div class="ex"><div class="exhead"><span class="exn">3</span><span class="exq">Choose the correct option.</span></div><p class="ar">اختار الإجابة الصح.</p><div class="src">p.99 — Try 2(1)-(2); p.97 — Point 3(2)</div><ol class="qs"><li>Which corresponds to “Check” in the PDCA cycle?<span class="opt">A: Set the goal of reducing the bounce rate by 10%.</span><span class="opt">B: Change the design of the homepage.</span><span class="opt">C: Measure the bounce rate after the change.</span><span class="opt">D: Consider another improvement measure.</span><div class="rule tight"></div></li><li>Which is NOT an appropriate way of conducting A/B testing?<span class="opt">A: Prepare two patterns and compare them.</span><span class="opt">B: Change multiple elements at the same time.</span><span class="opt">C: Make decisions only after collecting a sufficient amount of data.</span><span class="opt">D: Show each pattern to actual users.</span><div class="rule tight"></div></li><li>Why should an A/B test change only one element at a time?<div class="rule tight"></div><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work &middot; on the platform</h2><p class="ar">اقرا الكود وجاوب.</p><div class="ex"><div class="exhead"><span class="exn">4</span><span class="exq">Read the code, then answer.</span></div><p class="ar">اقرا الكود وبعدين جاوب.</p><div class="src">Qureo chapter 46 — Functions / for of / Remainder</div><div class="code">function isEven(n) {
+  return n % 2 === 0;
+}
+
+let numbers = [4, 9, 12];
+for (let n of numbers) {
+  if (isEven(n)) {
+    console.log(n + &quot; is even&quot;);
+  } else {
+    console.log(n + &quot; is odd&quot;);
+  }
+}</div><ol class="qs"><li>Write every line the code prints.<div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div></li><li>What does isEven(12) return, and why?<div class="rule tight"></div></li><li>What does the word return do in this function?<div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work &middot; on the platform</h2><p class="ar">اقرا الكود وجاوب.</p><div class="ex"><div class="exhead"><span class="exn">5</span><span class="exq">Read the code, then answer.</span></div><p class="ar">اقرا الكود وبعدين جاوب.</p><div class="src">Qureo chapter 47 — switch statement (2) / Negation</div><div class="code">let month = &quot;Jan&quot;;
+
+switch (month) {
+  case &quot;Dec&quot;:
+  case &quot;Jan&quot;:
+  case &quot;Feb&quot;:
+    console.log(&quot;Winter&quot;);
+    break;
+  case &quot;Jun&quot;:
+  case &quot;Jul&quot;:
+  case &quot;Aug&quot;:
+    console.log(&quot;Summer&quot;);
+    break;
+  default:
+    console.log(&quot;Spring or autumn&quot;);
+}
+
+console.log(!(month === &quot;Jan&quot;));</div><ol class="qs"><li>What does the code print?<div class="rule tight"></div><div class="rule tight"></div></li><li>What would the switch print if month were &quot;Jul&quot;? And &quot;Apr&quot;?<div class="rule tight"></div></li><li>Why do &quot;Dec&quot;, &quot;Jan&quot; and &quot;Feb&quot; all print Winter?<div class="rule tight"></div><div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>Class work &middot; on the platform</h2><p class="ar">اقرا الكود وجاوب.</p><div class="ex"><div class="exhead"><span class="exn">6</span><span class="exq">Read the code, then answer.</span></div><p class="ar">اقرا الكود وبعدين جاوب.</p><div class="src">Qureo chapter 48 — review of chapters 46-47</div><div class="code">function isWeekend(day) {
+  switch (day) {
+    case &quot;Fri&quot;:
+    case &quot;Sat&quot;:
+      return true;
+    default:
+      return false;
+  }
+}
+
+let days = [&quot;Wed&quot;, &quot;Fri&quot;, &quot;Sun&quot;];
+for (let d of days) {
+  if (!isWeekend(d)) {
+    console.log(d + &quot;: school&quot;);
+  } else {
+    console.log(d + &quot;: rest&quot;);
+  }
+}</div><ol class="qs"><li>Write every line the code prints.<div class="rule tight"></div><div class="rule tight"></div><div class="rule tight"></div></li><li>Why is there no break after return true;?<div class="rule tight"></div></li><li>What does !isWeekend(&quot;Fri&quot;) give?<div class="rule tight"></div></li></ol></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><section class="sheet"><h2>What to revise</h2><div class="summary"><p>Learn the PDCA cycle first: the four steps in order, what each does on a website, and why it is repeated. Then the five steps of design thinking, from the side of the user and back and forth, and A/B testing with its two key points: one element at a time, and enough data. Then Unit 4 as one picture: choose, design, evaluate, improve. On the platform: a function that returns true or false, switch cases that share a block, and the ! sign.</p><p class="ar">احفظ دورة PDCA وخطواتها، وخطوات التفكير التصميمي الخمسة، ونقطتين اختبار A/B. وعلى المنصة: الدالة اللي بترجّع true أو false، و case كذا واحدة لنفس الجزء، و !.</p></div><div class="summary hw"><p><b>The exam is done in class.</b> Your teacher will show the code to scan during the lesson.</p><p class="ar">الامتحان بيتحل في الحصة. المدرّس هيعرض الكود تمسحوه وقتها.</p></div><h2>My notes</h2><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="foot"><span>Prepared by: Mr. Eissa Islam</span><span class="pageno"></span></div></section><script>
+/* ============================================================
+   LECTURE CONFIG
+   This is the only block scripts/new_lecture.py rewrites.
+   The QR code and the printed URL both come from it, so a
+   reprinted handout can never point at a stale link.
+   ============================================================ */
+const SITE_BASE     = "https://pgteach.github.io/curriculum";
+const LECTURE_NUM   = 15;
+const LECTURE_TITLE = "What makes a website better?";
+const LECTURE_TOPIC = "Programming & Artificial Intelligence";
+/* One knob for this lecture's colour: every teal accent on the page follows
+   it, so lecture 2 does not have to look identical to lecture 1. The quiz is
+   deliberately left on the standard palette, where green and red mean right
+   and wrong and must not drift. */
+const LECTURE_ACCENT = "#1B6B5A";
+
+const LECTURE = {
+  num:     LECTURE_NUM,
+  label:   "Lecture " + LECTURE_NUM,
+  title:   LECTURE_TITLE,
+  quizUrl: SITE_BASE + "/lecture" + LECTURE_NUM + "/quiz"
+};
+
+
+/* a very light version of the accent, for panel backgrounds */
+function tint(hex, amount){
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  const mix = v => Math.round(v + (255 - v) * amount);
+  return "rgb(" + mix((n >> 16) & 255) + "," + mix((n >> 8) & 255) + "," + mix(n & 255) + ")";
+}
+
+function applyAccent(){
+  const root = document.documentElement.style;
+  root.setProperty('--teal', LECTURE_ACCENT);
+  root.setProperty('--teal-pale', tint(LECTURE_ACCENT, 0.90));
+}
+
+(function(){
+  /* Printing must never depend on anything below this line working. Bound
+     first and unconditionally, because binding it last is exactly what
+     broke it: a getElementById() further down returned null on a page
+     that has no QR panel (the teacher's answer key does not), the .textContent
+     on it threw, and the IIFE stopped three lines before ever reaching the
+     print button -- with no error the user could see, the button just did
+     nothing. */
+  const printBtn = document.getElementById('printBtn');
+  if(printBtn) printBtn.onclick = () => window.print();
+
+  applyAccent();
+  /* The browser names a saved or printed PDF after the title, so every
+     document names itself through data-title on the body element. Without it all
+     of them -- homework, answer key, exam -- saved as "Handout". */
+  const named = (document.body && document.body.getAttribute)
+    ? document.body.getAttribute("data-title") : null;
+  document.title = named || (LECTURE.label + " Handout — " + LECTURE.title + " · PGteach");
+
+  const brand = document.getElementById('brand');
+  if(brand) brand.textContent = LECTURE.label + " · " + LECTURE_TOPIC;
+
+  const docTitle = document.getElementById('docTitle');
+  if(docTitle) docTitle.textContent = LECTURE.title;
+
+  /* Not every page that shares this script prints a QR -- the teacher's
+     answer key has none, on purpose, so this whole block is skipped
+     rather than assumed present. */
+  const quizUrlEl = document.getElementById('quizUrl');
+  if(quizUrlEl) quizUrlEl.textContent = LECTURE.quizUrl.replace(/^https?:\/\//, '');
+
+  /* A printed sheet is unfixable once it is on paper, so the QR is built
+     from the config and its loading is checked before you print. */
+  const qr = document.getElementById('qr');
+  if(qr){
+    qr.alt = "QR code linking to the " + LECTURE.label + " quiz";
+    qr.onerror = () => {
+      const warn = document.getElementById('qrWarn');
+      if(warn) warn.style.display = 'block';
+    };
+    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data="
+           + encodeURIComponent(LECTURE.quizUrl);
+  }
+
+  /* Page numbers are counted, not typed, so adding or removing a sheet
+     needs no renumbering. */
+  const sheets = document.querySelectorAll('.sheet');
+  sheets.forEach((sheet, k) => {
+    const slot = sheet.querySelector('.pageno');
+    if(slot) slot.textContent = "Page " + (k + 1) + " / " + sheets.length;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Build the Chapters 1-4 Revision's deck -- one revision of the whole term.
+
+    python scripts/build_revisionall_slides.py
+
+Reads the shell (head, CSS, LECTURE CONFIG, script) from
+scripts/revisionall_slides_base.html and writes revision/all/slides/index.html
+with the slide body below, the lightbox, the exam-code gate and the side
+drawings added. Always starts from the base, never from the published deck.
+
+Chapters 1 to 4 (Units 1-4, lessons 1-1 to 4-4), sized for one class session,
+at the teacher's request; book and ministry content only, like the chapter
+exams. Nothing here is new: tools/revisionall/data.py picks from the four
+chapter revisions' own data (tools/revisionK/data.py) -- each lesson's key
+takeaway, the terms worth a flashcard, five exam traps a chapter, and one
+exam-style question a chapter with its marking points. Each chapter's
+picture is the diagram its exam question explains, copied from that
+chapter revision with a chapter prefix on its ids.
+
+Each chapter gets a divider, its lessons' takeaways on one slide, its
+picture, flashcards, true-or-false exam traps, and its exam question with
+the marking points to reveal one by one. The flashcards are the chapter
+revisions' own script (tools/revisionall/script.js, a copy), added to the
+page's own script.

@@ -94,9 +94,10 @@ def vault_path(src):
     return VAULT.joinpath(*rel.parts[:rel.parts.index("_teacher")]) / (rel.name + ".enc")
 
 
-# the teacher folders: lectureN/_teacher and revision/chapterN/_teacher
-TEACHER_GLOBS = ("lecture*/_teacher/*", "revision/chapter*/_teacher/*")
-VAULT_GLOBS = ("lecture*/*.enc", "revision/chapter*/*.enc")
+# the teacher folders: lectureN/_teacher, revision/chapterN/_teacher and the
+# whole-term revision's revision/all/_teacher
+TEACHER_GLOBS = ("lecture*/_teacher/*", "revision/chapter*/_teacher/*", "revision/all/_teacher/*")
+VAULT_GLOBS = ("lecture*/*.enc", "revision/chapter*/*.enc", "revision/all/*.enc")
 
 
 def seal(k=None):

@@ -638,6 +638,9 @@ async function main() {
     .filter((d) => /^chapter\d+$/.test(d) && fs.statSync(path.join(revDir, d)).isDirectory())
     .map((d) => parseInt(d.replace("chapter", ""), 10)).sort((a, b) => a - b)
     .map((n) => ({ num: n, rel: "revision/chapter" + n, label: "Chapter " + n + " Revision", tag: "R" + n, arg: "r" + n }));
+  /* the whole-term revision: a revision numbered 0, at revision/all/ */
+  if (fs.existsSync(path.join(revDir, "all", "slides", "index.html")))
+    rev.push({ num: 0, rel: "revision/all", label: "Chapters 1-4 Revision", tag: "RA", arg: "ra" });
   const lectures = lec.concat(rev).filter((u) => !only || u.arg === String(only).toLowerCase());
 
   if (!lectures.length) {
