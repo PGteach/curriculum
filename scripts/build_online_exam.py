@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the ONLINE Chapter 4 exam.
+"""Build a chapter's ONLINE exam.
 
-    python scripts/build_online_exam.py               # keep the exam code and the key pair
+    python scripts/build_online_exam.py               # Chapter 4; keep the exam code and the key pair
+    python scripts/build_online_exam.py 5             # Chapter 5, once it is in EXAMS (release_answers.py)
     python scripts/build_online_exam.py --new-code    # a new exam code (and salt)
     python scripts/build_online_exam.py --new-keys    # a new key pair: NEVER after students have sat it,
-                                                      # or their files can no longer be opened
+                                                      # or their answers can no longer be opened
 
 Reads the printed exam's questions, lecture15/_teacher/chapter4-exam.json
 (built by scripts/tools/chapter4_exam_data.py; both gitignored), every time,
@@ -30,19 +31,24 @@ The questions: AES-GCM-256, key = PBKDF2-HMAC-SHA256(exam code, random salt,
 400 000 rounds). The code is 8 characters with no look-alikes (no I, L, O, 0,
 1); the teacher shows it when the exam starts.
 
-The results (RESULTS_MODE = "file", the default -- no sheet, no setup): at
-hand-in the page seals the student's record for the teacher only -- a fresh
-AES-GCM key encrypts it, the teacher's RSA-OAEP-2048 (SHA-256) public key
-wraps that key -- and downloads it as "Chapter4-Exam - <name> - <class>.pgexam",
-keeping a copy on the device to download again. Nothing is posted. The
-teacher drops the files on the marking page, which opens them with the
-private key and marks the multiple choice.
+The results (RESULTS_MODE = "auto", the default): at hand-in the page seals
+the student's record for the teacher only -- a fresh AES-GCM key encrypts it,
+the teacher's RSA-OAEP-2048 (SHA-256) public key wraps that key -- and stores
+it by itself in the teacher's Google Sheet, through the same script the
+quizzes use. The student sends nothing. If the connection fails it retries,
+then offers the sealed text as a .pgexam file, and retries whenever the page
+is opened again. The marking page loads every hand-in from the sheet, opens
+it with the private key, marks the multiple choice, and saves the written
+marks back to the sheet. Reading needs sheet_token(), made from the vault
+key; the script holds only its hash.
+
+RESULTS_MODE = "file" posts nothing: the file is all there is.
 
 RESULTS_MODE = "sheet" switches the page back to posting to the Apps Script
 (scripts/apps-script.gs marks the MCQ against ExamKeys.gs, which the teacher
 pastes into the script project). Kept for later; off.
 """
-import base64, hashlib, html, io, json, re, secrets, sys
+import base64, hashlib, hmac, html, io, json, re, secrets, sys
 from pathlib import Path
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -51,7 +57,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ROOT = Path(__file__).resolve().parent.parent
 EXAM_ID = "chapter4"
 FILE_PREFIX = "Chapter4-Exam"
-RESULTS_MODE = "file"                   # "file" (no setup) or "sheet" (the Apps Script)
+RESULTS_MODE = "auto"                   # "auto" (sealed, into the sheet), "file", or "sheet" (marked by the script)
 T = ROOT / "lecture15/_teacher"
 SRC = T / "chapter4-exam.json"
 STATE = T / "chapter4-exam-online.json"
@@ -68,6 +74,35 @@ ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 ITER = 400000
 MAX_EXITS = 3                           # exits before the exam hands itself in
 LETTERS = "ABCD"
+ORDINAL_AR = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
+CHAPTER = 4
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vault  # noqa: E402
+from release_answers import EXAMS  # noqa: E402
+
+
+def choose(ch):
+    """point every path at chapter `ch`'s exam"""
+    global CHAPTER, EXAM_ID, FILE_PREFIX, T, SRC, STATE, PRIVATE, MARKER, TEACHER, OUT, ACCENT
+    if ch not in EXAMS:
+        raise SystemExit("chapter %d is not in EXAMS (scripts/release_answers.py)" % ch)
+    CHAPTER, EXAM_ID, FILE_PREFIX = ch, "chapter%d" % ch, "Chapter%d-Exam" % ch
+    T = (ROOT / EXAMS[ch][0]).parent
+    SRC, STATE, PRIVATE = (T / (EXAM_ID + "-exam%s.json" % x) for x in ("", "-online", "-private"))
+    MARKER, TEACHER = (T / (EXAM_ID + "-exam-%s.html" % x) for x in ("marker", "online"))
+    OUT = ROOT / "exam" / EXAM_ID / "index.html"
+    deck = (T.parent / "slides/index.html").read_text(encoding="utf-8")
+    ACCENT = re.search(r'const\s+LECTURE_ACCENT\s*=\s*"([^"]+)"', deck).group(1)
+
+
+def sheet_token():
+    """what the marking page shows the Apps Script to read the answers; the
+    script knows only the hash. Made from the vault key, so it is the same on
+    every machine and for every exam, and is stored nowhere in the clear."""
+    token = hmac.new(vault.key(), b"pgteach exam answers", hashlib.sha256).hexdigest()
+    gs = (ROOT / "scripts/apps-script.gs").read_text(encoding="utf-8")
+    assert hashlib.sha256(token.encode()).hexdigest() in gs, "EXAM_TOKEN_SHA256 in apps-script.gs is not this vault's"
+    return token
 
 
 def placed(item):
@@ -118,6 +153,7 @@ def fill(text, pairs):
 
 def main():
     args = sys.argv[1:]
+    choose(next((int(a) for a in args if a.isdigit()), CHAPTER))
     exam = json.loads(SRC.read_text(encoding="utf-8"))
     mcq, essay = exam["mcq"], exam["essay"]
     assert len(mcq) == 24 and len(essay) == 6, (len(mcq), len(essay))
@@ -155,18 +191,19 @@ def main():
         assert k not in bare, "answer-shaped data in the page: " + k
     assert kp["pkcs8"][:60] not in page and kp["pkcs8"][-60:] not in page, "the private key is in the page"
     assert st["code"] not in page, "the exam code is in the page"
+    assert sheet_token() not in page, "the sheet token is in the page"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     io.open(OUT, "w", encoding="utf-8", newline="\n").write(page)
 
     # the marking page: the private key and the answer key -- gitignored only
     data = {"id": EXAM_ID, "title": exam["title"], "minutes": exam["minutes"], "maxExits": MAX_EXITS,
-            "filePrefix": FILE_PREFIX, "priv": kp["pkcs8"],
+            "filePrefix": FILE_PREFIX, "priv": kp["pkcs8"], "sync": {"url": results_url(), "token": sheet_token()},
             "mcq": [{"id": "q%d" % (i + 1), "q": q["q"], "a": q["o"][0]} for i, q in enumerate(mcq)],
             "written": [{"id": "q%d" % (len(mcq) + i + 1), "q": e["q"], "marks": e["marks"], "lesson": e["lesson"],
                          "points": e["points"]} for i, e in enumerate(essay)]}
     marker = fill(MARKER_TEMPLATE.read_text(encoding="utf-8"), [
         ("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")),
-        ("__TITLE__", html.escape(exam["title"])), ("__TITLE_AR__", "امتحان الفصل الرابع"),
+        ("__TITLE__", html.escape(exam["title"])), ("__TITLE_AR__", "امتحان الفصل " + ORDINAL_AR[CHAPTER]),
         ("__UNIT__", html.escape(exam["unit"])), ("__LESSONS__", html.escape(exam["lessons"])),
         ("__TOTAL__", str(total)), ("__ACCENT__", ACCENT)])
     io.open(MARKER, "w", encoding="utf-8", newline="\n").write(marker)
@@ -177,8 +214,8 @@ def main():
             "written": [{"id": "q%d" % (len(mcq) + i + 1), "marks": e["marks"], "lesson": e["lesson"]} for i, e in enumerate(essay)]}
     io.open(KEYS, "w", encoding="utf-8", newline="\n").write(
         "/**\n * PGteach -- the answer key for the online %s, for the SHEET mode only\n"
-        " * (RESULTS_MODE = \"sheet\" in scripts/build_online_exam.py; the default is\n"
-        " * the file mode, which does not need this).\n *\n"
+        " * (RESULTS_MODE = \"sheet\" in scripts/build_online_exam.py; the default,\n"
+        " * \"auto\", does not need this).\n *\n"
         " * Paste this as a SECOND file, named ExamKeys, in the same Apps Script\n"
         " * project as the results script. Never commit it, never put it on a web\n"
         " * page: the repository is public.\n */\n"
@@ -211,8 +248,19 @@ code{background:#EEF1F4;padding:1px 5px;border-radius:4px}
 <h1>%(title)s &mdash; online</h1>
 <p>%(unit)s &middot; %(lessons)s &middot; %(minutes)s minutes &middot; %(total)s marks (24 multiple choice + 24 written)</p>
 <p>The exam page for students: <a href="%(url)s">%(url)s</a></p>
-<p>No setup is needed: no sheet, no script. Each student hands in a <b>file</b>; you mark the files on your
-computer with the marking page, <code>chapter4-exam-marker.html</code>.</p>
+<p>Each student's answers are stored in your Google Sheet by themselves the moment they finish, encrypted so that
+only your marking page can open them. The students send nothing.</p>
+
+<h2>One time only: connect the marking page to your sheet</h2>
+<p>Answers are stored even before this. It lets the marking page load them and save your marks, for this exam and
+every later one. If the marking page already says &ldquo;Up to date&rdquo; or &ldquo;Connected&rdquo;, it is done.</p>
+<ol>
+<li>Open the results sheet, then <b>Extensions &rarr; Apps Script</b>.</li>
+<li>Open <a href="https://raw.githubusercontent.com/PGteach/curriculum/main/scripts/apps-script.gs">the script</a>, copy all of it, and paste it over everything in the main code file. Save.</li>
+<li><b>Deploy &rarr; Manage deployments &rarr; Edit</b> (the pencil) <b>&rarr; Version: New version &rarr; Deploy</b>.
+Do not make a new deployment: the address would change.</li>
+</ol>
+<p class="ar">مرة واحدة بس: افتح الشيت، Extensions ثم Apps Script، الصق السكريبت الجديد مكان القديم واحفظ، وبعدين Deploy ثم Manage deployments ثم القلم ثم New version ثم Deploy. متعملش deployment جديد عشان العنوان ميتغيرش.</p>
 
 <h2>The exam code &mdash; show it only when the exam starts</h2>
 <div class="code">%(shown)s</div>
@@ -227,23 +275,19 @@ page again, and open this file again for the new code.</p>
 <li>When everyone is ready, show the code. The %(minutes)s-minute clock starts for each student when they press
 &ldquo;start the exam&rdquo;, and it does not stop if they close or reload the page.</li>
 <li>Each student gets the questions in their own order, with the options shuffled.</li>
-<li><b>At the end, each student's answers are saved in a file</b>, downloaded on their device, named like
-<code>%(prefix)s - Mona Adel - 2-3.pgexam</code>, with a short <b>receipt</b> code on the screen. The file
-also stays on the device: a &ldquo;Download my answers again&rdquo; button brings it back.</li>
-<li><b>Collect the files before the students leave</b> &mdash; WhatsApp to you, a USB stick, or a shared folder in the
-lab. Count them against your class list.</li>
+<li><b>At the end the answers store themselves.</b> The student's screen says &ldquo;Sent. Your teacher has your
+answers&rdquo; with a short <b>receipt</b>. Ask them to stay on the page until they see it.</li>
+<li>If the connection fails, the page keeps trying, saves the answers on the device, and gives the student a file.
+Opening the exam page again on that device sends them.</li>
 </ol>
-<p class="ar">يوم الامتحان: الطلاب يفتحوا صفحة الامتحان ويكتبوا الاسم والفصل. لما الكل يجهز، اعرض الكود. في الآخر، كل طالب
-بيتحفظله ملف بإجاباته ورقم إيصال. <b>اجمع الملفات قبل ما الطلاب يمشوا</b> — واتساب، أو فلاشة، أو فولدر مشترك في المعمل.</p>
+<p class="ar">يوم الامتحان: الطلاب يفتحوا صفحة الامتحان ويكتبوا الاسم والفصل. لما الكل يجهز، اعرض الكود. في الآخر الإجابات
+بتتخزن عندك لوحدها، والطالب بيشوف Sent ورقم إيصال. <b>خليهم يستنوا لحد ما الكلمة دي تظهر.</b></p>
 
 <h2>Marking</h2>
 <ol>
-<li>Open <code>chapter4-exam-marker.html</code> (from the dashboard, or straight from the folder &mdash; it works
-offline) in Chrome or Edge.</li>
-<li>Drop all the .pgexam files on it at once. It opens each one, marks the 24 multiple-choice questions, and
-shows each student's six written answers with a mark box beside each. The marking scheme for the written
-answers is on the same page.</li>
-<li>Type the written marks. They are saved on that computer: load the same files again later and they come back.</li>
+<li>On the dashboard, press <b>Students' answers</b>. Everyone who has handed in is there, with the multiple choice
+already marked and each written answer beside a mark box. The marking scheme is on the same page.</li>
+<li>Type the written marks. They are saved to your sheet, so they are there on any device.</li>
 <li><b>Export to Excel</b> (a real .xlsx, with the Arabic intact) or <b>Print</b>.</li>
 </ol>
 <p>The marker flags a second file from the same name or with the same submission id, lists files it cannot open,
@@ -264,8 +308,8 @@ file, and an edited file fails to open in the marker.</li>
 
 <h2>What no web page can stop &mdash; plainly</h2>
 <div class="note"><ul>
-<li><b>A student who does not send the file has no result.</b> Collect the files in the room, before anyone leaves;
-a lost file can be downloaded again from the same device and browser.</li>
+<li>A student who closes the page before &ldquo;Sent&rdquo; with no connection: their answers wait on their device until
+they open the exam page there again.</li>
 <li>A second phone, a book, or a person beside the student. Only the room can stop those.</li>
 <li>A photo of the screen (the watermark only says whose screen it is). iPhones have no full-screen mode for web
 pages, so on an iPhone only leaving the page is counted.</li>
@@ -277,15 +321,11 @@ student to read theirs from their screen if a file looks odd.</li>
 <li>Once a student has the code, the questions are in their browser. The answers never are.</li>
 <li>Do not run <code>--new-keys</code> after the exam has been sat: the files sealed before it could no longer be opened.</li>
 </ul></div>
-<p class="ar">اللي مفيش صفحة ويب تقدر تمنعه: الطالب اللي مبعتش الملف ملوش نتيجة — اجمع الملفات في الفصل قبل ما حد يمشي.
+<p class="ar">اللي مفيش صفحة ويب تقدر تمنعه: طالب قفل الصفحة والنت مقطوع: إجاباته بتستنى على جهازه لحد ما يفتح الصفحة تاني.
 موبايل تاني، أو كتاب، أو حد جنب الطالب — دول بيمنعهم الفصل نفسه. والتصوير (العلامة المائية بس بتقول ده امتحان مين).
 والآيفون مفيهوش ملء الشاشة للصفحات. ومتصفح تاني على نفس الجهاز بيبدأ محاولة جديدة، وصفحة التصحيح بتعلّم على
 الاسم المكرر. والملف المتعدّل مش بيتفتح.</p>
 
-<h2>Later: results straight to the sheet</h2>
-<p>The sheet route is kept, off: set <code>RESULTS_MODE = "sheet"</code> in <code>scripts/build_online_exam.py</code>,
-rebuild, paste the new <code>scripts/apps-script.gs</code> and <code>ExamKeys.gs</code> (this folder) into the sheet's
-Apps Script project, deploy a new version, and run <code>testExamSubmission</code>.</p>
 </body></html>
 """ % v
     io.open(TEACHER, "w", encoding="utf-8", newline="\n").write(body)

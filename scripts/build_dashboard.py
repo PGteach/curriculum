@@ -9,11 +9,16 @@ titles, accent colours, slide counts, question counts, exercise counts,
 which materials exist -- so the dashboard cannot drift from what is
 actually published. Re-run it after adding or changing a lecture.
 
-The first control on the page is the exam-code switch. The dashboard and the
-decks are served from the same origin, so a flag written to localStorage
-here is read by the deck; the teacher flips it in their own browser and the
-code appears on their slides. Every other browser, including every
-every student's, keeps the default and the code stays covered.
+THE PAGE has four tabs. Exams (first): every chapter exam with its paper,
+marking scheme and online exam, then every lecture's own exam. Lectures and
+Revisions: one row each, with every page, the teacher's files and the
+students' switch. Settings: the GitHub sign-in and the password.
+
+The exam-code switch is on the Exams tab. The dashboard and the decks are
+served from the same origin, so a flag written to localStorage here is read
+by the deck; the teacher flips it in their own browser and the code appears
+on their slides. Every other browser, including every student's, keeps the
+default and the code stays covered.
 
 THE PASSWORD
 The published file is the page encrypted with the vault key (see
@@ -21,8 +26,10 @@ scripts/vault.py) inside a small lock screen; dashboard/lock.json holds
 that key wrapped by the password. So neither the site nor the public repo
 shows what is on it without the password, and the password can be changed
 from the page itself (it rewrites lock.json) or with
-`python scripts/vault.py password`. Building also seals any changed
-_teacher/ file into dashboard/vault/.
+`python scripts/vault.py password`. Building also restores any missing
+_teacher/ file from dashboard/vault/ first, so on a fresh clone no exam or
+answer key drops off the page, and seals any changed one into it. Without
+scripts/.dashboard-key it asks for the dashboard password once.
 
 WHAT STUDENTS SEE
 Once open, the page reads scripts/answers-released.json from GitHub and
@@ -135,55 +142,84 @@ def scan(u) -> dict | None:
     return info
 
 
-def card(L: dict) -> str:
-    rows = []
-    labels = {"slides": "Slides", "quiz": "Exam",
-              "handout": "Booklet", "homework": "Homework", "answers": "Model answers"}
-    for name in ("slides", "quiz", "handout", "homework", "answers"):
-        if name == "answers" and L.get("model"):
-            rows.append('<div class="mat none" data-ans="%d"><span>Model answers</span>'
-                        '<em>checking&hellip;</em></div>' % L["num"])
-            continue
-        p = L["pages"].get(name)
+def link(url: str, text: str, detail: str = "") -> str:
+    return ('<a class="btn" href="%s" target="_blank" rel="noopener"%s>%s</a>'
+            % (url, ' title="%s"' % detail if detail else "", text))
+
+
+def opener(path: str, text: str, main: bool = False) -> str:
+    """a teacher file, opened from the vault in a new tab"""
+    return ('<button class="btn open%s" type="button" data-open="%s">%s</button>'
+            % (" main" if main else "", path, text))
+
+
+def switch(i: int, what: str) -> str:
+    """the students' switch for ITEMS[i]; the page's script fills in the state"""
+    return ('<div class="see"><button class="sw" type="button" role="switch" aria-checked="false" '
+            'data-item="%d" disabled><span class="knob"></span><span class="swt">%s: checking&hellip;</span></button>'
+            '<p class="msg" role="status"></p></div>' % (i, what))
+
+
+def row(L: dict, item: int | None) -> str:
+    """one lecture or revision: its pages, the teacher's files, the switch"""
+    pages = L["pages"]
+    links = []
+    for name, text in (("slides", "Slides"), ("handout", "Booklet"), ("homework", "Homework"), ("quiz", "Exam")):
+        p = pages.get(name)
         if not p:
-            why = ("not released yet &mdash; held back until the homework is in"
-                   if name == "answers" and L.get("model") else "not made")
-            rows.append('<div class="mat none"><span>%s</span><em>%s</em></div>'
-                        % (labels[name], why))
             continue
         if name == "slides":
-            detail = "%d slides &middot; %d diagrams &middot; %d photos" % (
-                L["slides"], L["diagrams"], L["photos"])
+            detail = "%d slides" % L["slides"]
         elif name == "quiz":
-            b = L.get("bands") or {}
             detail = "%d questions" % L["questions"]
-            if b:
-                detail += " &middot; %s easy / %s medium / %s hard" % (
-                    b.get("1", 0), b.get("2", 0), b.get("3", 0))
         else:
             detail = "%d printed pages" % p["sheets"]
             if p["exercises"]:
-                detail += " &middot; %d exercises" % p["exercises"]
-        rows.append(
-            '<a class="mat" href="%s" target="_blank" rel="noopener">'
-            '<span>%s</span><em>%s</em></a>' % (p["url"], labels[name], detail))
-
-    teacher = ""
+                detail += ", %d exercises" % p["exercises"]
+        links.append(link(p["url"], text, detail))
+    yours = []
     if L.get("teacher_key"):
-        opens = [("Answer key", "%s/_teacher/answer-key.html" % L["rel"])]
-        if L.get("model_file"):
-            opens.append(("Model answers", "%s/_teacher/model-answers.html" % L["rel"]))
-        teacher = ('<p class="teacher">For you only, %d exercises: %s</p>'
-                   % (L.get("exercises", 0), " ".join(
-                       '<button class="open" type="button" data-open="%s">%s</button>' % (path, t)
-                       for t, path in opens)))
+        yours.append(opener("%s/_teacher/answer-key.html" % L["rel"], "Answer key"))
+    if L.get("model_file"):
+        yours.append(opener("%s/_teacher/model-answers.html" % L["rel"], "Model answers"))
+    return ('<li class="row" style="--accent:%s"><div class="who"><h3>%s</h3><p>%s</p></div>'
+            '<div class="btns">%s</div>%s%s</li>'
+            % (L["accent"], esc(L["label"]), esc(L["title"]), "".join(links),
+               '<div class="btns yours"><span class="lab">For you only</span>%s</div>' % "".join(yours) if yours else "",
+               switch(item, "Answers") if item is not None else ""))
 
-    return ('<article class="card" style="--accent:%s">'
-            '<header><span class="num">%s</span>'
-            '<h2>%s</h2><p class="topic">%s</p></header>'
-            '<div class="mats">%s</div>%s</article>'
-            % (L["accent"], esc(L["label"]), esc(L["title"]), esc(L["topic"]),
-               "".join(rows), teacher))
+
+def exam_row(ch: int, src: str, item: int) -> str:
+    """one chapter exam: paper, marking scheme, switch, and its online exam"""
+    after = re.match(r"lecture(\d+)/", src).group(1)
+    online = ""
+    # an online exam (exam/chapterN/) has a teacher page with its code and
+    # steps, and a marking page that opens the students' answer files, both
+    # sealed in the vault like the rest of _teacher/
+    setup = src.replace("-exam.html", "-exam-online.html")
+    if (ROOT / setup).is_file() and (ROOT / "exam" / ("chapter%d" % ch) / "index.html").is_file():
+        online = ('<div class="online"><h4>Online exam</h4>'
+                  '<p>Answers are stored by themselves when a student finishes. Open them here to see and mark '
+                  'everyone.</p>'
+                  '<p class="ar" lang="ar" dir="rtl">إجابات كل طالب بتتخزن لوحدها أول ما يخلص. افتحها من هنا تشوف الكل وتصحح.</p>'
+                  '<div class="btns">%s%s%s%s</div></div>'
+                  % (opener(src.replace("-exam.html", "-exam-marker.html"), "Students&rsquo; answers", True),
+                     # this computer's marked copy (scripts/build_exam_results.py). It never
+                     # goes to git, so the button shows only on the teacher's own computer
+                     opener(src.replace("-exam.html", "-results.html"), "Marked copy on this computer")
+                     .replace("<button ", "<button data-here hidden ")
+                     if (ROOT / src.replace("-exam.html", "-results.html")).is_file() else "",
+                     opener(setup, "Exam code and steps"),
+                     link("%s/exam/chapter%d/" % (SITE, ch), "Student page")))
+    return ('<li class="row"><div class="who"><h3>Chapter %d exam</h3><p>After Lecture %s</p></div>'
+            '<div class="btns">%s%s</div>%s%s</li>'
+            % (ch, after, opener(src, "Exam paper"), opener(src.replace("-exam.html", "-exam-key.html"), "Marking scheme"),
+               switch(item, "Paper"), online))
+
+
+def quiz_link(L: dict) -> str:
+    return ('<li><a class="qz" href="%s" target="_blank" rel="noopener"><b>%s</b><span>%d questions</span></a></li>'
+            % (L["pages"]["quiz"]["url"], esc(L["label"]), L["questions"]))
 
 
 PAGE = """<!DOCTYPE html>
@@ -197,7 +233,7 @@ PAGE = """<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#16233F; --ink-2:#31405F; --soft:#6B7688;
+  --ink:#16233F; --ink-2:#31405F; --soft:#5B6678;
   --paper:#FBFAF7; --line:#DFE3E8; --white:#fff;
   --ok:#2F7D5B; --off:#9C3B2E;
 }
@@ -206,144 +242,169 @@ body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:var(
 .ar{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;direction:rtl;unicode-bidi:isolate}
 .wrap{max-width:1040px;margin:0 auto;padding:clamp(22px,4vw,54px) clamp(16px,4vw,36px) 72px}
 
-header.top{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:26px}
-header.top .brand{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
-header.top h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(26px,4vw,40px);font-weight:600;margin-top:4px}
-header.top p{color:var(--ink-2);margin-top:6px;max-width:62ch}
+header.top{margin-bottom:14px}
+header.top h1{font-family:"Fraunces",Georgia,serif;font-size:30px;font-weight:600}
 
-.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:28px}
-.panel h3{font-size:15px;font-weight:600;margin-bottom:4px}
-.panel p{font-size:13.5px;color:var(--soft);max-width:66ch}
-.switchrow{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
-button.toggle{
-  font:inherit;font-weight:600;font-size:14px;cursor:pointer;
-  border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:var(--paper);color:var(--ink);
+::selection{background:#D5DDEC}
+:focus-visible{outline:3px solid var(--ink-2);outline-offset:2px}
+input{caret-color:var(--ink)}
+.tabs{position:sticky;top:0;z-index:2;display:flex;gap:4px;background:var(--paper);border-bottom:1px solid var(--line);margin-bottom:28px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;
+  padding:13px 16px 11px;cursor:pointer;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px}
+section[role=tabpanel][hidden]{display:none}
+
+h2{font-size:20px;font-weight:600;margin:44px 0 4px;text-wrap:balance}
+section[role=tabpanel]>h2:first-child{margin-top:0}
+.lead{font-size:14px;color:var(--soft);max-width:68ch;margin-bottom:14px}
+p.ar{font-size:14px;color:var(--soft);max-width:68ch;margin-inline-start:auto;text-align:right}
+
+.rows{list-style:none;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.row{display:grid;gap:10px 20px;padding:16px 18px;align-items:center}
+.row+.row{border-top:1px solid var(--line)}
+.who h3{font-size:16px;font-weight:600;color:var(--accent,var(--ink))}
+.who p{font-size:13.5px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{font-size:13px;color:var(--soft);margin-right:2px}
+.btn{font:inherit;font-size:14px;font-weight:600;line-height:1.3;display:inline-flex;align-items:center;min-height:40px;
+  padding:8px 14px;border:1px solid #C9D0DA;border-radius:8px;background:var(--white);color:var(--ink);text-decoration:none;cursor:pointer;
+  transition:background-color .15s,border-color .15s}
+.btn:hover{border-color:var(--ink-2);background:#F1F3F7}
+.btn:active{background:#E4E8EF}
+.btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.main:hover{background:var(--ink-2)}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.55;cursor:default}
+
+.sw{font:inherit;font-size:13.5px;font-weight:500;color:var(--ink-2);background:none;border:0;border-radius:6px;padding:8px 4px 8px 0;min-height:40px;
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.sw:disabled{cursor:default;opacity:.7}
+.knob{flex:none;width:38px;height:22px;border-radius:11px;background:#8892A3;position:relative;transition:background-color .18s}
+.knob::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.sw[aria-checked=true] .knob{background:var(--ok)}
+.sw[aria-checked=true] .knob::after{transform:translateX(16px)}
+.msg{font-size:13px;color:var(--ink-2)}
+.msg:empty{display:none}
+.msg.bad{color:var(--off)}
+
+.online{background:#F1F3F7;border-radius:8px;padding:14px 16px}
+.online h4{font-size:14.5px;font-weight:600}
+.online p{font-size:13.5px;color:var(--ink-2);max-width:68ch}
+.online .btns{margin-top:12px}
+
+.quizzes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:16px}
+.qz{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-size:14px;
+  background:var(--white);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;transition:background-color .15s,border-color .15s}
+.qz b{font-weight:600}
+.qz span{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qz:hover{border-color:var(--ink-2);background:#F1F3F7}
+
+.set{max-width:640px;margin-bottom:40px}
+.set ol{margin:10px 0 10px 20px;font-size:14px;color:var(--ink-2)}
+.set li{margin:3px 0}
+.set a{color:var(--ink);text-underline-offset:3px}
+.set label{display:block;font-size:13.5px;font-weight:600;margin-top:12px}
+.set input{font:inherit;display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #C9D0DA;border-radius:8px;background:var(--white);color:var(--ink)}
+.set input::placeholder{color:var(--soft)}
+.set .btns{margin:14px 0 8px}
+
+@media(min-width:820px){
+  .row{grid-template-columns:minmax(210px,1fr) minmax(0,auto) 270px}
+  .row .btns{grid-column:2}
+  .row .who{grid-row:1/span 2;align-self:start;padding-top:7px}
+  .row .see{grid-column:3;grid-row:1/span 2;align-self:start}
+  .row .btns{width:400px}
+  .online{grid-column:1/-1}
+  .online .btns{width:auto}
 }
-button.toggle:hover{border-color:var(--ink-2)}
-button.toggle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.state{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px}
-.state .dot{width:9px;height:9px;border-radius:50%;background:var(--off)}
-.state.on .dot{background:var(--ok)}
-.note{font-size:12.5px;color:var(--soft);margin-top:10px;max-width:72ch}
+@media(max-width:480px){
+  header.top h1{font-size:26px}
+  .tabs button{flex:1;padding-inline:4px;font-size:14px}
+  .row{padding-inline:14px}
+  .row .btns{gap:6px}
+  .row .btn{padding-inline:9px}
+  .yours .lab{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.rel{display:grid;gap:8px;margin-top:14px}
-.relrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--paper)}
-.relrow b{font-size:14px}
-.relrow .state{font-size:12.5px}
-.relrow .busy{font-size:12.5px;color:var(--soft)}
-.gh{margin-top:16px;font-size:13.5px}
-.gh summary{cursor:pointer;font-weight:600}
-.gh p{margin-top:8px}
-.pwin{font:inherit;flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
-.gh input{font:inherit;flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
-button.open,a.open{font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);
-  border-radius:6px;padding:4px 10px;background:var(--paper);color:var(--ink);margin:2px 4px 0 0}
-a.open{display:inline-block;text-decoration:none}
-button.open:hover,a.open:hover{border-color:var(--ink-2)}
-.cards{display:grid;gap:18px}
-.revh{font-family:"Fraunces",serif;font-size:clamp(22px,3vw,30px);margin:42px 0 4px}
-.revp{color:var(--soft);margin-bottom:16px}
-@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 20px 16px}
-.card .num{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
-.card h2{font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:600;margin:2px 0 1px}
-.card .topic{font-size:12.5px;color:var(--soft);margin-bottom:12px}
-.mats{display:grid;gap:7px}
-.mat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-  text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--paper)}
-.mat:hover{border-color:var(--accent);background:var(--white)}
-.mat span{font-weight:600;font-size:14px}
-.mat em{font-style:normal;font-size:12.5px;color:var(--soft);text-align:right}
-.mat.none{opacity:.55}
-.teacher{font-size:12.5px;color:var(--soft);margin-top:11px}
-.teacher code{font-family:ui-monospace,monospace;font-size:12px;background:var(--paper);padding:1px 5px;border-radius:4px}
-
-footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
-footer a{color:var(--ink-2)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="top">
-  <div class="brand">PGteach &middot; Programming &amp; Artificial Intelligence</div>
-  <h1>Curriculum dashboard</h1>
-  <p>Every published page, and what is in it. Generated from the lecture
-  folders, so the numbers here are what is actually on the site.</p>
-</header>
+<header class="top"><h1>Curriculum dashboard</h1></header>
 
-<section class="panel">
-  <h3>Exam code on the slides</h3>
-  <p>The code is covered by default so a class cannot sit the exam at home the
-  night before. Turn it on here and it appears on your decks, in this browser
-  only &mdash; students' browsers keep the default. On the slide itself you can
-  also just press <b>E</b>.</p>
-  <p class="ar">الكود مغطى افتراضيًا عشان الطلبة ميحلوش الامتحان في البيت قبل الحصة.
-  شغّله من هنا يظهر في الديك بتاعك، في المتصفح ده بس. أو اضغط E وانت على السلايدة.</p>
-  <div class="switchrow">
-    <button class="toggle" id="toggle" type="button">Show the code on my slides</button>
-    <span class="state" id="state"><span class="dot"></span><span id="stateText">Covered</span></span>
-  </div>
-  <p class="note">Being straight about this: the exam address can be worked out
-  from the address of the slides, so it stops the code being handed to a class
-  in advance rather than stopping a student who goes looking.</p>
+<nav class="tabs" role="tablist" aria-label="Dashboard">
+  <button type="button" role="tab" id="t-exams" aria-controls="exams" aria-selected="true">Exams</button>
+  <button type="button" role="tab" id="t-lectures" aria-controls="lectures" aria-selected="false" tabindex="-1">Lectures</button>
+  <button type="button" role="tab" id="t-revisions" aria-controls="revisions" aria-selected="false" tabindex="-1">Revisions</button>
+  <button type="button" role="tab" id="t-settings" aria-controls="settings" aria-selected="false" tabindex="-1">Settings</button>
+</nav>
+
+<section role="tabpanel" id="exams" aria-labelledby="t-exams">
+  <h2>Chapter exams</h2>
+  <p class="lead">Newest first. Show a paper to students only after they have sat it; the marking scheme always stays with you.</p>
+  <ul class="rows">
+__EXAMS__
+  </ul>
+
+  <h2>Lecture and revision exams</h2>
+  <p class="lead">The code on the slides stays covered until you show it, in this browser only. On the slide you can also press <b>E</b>.</p>
+  <button class="sw" id="toggle" type="button" role="switch" aria-checked="false"><span class="knob"></span><span id="stateText">Exam code on my slides: covered</span></button>
+  <ul class="quizzes">
+__QUIZZES__
+  </ul>
 </section>
 
-<section class="panel" id="release">
-  <h3>What students can see</h3>
-  <p>Turn each one on once the homework is in, or the exam has been sat.
-  The change goes straight to the site and shows there about a minute later.</p>
-  <p class="ar">شغّل كل واحدة لما الواجب يتسلّم أو الامتحان يخلص. التغيير بيتنشر على الموقع وبيبان بعد دقيقة تقريبًا.</p>
-  <div class="rel" id="rel"><p class="note">Loading&hellip;</p></div>
-  <details class="gh" id="gh">
-    <summary id="ghsum">Sign in to GitHub to change these</summary>
-    <p>Once per device: make a key on GitHub and paste it here. It stays in
-    this browser only. On GitHub: <a href="https://github.com/settings/personal-access-tokens/new"
-    target="_blank" rel="noopener">new fine-grained token</a> &rarr; Repository access:
-    <b>Only select repositories &rarr; curriculum</b> &rarr; Permissions:
-    <b>Contents &rarr; Read and write</b> &rarr; Generate, and copy it.</p>
-    <p class="ar">مرة واحدة على كل جهاز: اعمل مفتاح من GitHub بالخطوات دي والصقه هنا. بيتحفظ في المتصفح ده بس.</p>
-    <div class="switchrow">
-      <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub key">
-      <button class="toggle" id="tokSave" type="button">Save</button>
-      <button class="toggle" id="tokForget" type="button">Sign out</button>
-    </div>
-    <p class="note" id="tokMsg"></p>
-  </details>
+<section role="tabpanel" id="lectures" aria-labelledby="t-lectures" hidden>
+  <h2>Lectures</h2>
+  <p class="lead">Newest first. Turn on a lecture's model answers once its homework is in.</p>
+  <ul class="rows">
+__LECTURES__
+  </ul>
 </section>
 
-<section class="panel">
-  <h3>Password</h3>
-  <p>Change the dashboard password. Needs the GitHub sign-in above. Devices
-  that remembered the old sign-in stay open until you press
-  <b>Lock this device</b> on them.</p>
-  <p class="ar">غيّر باسورد الداشبورد (محتاج تكون عامل sign in لـ GitHub فوق). الأجهزة اللي كانت فاكرة الدخول هتفضل فاتحة لحد ما تدوس Lock this device عليها.</p>
-  <div class="switchrow">
-    <input class="pwin" type="password" id="pwOld" placeholder="Current password" autocomplete="current-password" aria-label="Current password">
-    <input class="pwin" type="password" id="pwNew" placeholder="New password (8+ characters)" autocomplete="new-password" aria-label="New password">
-    <input class="pwin" type="password" id="pwNew2" placeholder="New password again" autocomplete="new-password" aria-label="New password again">
-    <button class="toggle" id="pwSave" type="button">Change password</button>
-    <button class="toggle" id="lockMe" type="button">Lock this device</button>
-  </div>
-  <p class="note" id="pwMsg"></p>
-</section>
-
-<section class="panel">
-  <h3>Chapter exams</h3>
-  <p>For you only &mdash; open and print. Releasing a paper to students is above.</p>
-  <div class="switchrow">__EXAMBTNS__</div>
-</section>
-
-<div class="cards">
-__CARDS__
-</div>
+<section role="tabpanel" id="revisions" aria-labelledby="t-revisions" hidden>
+  <h2>Revisions</h2>
+  <p class="lead">One for each chapter, and one for the whole term.</p>
+  <ul class="rows">
 __REVISIONS__
+  </ul>
+</section>
 
-<footer>
-  <p>Results arrive in the Google Sheet the quiz posts to. Rebuild this page with
-  <code>python scripts/build_dashboard.py</code> after adding a lecture.</p>
-</footer>
+<section role="tabpanel" id="settings" aria-labelledby="t-settings" hidden>
+  <h2 id="ghsum">Sign in to GitHub</h2>
+  <div class="set">
+    <p class="lead">Needed once per device, to change what students see. The key stays in this browser only.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">a new GitHub key</a>.</li>
+      <li>Repository access: <b>Only select repositories</b>, then <b>curriculum</b>.</li>
+      <li>Permissions: <b>Contents</b>, <b>Read and write</b>.</li>
+      <li>Generate it, copy it, and paste it here.</li>
+    </ol>
+    <label for="tok">GitHub key</label>
+    <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off">
+    <div class="btns"><button class="btn main" id="tokSave" type="button">Save key</button>
+    <button class="btn" id="tokForget" type="button">Sign out of GitHub</button></div>
+    <p class="msg" id="tokMsg" role="status"></p>
+  </div>
+
+  <h2>Dashboard password</h2>
+  <div class="set">
+    <p class="lead">Changing it needs the GitHub sign-in above. A device that remembers you stays open until you lock it there.</p>
+    <label for="pwOld">Current password</label>
+    <input type="password" id="pwOld" autocomplete="current-password">
+    <label for="pwNew">New password, 8 characters or more</label>
+    <input type="password" id="pwNew" autocomplete="new-password">
+    <label for="pwNew2">New password again</label>
+    <input type="password" id="pwNew2" autocomplete="new-password">
+    <div class="btns"><button class="btn main" id="pwSave" type="button">Change password</button>
+    <button class="btn" id="lockMe" type="button">Lock this device</button></div>
+    <p class="msg" id="pwMsg" role="status"></p>
+  </div>
+</section>
 
 </div>
 
@@ -353,7 +414,6 @@ __REVISIONS__
    window and the page must still work. */
 const FLAG = "__FLAG__";
 const btn = document.getElementById('toggle');
-const state = document.getElementById('state');
 const stateText = document.getElementById('stateText');
 
 function shown(){
@@ -361,9 +421,8 @@ function shown(){
 }
 function paint(){
   const on = shown();
-  state.classList.toggle('on', on);
-  stateText.textContent = on ? 'Showing on your slides' : 'Covered';
-  btn.textContent = on ? 'Cover it again' : 'Show the code on my slides';
+  btn.setAttribute('aria-checked', on);
+  stateText.textContent = 'Exam code on my slides: ' + (on ? 'showing' : 'covered');
 }
 btn.onclick = function(){
   try { localStorage.setItem(FLAG, shown() ? 'hidden' : 'shown'); }
@@ -371,6 +430,29 @@ btn.onclick = function(){
   paint();
 };
 paint();
+
+/* tabs: the open one is kept in the address, so a reload stays on it */
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+function go(id){
+  if (!tabs.some(t => t.getAttribute('aria-controls') === id)) id = 'exams';
+  tabs.forEach(function(t){
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  try { history.replaceState(null, '', '#' + id); } catch(e){}
+}
+tabs.forEach(function(t, i){
+  t.onclick = function(){ go(t.getAttribute('aria-controls')); window.scrollTo(0, 0); };
+  t.onkeydown = function(ev){
+    const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const n = tabs[(i + d + tabs.length) % tabs.length];
+    n.focus(); n.click();
+  };
+});
+go(location.hash.slice(1));
 
 /* ---- what students can see ----
    The list and the public copies live in the repo. Reading works without
@@ -424,47 +506,29 @@ async function remove(path, sha, message){
 
 function isOn(it){ return (pub[it.kind] || []).indexOf(it.n) >= 0; }
 
+const WHAT = {exams: "Paper", released: "Answers"};
+const switches = Array.from(document.querySelectorAll(".sw[data-item]"));
+function say(sw, text, bad){
+  const m = sw.parentNode.querySelector(".msg");
+  m.textContent = text; m.classList.toggle("bad", !!bad);
+}
+
 function render(){
-  const box = document.getElementById("rel");
-  const can = !!token();
-  box.innerHTML = "";
-  ITEMS.forEach(function(it){
-    const on = isOn(it);
-    const row = document.createElement("div");
-    row.className = "relrow";
-    row.innerHTML = '<b></b><span class="state' + (on ? ' on' : '') + '"><span class="dot"></span>'
-      + (on ? 'Students can see it' : 'Hidden from students') + '</span>';
-    row.querySelector("b").textContent = it.label;
-    if (can) {
-      const b = document.createElement("button");
-      b.className = "toggle"; b.type = "button";
-      b.textContent = on ? "Hide" : "Show to students";
-      b.onclick = function(){ flip(it, row, b); };
-      row.appendChild(b);
-    }
-    box.appendChild(row);
-  });
-  if (!can) {
-    const p = document.createElement("p");
-    p.className = "note";
-    p.textContent = "Sign in below to change these.";
-    box.appendChild(p);
-  }
-  document.querySelectorAll("[data-ans]").forEach(function(el){
-    const n = +el.dataset.ans, on = (pub.released || []).indexOf(n) >= 0;
-    if (on) {
-      const a = document.createElement("a");
-      a.className = "mat"; a.target = "_blank"; a.rel = "noopener";
-      a.href = "__SITE__/lecture" + n + "/answers/";
-      a.innerHTML = "<span>Model answers</span><em>public</em>";
-      el.replaceWith(a);
-      a.dataset.ans = n;
-    } else {
-      el.className = "mat none";
-      el.innerHTML = "<span>Model answers</span><em>hidden from students</em>";
-    }
+  switches.forEach(function(sw){
+    const it = ITEMS[+sw.dataset.item], on = isOn(it);
+    sw.disabled = false;
+    sw.setAttribute("aria-checked", on);
+    sw.querySelector(".swt").textContent = WHAT[it.kind] + (on ? " open to students" : " hidden from students");
   });
 }
+switches.forEach(function(sw){
+  sw.onclick = function(){
+    if (token()) { flip(ITEMS[+sw.dataset.item], sw); return; }
+    go("settings"); window.scrollTo(0, 0);
+    tokMsg.textContent = "Sign in here first, then you can change what students see.";
+    document.getElementById("tok").focus();
+  };
+});
 
 async function load(){
   try {
@@ -473,16 +537,17 @@ async function load(){
     pub = JSON.parse(unb64(f.content));
     render();
   } catch(e) {
-    document.getElementById("rel").innerHTML = '<p class="note">Could not read the list from GitHub (' + e.message + '). Check the connection and reload.</p>';
+    switches.forEach(function(sw){
+      sw.querySelector(".swt").textContent = WHAT[ITEMS[+sw.dataset.item].kind] + ": not known";
+      say(sw, "Could not reach GitHub (" + e.message + "). Check the connection and reload.", true);
+    });
   }
 }
 
-async function flip(it, row, btn){
+async function flip(it, sw){
   const on = !isOn(it);
-  btn.disabled = true;
-  const busy = document.createElement("span");
-  busy.className = "busy"; busy.textContent = on ? "Publishing…" : "Taking it down…";
-  row.appendChild(busy);
+  sw.disabled = true;
+  say(sw, on ? "Publishing…" : "Taking it down…");
   try {
     const msg = (on ? "Release " : "Withdraw ") + it.label + " (from the dashboard)";
     const dst = await getFile(it.dst);
@@ -501,19 +566,16 @@ async function flip(it, row, btn){
     const r = await put(LIST, b64(JSON.stringify(s, null, 2) + "\\n"), f.sha, msg);
     listSha = r.content.sha; pub = s;
     render();
-    const rows = document.querySelectorAll(".relrow");
-    const done = document.createElement("span");
-    done.className = "busy"; done.textContent = "Done — on the site in about a minute.";
-    rows[ITEMS.indexOf(it)].appendChild(done);
+    say(sw, "Done. On the site in about a minute.");
   } catch(e) {
-    busy.textContent = "Not changed: " + e.message;
-    btn.disabled = false;
+    sw.disabled = false;
+    say(sw, "Not changed: " + e.message, true);
   }
 }
 
 const tokMsg = document.getElementById("tokMsg");
 function signedIn(){
-  document.getElementById("ghsum").textContent = token() ? "Signed in to GitHub on this device" : "Sign in to GitHub to change these";
+  document.getElementById("ghsum").textContent = token() ? "Signed in to GitHub on this device" : "Sign in to GitHub";
 }
 document.getElementById("tokSave").onclick = async function(){
   const t = document.getElementById("tok").value.trim();
@@ -574,6 +636,9 @@ document.getElementById("lockMe").onclick = function(){
   location.reload();
 };
 
+const HERE = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+if (HERE) document.querySelectorAll("[data-here]").forEach(b => { b.hidden = false; });
+
 /* teacher files: read from the repo and opened in a new tab, to print.
    The tab is opened first, inside the tap, or phones block it. */
 document.addEventListener("click", async function(ev){
@@ -583,8 +648,10 @@ document.addEventListener("click", async function(ev){
   if (!w) { alert("Allow pop-ups for this page to open teacher files."); return; }
   w.document.write("<p style='font-family:sans-serif;padding:20px'>Opening…</p>");
   try {
-    const r = await gh("contents/" + vaultOf(b.dataset.open) + "?ref=main", {headers: {"Accept": "application/vnd.github.raw+json"}});
-    if (!r.ok) throw new Error("GitHub said " + r.status);
+    /* on the teacher's own computer, the files as they are here, pushed or not */
+    const r = HERE ? await fetch("/" + vaultOf(b.dataset.open), {cache: "no-store"})
+      : await gh("contents/" + vaultOf(b.dataset.open) + "?ref=main", {headers: {"Accept": "application/vnd.github.raw+json"}});
+    if (!r.ok) throw new Error((HERE ? "this computer said " : "GitHub said ") + r.status);
     const html = new TextDecoder().decode(await vaultOpen(new Uint8Array(await r.arrayBuffer())));
     w.document.open(); w.document.write(html); w.document.close();
   } catch(e) {
@@ -696,6 +763,11 @@ def lock(html: str) -> str:
 
 
 def main() -> None:
+    # on a fresh clone the exams and keys exist only in the vault: bring them
+    # back first, or they would silently drop off the page
+    restored = vault.unseal(vault.key())
+    if restored:
+        print("restored %d teacher file(s) from dashboard/vault/" % restored)
     lectures = [L for L in (scan(u) for u in units.lectures()) if L]
     revisions = [L for L in (scan(u) for u in units.revisions()) if L]
     if not lectures:
@@ -705,29 +777,17 @@ def main() -> None:
              for L in lectures if L.get("model")]
     items += [{"kind": "exams", "n": ch, "label": "Chapter %d exam paper" % ch, "src": src, "dst": dst}
               for ch, (src, dst) in sorted(EXAMS.items()) if (ROOT / src).is_file()]
-    exams = " ".join(
-        '<button class="open" type="button" data-open="%s">Chapter %d %s</button>' % (path, ch, what)
-        for ch, (src, _) in sorted(EXAMS.items()) if (ROOT / src).is_file()
-        for what, path in (("exam", src), ("marking scheme", src.replace("-exam.html", "-exam-key.html"))))
-    # an online exam (exam/chapterN/) has a teacher page with its code and
-    # steps, and a marking page that opens the students' answer files, both
-    # sealed in the vault like the rest of _teacher/
-    exams += "".join(
-        ' <button class="open" type="button" data-open="%s">Chapter %d online exam: code and setup</button>'
-        ' <button class="open" type="button" data-open="%s">Chapter %d online exam: mark the answer files</button>'
-        ' <a class="open" href="%s/exam/chapter%d/" target="_blank" rel="noopener">Chapter %d online exam page</a>'
-        % (src.replace("-exam.html", "-exam-online.html"), ch, src.replace("-exam.html", "-exam-marker.html"), ch, SITE, ch, ch)
-        for ch, (src, _) in sorted(EXAMS.items())
-        if (ROOT / src.replace("-exam.html", "-exam-online.html")).is_file() and (ROOT / "exam" / ("chapter%d" % ch) / "index.html").is_file())
-    revs = ('<h2 class="revh">Chapter revisions</h2><p class="revp">Kept apart from the lectures: '
-            'one revision per chapter, and one for the whole term, each at its own address.</p><div class="cards">\n'
-            + "\n".join(card(L) for L in revisions) + '\n</div>') if revisions else ""
-    html = (PAGE.replace("__CARDS__", "\n".join(card(L) for L in lectures))
-                .replace("__REVISIONS__", revs)
-                .replace("__EXAMBTNS__", exams)
+    at = {(it["kind"], it["n"]): i for i, it in enumerate(items)}
+    missing = [ch for ch in EXAMS if ("exams", ch) not in at]
+    if missing:
+        raise SystemExit("no exam paper for chapter %s, here or in dashboard/vault/" % ", ".join(map(str, sorted(missing))))
+    newest = lectures[::-1]
+    html = (PAGE.replace("__EXAMS__", "\n".join(exam_row(ch, EXAMS[ch][0], at["exams", ch]) for ch in sorted(EXAMS, reverse=True)))
+                .replace("__QUIZZES__", "\n".join(quiz_link(L) for L in newest + revisions if "quiz" in L["pages"]))
+                .replace("__LECTURES__", "\n".join(row(L, at.get(("released", L["num"]))) for L in newest))
+                .replace("__REVISIONS__", "\n".join(row(L, None) for L in revisions))
                 .replace("__ITEMS__", json.dumps(items))
                 .replace("__REPO__", "PGteach/curriculum")
-                .replace("__SITE__", SITE)
                 .replace("__FLAG__", FLAG))
     html = lock(html)
     if re.search(r"\{[%{]", html):

@@ -33,6 +33,14 @@ var SHEET_ID = "1Y3jeo_5e2Q5r7fYEuTr79Pr8dPEtjmp8pVeqTJabXss";
 var ONE_TAB_PER_LECTURE = true;
 
 /**
+ * Online exams: the students' answers arrive sealed, in the Date column of the
+ * exam's own tab, and only the teacher's marking page can open them. That page
+ * reads them and saves its marks through this script, with a secret token of
+ * which this is the SHA-256. The hash is safe to publish; the token is not.
+ */
+var EXAM_TOKEN_SHA256 = "c0cd55270d9e3fdf9cb0688fee1814ef351a84791ca951cdf8d4475438dc6897";
+
+/**
  * How much of each mistake goes into the Mistakes cell.
  *
  *   "full"   question, what they chose, the right answer, the English
@@ -119,6 +127,7 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     if (d.kind === "exam") return examPost_(d);   // an online exam, not a quiz
+    if (d.kind === "exam-marks") return json_(sealedMarks_(d));   // the marking page's marks
     var book = SpreadsheetApp.openById(SHEET_ID);
     var lecture = String(d.lecture || "Unknown lecture").trim();
     var sheet = getSheet_(book, lecture);
@@ -193,8 +202,53 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.exam) return json_(sealedList_(p));       // the marking page asks for an exam's answers
   return ContentService.createTextOutput("Quiz results endpoint is running.");
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Online exams, sealed: list them, and keep the marks                 */
+/* ------------------------------------------------------------------ */
+
+function examTokenOk_(token) {
+  var hex = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(token || ""))
+    .map(function (b) { return ("0" + (b & 255).toString(16)).slice(-2); }).join("");
+  return hex === EXAM_TOKEN_SHA256;
+}
+
+function examTab_(title) {
+  return SpreadsheetApp.openById(SHEET_ID).getSheetByName(ONE_TAB_PER_LECTURE ? String(title) : "All results");
+}
+
+/** {exam: "Chapter 4 Exam", token} -> every sealed hand-in, with its saved marks */
+function sealedList_(p) {
+  if (!examTokenOk_(p.token)) return { ok: false, error: "not allowed" };
+  var sheet = examTab_(p.exam), out = [];
+  if (sheet && sheet.getLastRow() > 1) {
+    var rows = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues(), h = rows[0];
+    var lec = h.indexOf("Lecture"), text = h.indexOf("Date"), id = h.indexOf("Submission id"), mk = h.indexOf("Section breakdown");
+    rows.slice(1).forEach(function (r) {
+      if (String(r[lec]) !== String(p.exam) || String(r[text]).indexOf('{"pgexam"') !== 0) return;
+      var m = {};
+      try { m = JSON.parse(r[mk] || "{}"); } catch (e) { /* not marks */ }
+      out.push({ id: String(r[id]), sealed: String(r[text]), marks: m });
+    });
+  }
+  return { ok: true, v: 1, rows: out };
+}
+
+/** {exam, token, id, marks: {q25: [2, "why"]}, score, total}: score is "" until all are marked */
+function sealedMarks_(d) {
+  if (!examTokenOk_(d.token)) return { ok: false, error: "not allowed" };
+  var sheet = examTab_(d.exam), row = sheet ? findById_(sheet, d.id) : 0;
+  if (!row) return { ok: false, error: "no such hand-in" };
+  sheet.getRange(row, HEADERS.indexOf("Section breakdown") + 1).setValue(JSON.stringify(d.marks || {}));
+  sheet.getRange(row, HEADERS.indexOf("Score") + 1).setValue(d.score === undefined ? "" : d.score);
+  sheet.getRange(row, HEADERS.indexOf("Out of") + 1).setValue(d.total || "");
+  return { ok: true, row: row };
 }
 
 

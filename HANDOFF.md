@@ -48,7 +48,7 @@ lecture5/ ... lecture15/          the same four pages and _teacher/, built from 
                               (lectures 12-15: 42-51 slides, 32-35 questions, the largest so far)
 revision/chapter1/ ... chapter4/  chapter revisions -- not lectures, see below
 revision/all/                 one revision for the whole term (chapters 1-4)
-exam/chapter4/                the Chapter 4 exam online (questions encrypted, answers handed in as files)
+exam/chapter4/                the Chapter 4 exam online (questions encrypted, answers stored in the sheet, sealed)
 _config.yml                   excludes scripts/ from the published site -- see below
 
 dashboard/index.html          teacher dashboard (generated) with exam-code switch
@@ -961,10 +961,11 @@ answers, so it is gitignored** -- see "The repository is public".
 ## The online Chapter 4 exam
 
 `exam/chapter4/` is the Chapter 4 exam online: the printed exam's 24 MCQ and
-6 written answers, 70 minutes, 48 marks. **It needs no sheet and no setup**
-(the teacher's choice: no time to deploy the Apps Script): each student hands
-in an encrypted answers **file**, and the teacher marks the files on their
-own computer.
+6 written answers, 70 minutes, 48 marks. **The student sends nothing** (the
+teacher's rule, 2026-12-29: "homa yb3to" is wrong): at hand-in the page seals
+the answers and stores them by itself in the results Google Sheet, and the
+marking page loads everyone from there. `python scripts/build_online_exam.py 5`
+builds the next chapter's the same way, once it is in `EXAMS`.
 
 The repo is **public**, so the page holds the questions only encrypted
 (AES-GCM-256, key from PBKDF2-SHA256 of an 8-character exam code, 400k
@@ -984,19 +985,38 @@ gitignored for the same reason. The dashboard's Chapter exams panel opens the
 teacher page and the marking page from the vault, and links the exam page.
 
 At hand-in (the button, time-out, or `MAX_EXITS = 3` exits) the page seals the
-record (a fresh AES-GCM key, wrapped with the RSA-OAEP public key), downloads
-`Chapter4-Exam - <name> - <class>.pgexam`, shows an 8-hex receipt, keeps the
-file on the device for "Download my answers again" (also from the locked
-screen), and offers "Send the file…" where the phone can share. Nothing is
-posted.
+record (a fresh AES-GCM key, wrapped with the RSA-OAEP public key) and posts it
+to `RESULTS_URL` in the quizzes' own record, tab "Chapter 4 Exam", with the
+sealed text in the **Date** column (any version of the script stores it, and
+that column does not wrap). It shows "Sent" with an 8-hex receipt once the
+script confirms. Without a connection it retries, then offers the `.pgexam`
+file; it sends again on the `online` event and whenever the page is reopened
+on that device. That last part also sends the answers of students who finished
+while the page still only made files (before 2026-12-29).
 
-The marking page works offline (file://) and from the dashboard (which writes
-it into a new tab; tested that way): drop many files at once; each is
-decrypted and its MCQ marked; edited or foreign files are listed as
-unopenable, exact copies skipped, same-name and same-submission-id files
-flagged; a mark box per written answer, kept in localStorage; totals, how
-each exam was taken, Export to Excel (a real .xlsx written in the page), a
-UTF-8-BOM CSV, and Print.
+**One-time setup, needs the teacher's Google account:** paste the current
+`scripts/apps-script.gs` and deploy a **new version of the same deployment**.
+Storing works without it; *reading* does not. It adds `doGet?exam=..&token=..`
+(lists the sealed hand-ins) and `kind: "exam-marks"` (saves the marks, in Score,
+Out of and Section breakdown). The token is an HMAC of the vault key
+(`sheet_token()`); the script holds only its SHA-256. The marking page reads
+with GET first, because the older script would file an unknown POST as a quiz.
+
+The marking page loads every hand-in by itself, marks the MCQ, shows each wrong
+answer, takes the written marks and saves them to the sheet, so they follow the
+teacher across devices. Files can still be dropped on it. Same-name and
+same-submission-id entries are flagged; Export to Excel, CSV and Print as before.
+
+`python scripts/build_exam_results.py [5] [--push]` is the local copy: it pulls
+the hand-ins into `data sources/chapterN answers/`, takes `marks.json` there,
+writes `_teacher/chapterN-results.html`, and with `--push` sends those marks
+(and any file the sheet lacks) to the sheet. The page edits marks and notes and
+exports to Excel or PDF; edits land in `marks.json` when the dashboard is opened
+with `python scripts/serve_dashboard.py` (this computer only). 
+`python scripts/export_results.py [5]` saves the lot to `data sources/chapterN
+results/`: the Excel, and a page and a PDF per student. **Students' names, answers and
+marks never go to git, not even encrypted**: that page's vault copy is
+gitignored and its dashboard button shows only on 127.0.0.1.
 
 Anti-cheat on the page: the code only at the start; each student's own order
 of questions and options, stable over reloads; a 70-minute clock that
@@ -1006,8 +1026,8 @@ away, three hand the exam in; copy, cut, paste, right-click, selection, drag,
 print and shortcuts off (paste attempts counted); a name watermark; one
 attempt per device. A reload is recorded as a reload, not an exit.
 
-Limits: a student who does not send the file has no result (collect them in
-the room); second phones, books, neighbours and photos of the screen cannot
+Limits: a student who closes the page offline has no result until they reopen
+it on that device; second phones, books, neighbours and photos of the screen cannot
 be stopped by any page; iPhones have no full-screen mode; another browser
 starts a fresh attempt (flagged by name); the sealing code is public, so a
 skilled student could forge a file -- say with a cleaner exit record -- though
@@ -1015,7 +1035,7 @@ never the answers; the receipt identifies each file.
 
 The sheet route stays, off: `RESULTS_MODE = "sheet"`, then `apps-script.gs`
 plus `ExamKeys.gs` pasted into the Apps Script project and a new deployment.
-Tests: the scratchpad's `exam_file_test.py` (Playwright, file flow and
+Older tests: the scratchpad's `exam_file_test.py` (Playwright, file flow and
 marker), `exam_test.py` (anti-cheat), `gs_test.js` (the sheet route, node).
 
 ## Model answers for students (lectures 2-7)
@@ -1185,7 +1205,20 @@ never committed** -- add new kinds of answer file to both `.gitignore` and
 
 `/curriculum/dashboard/` lists every lecture and its parts, generated by
 `build_dashboard.py` from the lecture folders — re-run it after any lecture
-change. Its one control is the exam-code switch: it writes
+change. It has four tabs (the open one is kept in the address, `#exams`):
+**Exams** opens first, with every chapter exam (paper, marking scheme, the
+students' switch, and the online exam's marking page, code and student page),
+then every lecture's and revision's own exam and the exam-code switch;
+**Lectures** and **Revisions** have one row each, newest lecture first;
+**Settings** holds the GitHub sign-in and the password. The students' switches
+sit on the row they belong to, and lead to Settings when not signed in.
+
+The build first restores any `_teacher/` file missing on this machine from the
+vault, and stops if a chapter exam is in neither place: before, a build on a
+fresh clone left the exams off the page without a word. With no
+`scripts/.dashboard-key` it asks for the dashboard password.
+
+The exam-code switch writes
 `localStorage["pgteach.examCode"]`, which the decks read because they share
 the origin. It affects the teacher's browser only.
 

@@ -31,3 +31,6 @@ scripts/tools/chapter4_exam_data.py
 scripts/tools/chapter*_exam_data.py
 scripts/tools/*/exercises.py
 scripts/build_*_quiz.py
+
+# students' names, answers and marks: not even encrypted
+dashboard/vault/**/chapter*-results.html.enc

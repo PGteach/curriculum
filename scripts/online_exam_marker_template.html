@@ -24,6 +24,12 @@
   .drop{display:block;border:2.5px dashed var(--teal);border-radius:14px;background:#fff;padding:22px;text-align:center;cursor:pointer;margin:10px 0 14px}
   .drop.over{background:var(--green-bg)}
   .drop b{font-size:17px}
+  .sync{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-radius:10px;padding:10px 14px;margin:12px 0}
+  .sync.bad{background:var(--gold-pale)}
+  .note{font-size:12px;color:var(--soft);max-width:300px;margin-top:5px}
+  td details{border:0;padding:0;margin:4px 0 0;background:none;max-width:320px}
+  td summary{font-size:12.5px}
+  td details p{margin:6px 0 0;font-size:12.5px}
   .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
   button{font:inherit;font-weight:600;border-radius:9px;padding:9px 15px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
   button.soft{background:#fff;color:var(--ink);border-color:var(--line)}
@@ -39,9 +45,11 @@
   td.num{text-align:center;font-weight:700;font-size:15px;white-space:nowrap}
   .ans{white-space:pre-wrap;max-height:9.5em;overflow:auto;min-width:210px;max-width:300px;background:#FBFBF9;border-radius:6px;padding:5px 7px;margin-bottom:5px}
   .ans.empty{color:var(--soft);font-style:italic}
-  input.mk{width:4.4em;font:inherit;font-weight:700;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;text-align:center}
+  input.mk{color-scheme:light;background:#fff;color:var(--ink);width:4.4em;font:inherit;font-weight:700;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;text-align:center}
   input.mk.done{border-color:var(--teal);background:var(--green-bg)}
+  .who{position:sticky;left:0;background:#fff;min-width:130px;z-index:1}
   .who b{font-size:14px}
+  .wb{min-width:190px}
   .fn{font-size:11px;color:var(--soft);word-break:break-all;margin-top:3px}
   .who .rc{font-family:"Courier New",monospace;font-weight:700;color:var(--teal);letter-spacing:1px}
   .flag{color:var(--wrong);font-weight:700}
@@ -68,20 +76,17 @@
 <p class="sub">__UNIT__ &middot; __LESSONS__ &middot; __TOTAL__ marks (24 multiple choice, marked here automatically &middot; 24 written, marked by you)</p>
 <p class="ar">صفحة تصحيح __TITLE_AR__: الاختيار من متعدد بيتصحح هنا لوحده، والمقالي بتصححه انت.</p>
 
-<label class="drop noprint" id="drop">
-  <b>Drop the students&rsquo; .pgexam files here &mdash; or click to choose them (many at once)</b>
-  <div class="ar">اسحب ملفات الطلاب ‎.pgexam‎ هنا — أو دوس واختارهم (كتير مرة واحدة)</div>
-  <input type="file" id="pick" multiple accept=".pgexam" hidden>
-</label>
+<div class="sync noprint" id="syncBox" role="status"><span id="syncText">Loading the students&rsquo; answers&hellip;</span>
+  <button type="button" class="soft" id="bSync">Load new answers</button></div>
 
 <div class="bar noprint">
-  <span class="count" id="count">No files loaded yet.</span>
+  <span class="count" id="count"></span>
   <button type="button" id="bXlsx" disabled>Export to Excel (.xlsx)</button>
   <button type="button" class="soft" id="bCsv" disabled>Export CSV</button>
   <button type="button" class="soft" id="bPrint" disabled>Print</button>
   <button type="button" class="soft" id="bClear">Clear the table</button>
 </div>
-<p class="ar noprint">صدّر لإكسل، أو اطبع. الدرجات اللي بتكتبها بتتحفظ على الجهاز ده، وبترجع لو فتحت نفس الملفات تاني.</p>
+<p class="ar noprint">إجابات الطلاب بتيجي هنا لوحدها أول ما يسلّموا. اكتب درجات المقالي وهي بتتحفظ لوحدها، وبعدين صدّر لإكسل أو اطبع.</p>
 <div class="errs" id="errs" hidden></div>
 
 <details>
@@ -94,6 +99,15 @@
 </details>
 
 <div class="wrap" id="wrap" hidden><table id="tbl"></table></div>
+
+<details class="noprint">
+  <summary>A student's answers did not arrive? Add their file &middot; طالب إجاباته موصلتش؟</summary>
+  <label class="drop" id="drop">
+    <b>Drop .pgexam files here, or click to choose them</b>
+    <div class="ar">اسحب ملفات الطلاب <bdi dir="ltr">.pgexam</bdi> هنا، أو دوس واختارهم</div>
+    <input type="file" id="pick" multiple accept=".pgexam" hidden>
+  </label>
+</details>
 
 <script>
 (function(){
@@ -233,7 +247,17 @@ function render(){
     var rc = el("div"); rc.appendChild(document.createTextNode("receipt ")); rc.appendChild(el("span", "rc", e.receipt)); who.appendChild(rc);
     who.appendChild(el("div", "fn", shown(e.file))); tr.appendChild(who);
     tr.appendChild(el("td", "num", String(e.m.mark)));
-    var wb = el("td"); wb.textContent = (e.m.wrong.length ? "wrong: " + e.m.wrong.join(", ") : "none wrong") + (e.m.blank.length ? " · blank: " + e.m.blank.join(", ") : "");
+    var wb = el("td", "wb"); wb.textContent = (e.m.wrong.length ? "wrong: " + e.m.wrong.join(", ") : "none wrong") + (e.m.blank.length ? " · blank: " + e.m.blank.join(", ") : "");
+    if(e.m.wrong.length || e.m.blank.length){
+      var det = el("details"); det.appendChild(el("summary", "", "See them"));
+      D.mcq.forEach(function(q){
+        var a = String(r.mcq[q.id] == null ? "" : r.mcq[q.id]).trim();
+        if(a === q.a) return;
+        var p = el("p"); p.appendChild(el("b", "", q.id.toUpperCase() + ". " + q.q));
+        p.appendChild(el("div", "flag", "Chose: " + (a || "(blank)"))); p.appendChild(el("div", "", "Correct: " + q.a)); det.appendChild(p);
+      });
+      wb.appendChild(det);
+    }
     tr.appendChild(wb);
     var wCell = el("td", "num"), tCell = el("td", "num");
     D.written.forEach(function(w){
@@ -246,10 +270,13 @@ function render(){
         var x = inp.value === "" ? "" : Math.max(0, Math.min(w.marks, +inp.value));
         if(inp.value !== "" && +inp.value !== x) inp.value = x;
         marks[r.id] = marks[r.id] || {}; marks[r.id][w.id] = x; lsSet(LS + ":marks", marks);
+        saveLater(e);
         inp.classList.toggle("done", x !== "");
         totals(e, wCell, tCell);
       });
       td.appendChild(inp); td.appendChild(document.createTextNode(" / " + w.marks));
+      var why = (notes[r.id] || {})[w.id];
+      if(why){ var nt = el("div", "note", why); nt.dir = "auto"; td.appendChild(nt); }
       tr.appendChild(td);
     });
     tr.appendChild(wCell); tr.appendChild(tCell); totals(e, wCell, tCell);
@@ -263,7 +290,7 @@ function render(){
   $("wrap").hidden = !entries.length;
   ["bXlsx", "bCsv", "bPrint"].forEach(function(id){ $(id).disabled = !entries.length; });
   var nf = entries.filter(function(e){ return e.flags.length; }).length;
-  $("count").textContent = entries.length + " student file(s) loaded" + (copies ? " · " + copies + " exact copy skipped" : "")
+  $("count").textContent = entries.length + " student(s)" + (copies ? " · " + copies + " exact copy skipped" : "")
     + (errors.length ? " · " + errors.length + " could not be opened" : "")
     + (nf ? " · " + nf + " flagged" : "");
   var er = $("errs"); er.innerHTML = "";
@@ -279,13 +306,71 @@ function totals(e, wCell, tCell){
   tCell.textContent = w.n === D.written.length ? String(e.m.mark + w.sum) : "—";
 }
 
+/* ---- the teacher's sheet: every hand-in is stored there by itself ----
+   Read with GET, which an older script answers in plain words and never
+   writes for. Marks are sent back only once this script has answered. The
+   token is D.sync.token; the script knows only its hash. */
+var notes = {}, live = false, dirty = lsGet(LS + ":dirty") || {}, waits = {};
+function syncSay(text, bad){ $("syncText").textContent = text; $("syncBox").classList.toggle("bad", !!bad); }
+function sync(){
+  $("bSync").disabled = true; syncSay("Loading the students\u2019 answers\u2026");
+  return fetch(D.sync.url + "?exam=" + encodeURIComponent(D.title) + "&token=" + D.sync.token, { cache: "no-store" })
+    .then(function(r){ return r.text(); }).then(function(t){
+      var j = null; try { j = JSON.parse(t); } catch(e){}
+      if(!j) throw new Error("setup");
+      if(!j.ok) throw new Error(j.error || "refused");
+      live = true;
+      return Promise.all(j.rows.map(function(row){
+        var saved = Object.keys(row.marks || {});
+        if(!saved.length && Object.keys(marks[row.id] || {}).length) dirty[row.id] = 1;   /* marked before the sheet was connected */
+        if(!dirty[row.id] && saved.length){
+          marks[row.id] = {}; notes[row.id] = {};
+          saved.forEach(function(q){ marks[row.id][q] = row.marks[q][0]; if(row.marks[q][1]) notes[row.id][q] = row.marks[q][1]; });
+        }
+        return open("sheet", row.sealed).then(function(r){ return r; }, function(e){ return { err: { file: "hand-in " + row.id, why: e.why } }; });
+      }));
+    }).then(function(rs){
+      errors = [];
+      rs.forEach(function(r){
+        if(r.err) errors.push(r.err.file + " \u2014 " + (r.err.why || "cannot be opened"));
+        else if(!r.skip && !entries.some(function(e){ return e.receipt === r.receipt; })) entries.push(r);
+      });
+      lsSet(LS + ":marks", marks);
+      flags(); render();
+      entries.forEach(function(e){ if(dirty[e.rec.id]) saveNow(e); });
+      syncSay(rs.length ? "Up to date: " + rs.length + " student(s) handed in." : "Connected. No student has handed in yet.");
+    }).catch(function(e){
+      syncSay(e.message === "setup" ? "The sheet needs its one-time setup before answers can load here. The steps are on the dashboard, under Exam code and steps."
+        : "Could not load the answers (" + e.message + "). Check the connection and try again.", true);
+    }).then(function(){ $("bSync").disabled = false; });
+}
+function saveLater(e){
+  dirty[e.rec.id] = 1; lsSet(LS + ":dirty", dirty);
+  clearTimeout(waits[e.rec.id]); waits[e.rec.id] = setTimeout(function(){ saveNow(e); }, 900);
+}
+function saveNow(e){
+  if(!live) return;
+  var id = e.rec.id, w = written(e), full = w.n === D.written.length, out = {}, sent = JSON.stringify(marks[id] || {});
+  D.written.forEach(function(q){ var v = getMark(e, q.id); if(v != null) out[q.id] = [v, (notes[id] || {})[q.id] || ""]; });
+  var top = D.mcq.length + D.written.reduce(function(s, q){ return s + q.marks; }, 0);
+  syncSay("Saving the marks\u2026");
+  fetch(D.sync.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(
+    { kind: "exam-marks", exam: D.title, token: D.sync.token, id: id, marks: out, score: full ? e.m.mark + w.sum : "", total: top }) })
+    .then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok) throw new Error(j.error);
+      if(JSON.stringify(marks[id] || {}) === sent){ delete dirty[id]; lsSet(LS + ":dirty", dirty); }
+      syncSay("Marks saved.");
+    }).catch(function(x){ syncSay("Marks kept on this device only (" + x.message + "). They are sent the next time the answers load.", true); });
+}
+$("bSync").addEventListener("click", sync);
+
 /* ---- loading ---- */
 var drop = $("drop");
 $("pick").addEventListener("change", function(){ load(this.files); this.value = ""; });
 ["dragenter", "dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
 ["dragleave", "drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
 drop.addEventListener("drop", function(e){ load(e.dataTransfer && e.dataTransfer.files); });
-$("bClear").addEventListener("click", function(){ entries = []; errors = []; copies = 0; render(); $("count").textContent = "No files loaded yet. (Your marks are still saved on this computer.)"; });
+$("bClear").addEventListener("click", function(){ entries = []; errors = []; copies = 0; render(); $("count").textContent = "Table cleared. Your marks are still saved."; });
 $("bPrint").addEventListener("click", function(){ window.print(); });
 
 /* ---- export ---- */
@@ -318,6 +403,7 @@ $("bCsv").addEventListener("click", function(){
   save(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }), D.filePrefix + " - marks.csv");
 });
 
+/* XLSX (build_exam_results.py copies this part into its page) */
 /* A real .xlsx, written here: a zip (stored, not compressed) of five XML parts. */
 var CRC = (function(){ var t = []; for(var n = 0; n < 256; n++){ var c = n; for(var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t.push(c >>> 0); } return t; })();
 function crc32(u){ var c = 0xFFFFFFFF; for(var i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -346,8 +432,8 @@ function zip(files){
 }
 function xesc(s){ return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function colName(n){ var s = ""; n++; while(n > 0){ var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
-$("bXlsx").addEventListener("click", function(){
-  var R = rows(), M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+function xlsx(R, fileName){
+  var M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
   var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="' + M + '"><sheetViews><sheetView workbookViewId="0">'
         + '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
   R[0].forEach(function(h, i){ var w = /answer$/.test(h) ? 50 : (i < 2 ? 24 : (h === "Flags" || h === "File" ? 34 : 14)); x += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; });
@@ -388,8 +474,11 @@ $("bXlsx").addEventListener("click", function(){
     { name: "xl/styles.xml", text: styles },
     { name: "xl/worksheets/sheet1.xml", text: x }
   ]);
-  save(blob, D.filePrefix + " - marks.xlsx");
-});
+  save(blob, fileName);
+}
+/* XLSX END */
+$("bXlsx").addEventListener("click", function(){ xlsx(rows(), D.filePrefix + " - marks.xlsx"); });
+sync();
 })();
 </script>
 </body>

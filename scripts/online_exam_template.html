@@ -14,10 +14,10 @@
 
   What this page holds: the questions, ENCRYPTED (AES-GCM, key from the exam
   code through PBKDF2), and nothing else. It holds no answers -- no index, no
-  fingerprint, nothing a console can compute them from. The multiple-choice
-  answers are marked by the Google Apps Script, against a key that lives only
-  in the teacher's script project; the written answers go to the sheet as
-  typed, for the teacher to mark.
+  fingerprint, nothing a console can compute them from. At hand-in the
+  answers are sealed for the teacher (only the marking page can open them) and
+  stored by themselves in the teacher's Google Sheet. The student sends
+  nothing; a file to download appears only if the connection fails.
 
   The exam code is shown by the teacher when the exam starts. Before that,
   this page cannot show a single question.
@@ -189,8 +189,8 @@
     <p class="ar">الامتحان اتسلّم قبل كده من الجهاز ده. لو فيه مشكلة، كلّم المدرّس.</p>
     <div class="advice" id="lockBox" hidden></div>
     <div class="filebox" id="lockFile" hidden>
-      <p>Your answers file is still on this device. Send it to your teacher if you have not yet.</p>
-      <p class="ar">ملف إجاباتك لسه على الجهاز ده. ابعته للمدرّس لو مكنتش بعته.</p>
+      <p>Your answers did not reach your teacher yet, but they are safe on this device. Send your teacher this file.</p>
+      <p class="ar">إجاباتك لسه موصلتش للمدرّس، بس محفوظة على الجهاز ده. ابعتله الملف ده.</p>
       <p class="fname" id="lockName"></p>
       <p class="receipt">Receipt <b id="lockReceipt"></b></p>
       <button type="button" class="wide" id="bDl2">Download my answers again</button>
@@ -224,6 +224,7 @@ var KEY = "pgteach:exam:" + META.id;       /* the attempt in progress */
 var LOCK = KEY + ":done";                    /* handed in on this device */
 var QUEUE_KEY = "pgteach:exam-unsent";
 var FILE_KEY = KEY + ":file";              /* the sealed answers file, kept for "download again" */
+var SENT_KEY = KEY + ":sent";              /* receipt of the file the sheet confirmed */
 var PENDING_KEY = KEY + ":pending";        /* the record, until its file is sealed */
 var TRY_AFTER = [0, 5000, 15000], TRY_LIMIT = 30000;
 
@@ -474,7 +475,7 @@ function postOnce(p){
     }, function(err){ clearTimeout(t); throw err; });
 }
 function say(box, colour, text){ box.hidden = false; box.style.borderLeftColor = "var(--" + colour + ")"; box.textContent = text; }
-function deliver(p, box){
+function deliver(p, box, ok, fail){
   queueAdd(p); pendingSend = p;
   var i = 0;
   function attempt(){
@@ -482,11 +483,15 @@ function deliver(p, box){
     postOnce(p).then(function(reply){
       queueDrop(p.id); pendingSend = null;
       say(box, "teal", reply.duplicate ? "Sent. Your teacher already had these answers." : "Sent. Your teacher has your answers.");
+      if(ok) ok();
     }, function(){
       i++;
       if(i < TRY_AFTER.length) setTimeout(attempt, TRY_AFTER[i]);
-      else say(box, "wrong", "Not sent yet — the connection would not hold. Keep this page open and show it to your teacher. "
+      else {
+        say(box, "wrong", "Not sent yet — the connection would not hold. Keep this page open and show it to your teacher. "
                              + "It will also try again by itself the next time this page is opened on this device.");
+        if(fail) fail();
+      }
     });
   }
   attempt();
@@ -506,11 +511,14 @@ function retryUnsent(box){
   });
 }
 
-/* ---- file mode: the answers, sealed for the teacher only ----
+/* ---- the answers, sealed for the teacher only ----
    The record is encrypted with a fresh AES-GCM key, and that key with the
    teacher's RSA-OAEP public key (META.pub). Only the teacher's marking page
    holds the private key, so a student can neither read another student's
-   file nor change one: an edited file fails to open. Nothing is posted. */
+   file nor change one: an edited file fails to open.
+   "auto" mode then posts the sealed text to the teacher's sheet by itself, in
+   the quizzes' own record (the script stores `date` as it comes, in a column
+   that does not wrap). "file" mode posts nothing and downloads the file. */
 function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return (b < 16 ? "0" : "") + b.toString(16); }).join(""); }
 function b64of(buf){ var u = new Uint8Array(buf), s = ""; for(var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
 function cleanPart(x){ return String(x || "").replace(/[\\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40) || "student"; }
@@ -527,7 +535,8 @@ function sealFile(p){
     var text = JSON.stringify({ pgexam: 1, exam: META.id, alg: "RSA-OAEP-256/A256GCM", k: b64of(r[0]), iv: b64of(iv), ct: b64of(r[1]) });
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(d){
       return { text: text, receipt: hex(d).slice(0, 8).toUpperCase(),
-               name: META.filePrefix + " - " + cleanPart(p.name) + " - " + cleanPart(p["class"]) + ".pgexam" };
+               name: META.filePrefix + " - " + cleanPart(p.name) + " - " + cleanPart(p["class"]) + ".pgexam",
+               id: p.id, who: p.name, cls: p["class"], integrity: p.integrity };
     });
   });
 }
@@ -554,6 +563,7 @@ function showFile(f, where){
 function makeFile(p, first){
   return sealFile(p).then(function(f){
     try { localStorage.setItem(FILE_KEY, JSON.stringify(f)); localStorage.removeItem(PENDING_KEY); } catch(e){}
+    if(META.mode === "auto") { autoSend(f, first); return f; }
     showFile(f, first ? "done" : "lock");
     if(first) download(f);
     return f;
@@ -561,6 +571,28 @@ function makeFile(p, first){
     say($(first ? "sendBox" : "lockBox"), "wrong", "This browser could not save your answers file. Call your teacher now, and do not close this page.");
   });
 }
+function wasSent(f){ try { return localStorage.getItem(SENT_KEY) === f.receipt; } catch(e){ return false; } }
+var sending = false;
+function autoSend(f, first){
+  if(sending) return;
+  sending = true;
+  var box = $(first ? "sendBox" : "lockBox");
+  deliver({ kind: "sealed", exam: META.id, lecture: META.title, id: f.id, name: f.who, "class": f.cls,
+            date: f.text, score: "", total: "", integrity: f.integrity || "" }, box, function(){
+    sending = false;
+    try { localStorage.setItem(SENT_KEY, f.receipt); } catch(e){}
+    box.textContent += " Receipt " + f.receipt + ".";
+    $(first ? "fileBox" : "lockFile").hidden = true;
+  }, function(){                        /* no connection: now the file matters */
+    sending = false;
+    showFile(f, first ? "done" : "lock");
+    if(first) download(f);
+  });
+}
+addEventListener("online", function(){
+  var f = storedFile();
+  if(META.mode === "auto" && f && f.id && !wasSent(f) && !(S && armed)) autoSend(f, !$("sDone").hidden);
+});
 ["bDl", "bDl2"].forEach(function(id){ $(id).addEventListener("click", function(){ var f = storedFile(); if(f) download(f); }); });
 ["bShare", "bShare2"].forEach(function(id){ $(id).addEventListener("click", function(){ var f = storedFile(); if(f) share(f); }); });
 
@@ -604,7 +636,14 @@ $("bResume").addEventListener("click", function(){
     if(META.mode === "sheet") { retryUnsent($("lockBox")); return; }
     var f = storedFile(), pend = null;
     try { pend = JSON.parse(localStorage.getItem(PENDING_KEY) || "null"); } catch(e){}
-    if(f) showFile(f, "lock");
+    if(f && META.mode === "auto"){
+      /* a file from before answers were sent by themselves has no id of its own */
+      if(!f.id){ f.id = lock.id; f.who = lock.name; f.cls = f.name.replace(/\.pgexam$/, "").split(" - ").pop(); 
+                 try { localStorage.setItem(FILE_KEY, JSON.stringify(f)); } catch(e){} }
+      if(wasSent(f)) say($("lockBox"), "teal", "Your teacher has your answers. Receipt " + f.receipt + ".");
+      else autoSend(f, false);
+    }
+    else if(f) showFile(f, "lock");
     else if(pend) makeFile(pend, false);     /* the tab closed before the file was sealed */
     return;
   }
