@@ -61,6 +61,11 @@ FLAG = "pgteach.examCode"          # shared with the decks
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from release_answers import EXAMS, model_paths  # noqa: E402
 import vault  # noqa: E402
+import exam_outbox  # noqa: E402  -- sends exam answers left on a device, from every page
+
+# the quizzes' and online exams' results sheet (its id is in apps-script.gs)
+_sid = re.search(r'var SHEET_ID = "([^"]+)"', (ROOT / "scripts" / "apps-script.gs").read_text(encoding="utf-8"))
+SHEET_URL = "https://docs.google.com/spreadsheets/d/%s/edit" % _sid.group(1) if _sid else ""
 import units  # noqa: E402  -- lectureN/ and revision/chapterN/
 
 
@@ -211,6 +216,14 @@ def exam_row(ch: int, src: str, item: int) -> str:
                      if (ROOT / src.replace("-exam.html", "-results.html")).is_file() else "",
                      opener(setup, "Exam code and steps"),
                      link("%s/exam/chapter%d/" % (SITE, ch), "Student page")))
+        # who has handed in, read live from the sheet and opened with the
+        # exam's private key (both through the vault key this page holds)
+        title = json.loads(read(ROOT / src.replace(".html", ".json")) or "{}").get("title") or "Chapter %d Exam" % ch
+        online = online[:-len("</div>")] + (
+            '<div class="inbox" data-exam="%s" data-priv="%s"><p class="cnt" role="status">Checking the sheet&hellip;</p>'
+            '<ol></ol><div class="btns"><button class="btn" type="button" data-refresh>Refresh</button>%s</div></div></div>'
+            % (esc(title), src.replace("-exam.html", "-exam-private.json"),
+               link(SHEET_URL, "Open the sheet") if SHEET_URL else ""))
     return ('<li class="row"><div class="who"><h3>Chapter %d exam</h3><p>After Lecture %s</p></div>'
             '<div class="btns">%s%s</div>%s%s</li>'
             % (ch, after, opener(src, "Exam paper"), opener(src.replace("-exam.html", "-exam-key.html"), "Marking scheme"),
@@ -293,6 +306,15 @@ p.ar{font-size:14px;color:var(--soft);max-width:68ch;margin-inline-start:auto;te
 .online h4{font-size:14.5px;font-weight:600}
 .online p{font-size:13.5px;color:var(--ink-2);max-width:68ch}
 .online .btns{margin-top:12px}
+.inbox{margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.online .inbox .cnt{font-weight:600;color:var(--ink)}
+.inbox ol{margin:8px 0 0 22px;font-size:13.5px;color:var(--ink-2);max-height:340px;overflow:auto}
+.inbox li{padding:3px 0}
+.inbox li span{color:var(--soft)}
+.inbox .mk{color:var(--ok);font-weight:600}
+.inbox .btns{margin-top:10px}
+.sheet{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 22px}
+.sheet p{font-size:13.5px;color:var(--soft);max-width:60ch}
 
 .quizzes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:16px}
 .qz{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-size:14px;
@@ -344,6 +366,7 @@ p.ar{font-size:14px;color:var(--soft);max-width:68ch;margin-inline-start:auto;te
 </nav>
 
 <section role="tabpanel" id="exams" aria-labelledby="t-exams">
+__SHEET__
   <h2>Chapter exams</h2>
   <p class="lead">Newest first. Show a paper to students only after they have sat it; the marking scheme always stays with you.</p>
   <ul class="rows">
@@ -658,6 +681,68 @@ document.addEventListener("click", async function(ev){
     w.document.body.textContent = "Could not open it: " + e.message;
   }
 });
+
+/* ---- online exams: who has handed in, live from the results sheet ----
+   The sheet gives the sealed hand-ins only for a token made from the vault
+   key (build_online_exam.py's sheet_token(); the script knows its hash). The
+   exam's private key, in the vault, opens each one for its name and class. */
+const RESULTS = "__RESULTS__";
+async function sheetToken(){
+  const k = await crypto.subtle.importKey("raw", window.DASH_KEY, {name: "HMAC", hash: "SHA-256"}, false, ["sign"]);
+  const s = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("pgteach exam answers")));
+  return Array.from(s, b => b.toString(16).padStart(2, "0")).join("");
+}
+async function vaultFile(p){
+  const r = HERE ? await fetch("/" + vaultOf(p), {cache: "no-store"})
+    : await gh("contents/" + vaultOf(p) + "?ref=main", {headers: {"Accept": "application/vnd.github.raw+json"}});
+  if (!r.ok) throw new Error((HERE ? "this computer said " : "GitHub said ") + r.status);
+  return vaultOpen(new Uint8Array(await r.arrayBuffer()));
+}
+async function openHandIn(pk, sealed){
+  const e = JSON.parse(sealed);
+  const raw = await crypto.subtle.decrypt({name: "RSA-OAEP"}, pk, b64u8(e.k));
+  const k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: b64u8(e.iv)}, k, b64u8(e.ct))));
+}
+async function inbox(box){
+  const cnt = box.querySelector(".cnt"), ol = box.querySelector("ol");
+  cnt.textContent = "Checking the sheet…";
+  try {
+    const r = await fetch(RESULTS + "?exam=" + encodeURIComponent(box.dataset.exam) + "&token=" + await sheetToken() + "&t=" + Date.now(), {cache: "no-store"});
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error === "not allowed" ? "the sheet's script is not the current version" : (d.error || "the sheet said no"));
+    const priv = JSON.parse(new TextDecoder().decode(await vaultFile(box.dataset.priv)));
+    const pk = await crypto.subtle.importKey("pkcs8", b64u8(priv.pkcs8), {name: "RSA-OAEP", hash: "SHA-256"}, false, ["decrypt"]);
+    const people = [];
+    for (const row of d.rows) {
+      try {
+        const rec = await openHandIn(pk, row.sealed);
+        people.push({name: rec.name || "(no name)", cls: rec["class"] || "", at: rec.submittedAt || "",
+                     marked: row.marks && Object.keys(row.marks).length > 0});
+      } catch(err) { people.push({name: "(one hand-in could not be opened)", cls: "", at: "", marked: false}); }
+    }
+    people.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    ol.textContent = "";
+    people.forEach(function(p){
+      const li = document.createElement("li");
+      li.appendChild(document.createTextNode(p.name));
+      const s = document.createElement("span");
+      s.textContent = (p.cls ? " · " + p.cls : "") + (p.at ? " · " + new Date(p.at).toLocaleString() : "");
+      li.appendChild(s);
+      if (p.marked) { const m = document.createElement("span"); m.className = "mk"; m.textContent = " · marked"; li.appendChild(m); }
+      ol.appendChild(li);
+    });
+    const n = people.length;
+    cnt.textContent = n ? n + (n === 1 ? " student has" : " students have") + " handed in (checked " + new Date().toLocaleTimeString() + ")"
+                        : "No hand-ins in the sheet yet (checked " + new Date().toLocaleTimeString() + ")";
+  } catch(e) {
+    cnt.textContent = "Could not read the sheet: " + e.message;
+  }
+}
+document.querySelectorAll(".inbox").forEach(function(box){
+  inbox(box);
+  box.querySelector("[data-refresh]").onclick = function(){ inbox(box); };
+});
 </script>
 </body>
 </html>
@@ -768,6 +853,9 @@ def main() -> None:
     restored = vault.unseal(vault.key())
     if restored:
         print("restored %d teacher file(s) from dashboard/vault/" % restored)
+    sent = exam_outbox.inject_all()
+    if sent:
+        print("exam outbox added to %d student page(s)" % sent)
     lectures = [L for L in (scan(u) for u in units.lectures()) if L]
     revisions = [L for L in (scan(u) for u in units.revisions()) if L]
     if not lectures:
@@ -786,6 +874,11 @@ def main() -> None:
                 .replace("__QUIZZES__", "\n".join(quiz_link(L) for L in newest + revisions if "quiz" in L["pages"]))
                 .replace("__LECTURES__", "\n".join(row(L, at.get(("released", L["num"]))) for L in newest))
                 .replace("__REVISIONS__", "\n".join(row(L, None) for L in revisions))
+                .replace("__SHEET__", ('  <div class="sheet">%s<div><p>Every quiz and online exam result lands in this Google Sheet.</p>'
+                                       '<p class="ar" lang="ar" dir="rtl">كل نتايج الكويزات والامتحانات الأونلاين بتنزل في الشيت ده.</p></div></div>'
+                                       % link(SHEET_URL, "Results sheet").replace('class="btn"', 'class="btn main"'))
+                                      if SHEET_URL else "")
+                .replace("__RESULTS__", exam_outbox.results_url())
                 .replace("__ITEMS__", json.dumps(items))
                 .replace("__REPO__", "PGteach/curriculum")
                 .replace("__FLAG__", FLAG))

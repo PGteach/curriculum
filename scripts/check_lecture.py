@@ -527,6 +527,10 @@ def check_lecture(u) -> Report:
             continue
         html = read(path)
         check_common(name, html, u, rep, titles, accents)
+        # every student page sends online-exam answers left on the device
+        # (scripts/exam_outbox.py; build_dashboard.py adds it to rebuilt pages)
+        rep.want("<script data-pg-outbox>" in html,
+                 "%s: no exam outbox -- run scripts/build_dashboard.py (or scripts/exam_outbox.py)" % name)
         if name == "slides":
             check_slides(html, rep)
             check_lightbox(html, js_of(html), rep)

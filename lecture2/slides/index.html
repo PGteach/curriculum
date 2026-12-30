@@ -1773,5 +1773,42 @@ addEventListener('touchend', e => {
 const start = parseInt(location.hash.slice(1), 10);
 go(Number.isFinite(start) && start > 0 ? start - 1 : 0);
 </script>
+<!--pg-outbox--><script data-pg-outbox>
+/* Online-exam answers sealed on this device but not sent yet go to the teacher
+   from any page of the site. This page cannot read them. scripts/exam_outbox.py */
+(function(){
+  var URL_ = "https://script.google.com/macros/s/AKfycbxfgPaAaOTuOhyyaRI4fWLclsYF1VsDXpkDQoURb_yUIsG35Lmf2wgg0IJ7Zff_BnHn/exec";
+  function get(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e){ return null; } }
+  function send(exam){
+    var f = get("pgteach:exam:" + exam + ":file"), sentKey = "pgteach:exam:" + exam + ":sent";
+    if(!f || !f.text || !f.receipt || localStorage.getItem(sentKey) === f.receipt) return;
+    var lock = get("pgteach:exam:" + exam + ":done") || {};
+    var id = f.id || lock.id;
+    if(!id) return;
+    var p = { kind: "sealed", exam: exam, lecture: f.title || exam.replace(/^chapter(\d+)$/, "Chapter $1 Exam"),
+              id: id, name: f.who || lock.name || "", "class": f.cls || String(f.name || "").replace(/\.pgexam$/, "").split(" - ").pop(),
+              date: f.text, score: "", total: "", integrity: f.integrity || "" };
+    fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) })
+      .then(function(r){ return r.text(); })
+      .then(function(t){ var r = JSON.parse(t); if(r && r.ok === true) localStorage.setItem(sentKey, f.receipt); })
+      .catch(function(){});
+  }
+  function go(){
+    try {
+      if(typeof fetch !== "function" || !window.localStorage) return;
+      var seen = {};
+      for(var i = 0; i < localStorage.length; i++){
+        var m = /^pgteach:exam:([a-z0-9-]+):file$/.exec(localStorage.key(i) || "");
+        if(m && !seen[m[1]]){ seen[m[1]] = 1; send(m[1]); }
+      }
+    } catch(e){}
+  }
+  try {
+    if(document.readyState === "complete") setTimeout(go, 1500);
+    else window.addEventListener("load", function(){ setTimeout(go, 1500); });
+    window.addEventListener("online", go);
+  } catch(e){}
+})();
+</script><!--/pg-outbox-->
 </body>
 </html>

@@ -1038,6 +1038,34 @@ plus `ExamKeys.gs` pasted into the Apps Script project and a new deployment.
 Older tests: the scratchpad's `exam_file_test.py` (Playwright, file flow and
 marker), `exam_test.py` (anti-cheat), `gs_test.js` (the sheet route, node).
 
+**Answers left on a phone are sent from every page (2026-12-30).** The class
+sat the exam on Monday 28 Dec, on the page that only made files, so none of it
+reached the sheet. localStorage belongs to the whole site, so
+`scripts/exam_outbox.py` adds a small `<script data-pg-outbox>` before
+`</body>` of every lecture and revision page (83 pages). It posts any sealed
+`pgteach:exam:<id>:file` not yet confirmed, exactly as the exam page does,
+and records the receipt in `:sent`, so a student's answers arrive the first
+time they open *any* page of the site on that phone and browser.
+`build_dashboard.py` runs it, so rebuilt pages get it back, and
+`check_lecture.py` fails a page without it. The tag carries an attribute on
+purpose: the gates read a page's one bare `<script>`. Tested in Chromium with
+the sheet stubbed (sends once, then never again; no page errors).
+
+**The dashboard shows who has handed in.** The Exams tab starts with a
+**Results sheet** button (the sheet id comes from `apps-script.gs`). The
+online exam's box lists every hand-in live from the sheet: it makes the sheet
+token from the vault key the unlocked page holds, opens each sealed answer
+with the exam's private key (read from the vault), and shows name, class,
+time and "marked", with Refresh and Open the sheet. The Apps Script reading
+route was deployed by the teacher on 2026-12-30.
+
+**After a `git pull`, if the build says "sealed N changed teacher file(s)"
+when you changed none, stop:** the `_teacher/` copies on this machine are
+older than the ones another session committed, and sealing would put the old
+ones back in the vault. `git checkout -- dashboard/vault/`, then write the
+vault's copies over the local ones (decrypt with `vault.decrypt`, as `seal`
+does), then build again. It happened on 2026-12-30 with the marking page.
+
 ## Model answers for students (lectures 2-7)
 
 **Published once released.** `lectureN/answers/` is a public copy, made only
