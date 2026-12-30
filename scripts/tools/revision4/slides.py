@@ -23,20 +23,21 @@ SVG = globals()
 A(s("dark",
     '<div class="rise eyebrow" id="lectureBadge">Programming &amp; Artificial Intelligence</div>',
     h2("Ready for Chapter %d?" % CH, "font-size:clamp(34px,6vw,86px);max-width:18ch"),
-    sub("A revision of Unit %d, %s: %d lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, and one exam-style question with its marking points."
+    sub("A revision of Unit %d, %s: %d lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, everything else the exam asks, and one exam-style question with its marking points."
         % (CH, UNIT, len(LS)), "max-width:60ch;margin-top:1rem"),
-    ar("مراجعة %s، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وسؤال على نمط الامتحان بنقط التصحيح." % UNIT_AR)))
+    ar("مراجعة %s، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وكل الأسئلة التانية اللي بتيجي عليه، وسؤال على نمط الامتحان بنقط التصحيح." % UNIT_AR)))
 
 # 2 how to revise
 A(s("",
     eyebrow("How to revise today"),
-    h2("Three steps for every lesson", "max-width:24ch"),
+    h2("Four steps for every lesson", "max-width:24ch"),
     '<div class="rise kit">'
     '<div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div>'
     '<div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div>'
-    '<div class="card"><div class="ico">&#128221;</div><div class="role">Step 3</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div>'
+    '<div class="card"><div class="ico">&#10067;</div><div class="role">Step 3</div><h3>Also on the exam</h3><p>Everything else the exam asks: answer in your head, then tap to check.</p></div>'
+    '<div class="card"><div class="ico">&#128221;</div><div class="role">Step 4</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div>'
     '</div>',
-    ar("لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.")))
+    ar("لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وبعدين باقي أسئلة الامتحان: جاوب في دماغك وبعدين اكشف. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.")))
 
 # 3 the unit at a glance
 A(s("",
@@ -83,6 +84,19 @@ for L in LS:
         + '</ul>',
         sub("Decide first, then tap.", "margin-top:.7rem;color:var(--soft)"),
         ar("قرّر الأول صح ولا غلط، وبعدين دوس. الجمل دي من الكتاب وكتاب التقييمات.")))
+    # also on the exam: everything else the exam asks about this lesson
+    # (revisionall/checklist.py), halved over two slides past seven
+    items = L["more"]
+    parts = [items] if len(items) <= 7 else [items[:-(-len(items) // 2)], items[-(-len(items) // 2):]]
+    for j, part in enumerate(parts):
+        A(s("",
+            eyebrow("%s &#183; Also on the exam%s" % (lid, " &#183; %d of %d" % (j + 1, len(parts)) if len(parts) > 1 else "")),
+            h2("What else the exam asks", "max-width:24ch"),
+            '<ul class="rise check more">'
+            + "".join('<li class="%s"><b>%s</b><span class="qar" lang="ar" dir="rtl">%s</span> <span class="ans">&#8212; %s <i class="src">(%s)</i></span></li>'
+                      % (QA, q, qa, a, src) for q, qa, a, src in part)
+            + '</ul>',
+            ar("أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.")))
     # the lesson's exam-style question, with its marking points
     ex = L["exam"]
     A(s("",
@@ -120,6 +134,7 @@ A(s("dark",
     h2("Your checklist"),
     '<ul class="rise check">'
     + "".join('<li><b>%s</b> &#8212; define %s.</li>' % (L["id"], ", ".join(t[0] for t in L["terms"][:4])) for L in LS)
+    + '<li>Answer every &#8220;also on the exam&#8221; question without looking.</li>'
     + '<li>Explain each lesson&#8217;s exam question in about six points.</li>'
     + '</ul>',
     ar("لو تقدر تعمل كل ده، انت جاهز. ولو لأ، ارجع لكروت الدرس ده.")))

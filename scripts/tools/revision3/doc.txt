@@ -19,7 +19,9 @@ The diagrams are the ones the lessons were taught with; the request flow
 lists.
 
 Each lesson gets a divider with its key takeaway, two pictures, flashcards
-of its key terms, true-or-false exam traps, and its exam question with the
+of its key terms, true-or-false exam traps, "also on the exam" (everything else
+the textbook and the assessment book ask about the lesson, from
+tools/revisionall/checklist.py), and its exam question with the
 marking points to reveal one by one. The flashcards are the Chapter 1 and 2
 revisions' own; their script is tools/revision3/script.js, added to the
 page's own script.

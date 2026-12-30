@@ -861,31 +861,43 @@ statement font pushed the VPN slide off the top.
 - **Chapters 1-4 Revision** is at `revision/all/`, a revision numbered 0
   (`units.py`: CLI `ra`, tag `RA`, `PAGE_PATH` `revision/all`,
   `LECTURE_NUM = 0`), "Ready for the term exam?", accent `#2E5E4E`. Book
-  only: 46 slides (per chapter a divider, the lessons' takeaways, one
+  only: 47 slides (per chapter a divider, the lessons' takeaways, one
   diagram, 10 flashcards, 5 traps, "also on the exam", the chapter's 6-mark
-  question with its points), a 40-question quiz (10 a chapter), a 27-page
+  question with its points), a 40-question quiz (10 a chapter), a 28-page
   booklet, 16 homework exercises.
 - **"Also on the exam" (added 2026-12-30).** The teacher asked whether the
   term revision covers the whole curriculum. A lesson-by-lesson check against
   the textbook (pp.4-101) and the assessment book found it fully covered only
   about 44% of what the assessment book asks (Ch1 37%, Ch2 40%, Ch3 49%,
   Ch4 51%; the chapter revisions cover about 90%). The gaps are now
-  `tools/revisionall/checklist.py`: 93 questions, 5-11 a lesson, each with
+  `tools/revisionall/checklist.py`: 97 questions, 5-12 a lesson, each with
   the Arabic way it is asked, the answer and its page ("assessment book"
   where only that book has it). `data.py` attaches them as `L["more"]`; the
-  deck shows one slide a lesson after the traps (2-1 has two), answers
+  deck shows one slide a lesson after the traps (2-1 and 2-3 have two), answers
   blurred until tapped; the booklet adds "Also on the exam" pages after each
-  chapter, rows shared evenly, `MORE_PER_PAGE = 10` (12 overflowed Chapter
-  1). All fit: 27 sheets one A4 each; every new slide fits 1280x720 with all
+  chapter, rows shared evenly, `MORE_PER_PAGE = 9` (10 overflowed Chapter
+  3 once it had 20 items). All fit: 28 sheets one A4 each; every new slide fits 1280x720 with all
   answers shown. The 1-1 takeaway's four stages are the book's own key
   takeaway wording (p.5 lists five stages), so it stays; the five stages are
-  the first "also on the exam" item. The Chapter 3 revision itself lacks the
-  p.57 service table's video-sharing row and the React/Vue/Next.js details. Built by
+  the first "also on the exam" item. Built by
   `scripts/tools/derive_revision_all.py` (stand-in lecture number 977), then
   `tools/revisionall/exercises.py`, `build_revisionall_quiz.py`,
   `protect_answers.py ra` and the two builders. It only picks from the four
   chapter revisions, so rebuild those first. `test_pages.js`, `vault.py`
   and the dashboard all know about it.
+- **The chapter revisions show the same items (added 2026-12-30)**, so each
+  is complete for its own chapter. `tools/revisionK/data.py` loads
+  `tools/revisionall/checklist.py` (one list, never two copies) and attaches
+  `L["more"]`; the deck adds "Also on the exam" after each lesson's traps
+  (halved past seven, so 2-1 and 2-3 have two slides) and "Four steps for every
+  lesson"; the booklet adds one page a lesson after the exam question
+  (`MORE_PER_PAGE = 10`, so 2-1 has two). Sheets: Ch1 20, Ch2 17, Ch3 16,
+  Ch4 20, all one A4 each; new slides fit 1280x720 with at least 78 px to
+  spare. Chapters 1 and 2 now also tick revealed marking points and
+  quick-fire answers (`QA`), as 3 and 4 already did. The four things the
+  check found in no revision at all (the p.52 ransomware case, Diffie-Hellman
+  key agreement p.34, the p.82 persona example, the p.59 fault diagnosis)
+  became four more items the same day (2-1, 2-3, 3-1, 4-2): 97 in all.
 - **Nothing in them is new.** `tools/revisionN/data.py` holds, per lesson,
   the book's key takeaway, its key terms (English and Arabic), four exam
   traps and the lesson's exam-style question; `POINTS` at its foot are that

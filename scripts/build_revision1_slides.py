@@ -16,7 +16,9 @@ question with the marking points from that lecture's answer key. The
 diagrams are the ones the lessons were taught with.
 
 Each lesson gets a divider with its key takeaway, its picture, flashcards
-of its key terms, true-or-false exam traps, and its exam question with the
+of its key terms, true-or-false exam traps, "also on the exam" (everything else
+the textbook and the assessment book ask about the lesson, from
+tools/revisionall/checklist.py), and its exam question with the
 marking points to reveal one by one. The flashcards are this lecture's own;
 their script is tools/revision1/script.js, added to the page's own script.
 """
@@ -359,25 +361,28 @@ SECOND_HEAD = {"1-3": "The black-box problem", "1-4": "Explainable AI"}
 
 LS = D.LESSONS
 SVG = globals()
+# a revealed answer to an open question is ticked; a cross is for false statements only
+QA = "reveal rv tf-t"
 
 # 1 title
 A(s("dark",
     '<div class="rise eyebrow" id="lectureBadge">Programming &amp; Artificial Intelligence</div>',
     h2("Ready for Chapter %d?" % CH, "font-size:clamp(34px,6vw,86px);max-width:18ch"),
-    sub("A revision of Unit %d, %s: %d lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, and one exam-style question with its marking points."
+    sub("A revision of Unit %d, %s: %d lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, everything else the exam asks, and one exam-style question with its marking points."
         % (CH, UNIT, len(LS)), "max-width:60ch;margin-top:1rem"),
-    ar("مراجعة %s، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وسؤال على نمط الامتحان بنقط التصحيح." % UNIT_AR)))
+    ar("مراجعة %s، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وكل الأسئلة التانية اللي بتيجي عليه، وسؤال على نمط الامتحان بنقط التصحيح." % UNIT_AR)))
 
 # 2 how to revise
 A(s("",
     eyebrow("How to revise today"),
-    h2("Three steps for every lesson", "max-width:24ch"),
+    h2("Four steps for every lesson", "max-width:24ch"),
     '<div class="rise kit">'
     '<div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div>'
     '<div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div>'
-    '<div class="card"><div class="ico">&#128221;</div><div class="role">Step 3</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div>'
+    '<div class="card"><div class="ico">&#10067;</div><div class="role">Step 3</div><h3>Also on the exam</h3><p>Everything else the exam asks: answer in your head, then tap to check.</p></div>'
+    '<div class="card"><div class="ico">&#128221;</div><div class="role">Step 4</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div>'
     '</div>',
-    ar("لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.")))
+    ar("لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وبعدين باقي أسئلة الامتحان: جاوب في دماغك وبعدين اكشف. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.")))
 
 # 3 the unit at a glance
 A(s("",
@@ -424,6 +429,19 @@ for L in LS:
         + '</ul>',
         sub("Decide first, then tap.", "margin-top:.7rem;color:var(--soft)"),
         ar("قرّر الأول صح ولا غلط، وبعدين دوس. الجمل دي من الكتاب وكتاب التقييمات.")))
+    # also on the exam: everything else the exam asks about this lesson
+    # (revisionall/checklist.py), halved over two slides past seven
+    items = L["more"]
+    parts = [items] if len(items) <= 7 else [items[:-(-len(items) // 2)], items[-(-len(items) // 2):]]
+    for j, part in enumerate(parts):
+        A(s("",
+            eyebrow("%s &#183; Also on the exam%s" % (lid, " &#183; %d of %d" % (j + 1, len(parts)) if len(parts) > 1 else "")),
+            h2("What else the exam asks", "max-width:24ch"),
+            '<ul class="rise check more">'
+            + "".join('<li class="%s"><b>%s</b><span class="qar" lang="ar" dir="rtl">%s</span> <span class="ans">&#8212; %s <i class="src">(%s)</i></span></li>'
+                      % (QA, q, qa, a, src) for q, qa, a, src in part)
+            + '</ul>',
+            ar("أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.")))
     # the lesson's exam-style question, with its marking points
     ex = L["exam"]
     A(s("",
@@ -431,7 +449,7 @@ for L in LS:
         h2("Plan it, then check the points", "max-width:24ch"),
         sub(ex["q"], "max-width:62ch;margin-top:.4rem"),
         '<ul class="rise check plan" style="margin-top:.7rem">'
-        + "".join('<li class="reveal rv">Point %d <span class="ans">&#8212; %s</span></li>' % (k + 1, p)
+        + "".join('<li class="%s">Point %d <span class="ans">&#8212; %s</span></li>' % (QA, k + 1, p)
                   for k, p in enumerate(D.POINTS[lid]))
         + '</ul>',
         sub("Source: %s. Each point is about one mark." % ex["src"], "margin-top:.6rem;color:var(--soft)"),
@@ -442,7 +460,7 @@ A(s("",
     eyebrow("All %d lessons &#183; quick-fire" % len(LS)),
     h2("Mixed questions"),
     '<ul class="rise check" style="margin-top:.6rem">'
-    + "".join('<li class="reveal rv">%s <span class="ans">&#8212; %s</span></li>' % (q, a) for q, a in D.QUICK)
+    + "".join('<li class="%s">%s <span class="ans">&#8212; %s</span></li>' % (QA, q, a) for q, a in D.QUICK)
     + '</ul>',
     ar("أسئلة من كل الدروس متلخبطة — زي الامتحان. فكّر وبعدين دوس.")))
 
@@ -461,6 +479,7 @@ A(s("dark",
     h2("Your checklist"),
     '<ul class="rise check">'
     + "".join('<li><b>%s</b> &#8212; define %s.</li>' % (L["id"], ", ".join(t[0] for t in L["terms"][:4])) for L in LS)
+    + '<li>Answer every &#8220;also on the exam&#8221; question without looking.</li>'
     + '<li>Explain each lesson&#8217;s exam question in about six points.</li>'
     + '</ul>',
     ar("لو تقدر تعمل كل ده، انت جاهز. ولو لأ، ارجع لكروت الدرس ده.")))
@@ -749,6 +768,11 @@ p.vcap span{display:block; font-size:.92em}
 .plan li{margin-bottom:.45rem}
 .mark{display:inline-block; background:var(--gold); color:#fff; font-weight:700; border-radius:99px; padding:.05em .6em; font-size:.85em; margin-left:.3em}
 @media print{.tbtns{display:none}}
+/* also on the exam (revisionall/checklist.py): the question, how the Arabic exam asks it, the answer and its page */
+.check.more{font-size:clamp(12px,1.22vw,17px); margin-top:.5rem}
+.check.more li{margin-bottom:.38rem; line-height:1.38}
+.check.more .qar{font-family:"IBM Plex Sans Arabic",sans-serif; color:var(--soft); font-size:.9em; margin:0 .45em}
+.check.more .src{font-style:normal; color:var(--soft); font-size:.85em}
 
 /* the video: bigger on a wide screen, as long as the slide still fits */
 @media(min-width:1001px){.slide .vid{width:min(100%, 960px, calc((100vh - 380px) * 16 / 9))}}

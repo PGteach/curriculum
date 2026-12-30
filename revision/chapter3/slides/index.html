@@ -462,6 +462,11 @@ p.vcap span{display:block; font-size:.92em}
 .plan li{margin-bottom:.45rem}
 .mark{display:inline-block; background:var(--gold); color:#fff; font-weight:700; border-radius:99px; padding:.05em .6em; font-size:.85em; margin-left:.3em}
 @media print{.tbtns{display:none}}
+/* also on the exam (revisionall/checklist.py): the question, how the Arabic exam asks it, the answer and its page */
+.check.more{font-size:clamp(12px,1.22vw,17px); margin-top:.5rem}
+.check.more li{margin-bottom:.38rem; line-height:1.38}
+.check.more .qar{font-family:"IBM Plex Sans Arabic",sans-serif; color:var(--soft); font-size:.9em; margin:0 .45em}
+.check.more .src{font-style:normal; color:var(--soft); font-size:.85em}
 
 /* the video: bigger on a wide screen, as long as the slide still fits */
 @media(min-width:1001px){.slide .vid{width:min(100%, 960px, calc((100vh - 380px) * 16 / 9))}}
@@ -549,15 +554,15 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   <section class="slide dark">
     <div class="rise eyebrow" id="lectureBadge">Programming &amp; Artificial Intelligence</div>
     <h2 class="rise" style="font-size:clamp(34px,6vw,86px);max-width:18ch">Ready for Chapter 3?</h2>
-    <p class="rise sub" style="max-width:60ch;margin-top:1rem">A revision of Unit 3, Web Applications: 3 lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, and one exam-style question with its marking points.</p>
-    <p class="rise arline ar">مراجعة الوحدة التالتة: تطبيقات الويب، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وسؤال على نمط الامتحان بنقط التصحيح.</p>
+    <p class="rise sub" style="max-width:60ch;margin-top:1rem">A revision of Unit 3, Web Applications: 3 lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, everything else the exam asks, and one exam-style question with its marking points.</p>
+    <p class="rise arline ar">مراجعة الوحدة التالتة: تطبيقات الويب، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وكل الأسئلة التانية اللي بتيجي عليه، وسؤال على نمط الامتحان بنقط التصحيح.</p>
   </section>
 
   <section class="slide">
     <div class="rise eyebrow">How to revise today</div>
-    <h2 class="rise" style="max-width:24ch">Three steps for every lesson</h2>
-    <div class="rise kit"><div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div><div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div><div class="card"><div class="ico">&#128221;</div><div class="role">Step 3</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div></div>
-    <p class="rise arline ar">لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.</p>
+    <h2 class="rise" style="max-width:24ch">Four steps for every lesson</h2>
+    <div class="rise kit"><div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div><div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div><div class="card"><div class="ico">&#10067;</div><div class="role">Step 3</div><h3>Also on the exam</h3><p>Everything else the exam asks: answer in your head, then tap to check.</p></div><div class="card"><div class="ico">&#128221;</div><div class="role">Step 4</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div></div>
+    <p class="rise arline ar">لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وبعدين باقي أسئلة الامتحان: جاوب في دماغك وبعدين اكشف. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.</p>
   </section>
 
   <section class="slide">
@@ -666,6 +671,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   </section>
 
   <section class="slide">
+    <div class="rise eyebrow">3-1 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>What is a web application? Examples?</b><span class="qar" lang="ar" dir="rtl">يعني إيه تطبيق ويب؟ أمثلة؟</span> <span class="ans">&#8212; One you use through a browser, with no software to install: YouTube, Amazon, Gmail, Google Maps. <i class="src">(p.56)</i></span></li><li class="reveal rv tf-t"><b>Video sharing: what does each tier do?</b><span class="qar" lang="ar" dir="rtl">موقع فيديو: كل طبقة بتعمل إيه؟</span> <span class="ans">&#8212; Frontend: playback and search screens. Backend: picks recommended videos, counts views. Database: videos, users, viewing history. <i class="src">(p.57)</i></span></li><li class="reveal rv tf-t"><b>SNS: what does each tier do?</b><span class="qar" lang="ar" dir="rtl">التواصل الاجتماعي: كل طبقة بتعمل إيه؟</span> <span class="ans">&#8212; Frontend: timeline and post screens. Backend: decides who sees a post, push notifications. Database: posts, follow relationships, messages. <i class="src">(p.57)</i></span></li><li class="reveal rv tf-t"><b>Online shop: what does each tier do?</b><span class="qar" lang="ar" dir="rtl">متجر أونلاين: كل طبقة بتعمل إيه؟</span> <span class="ans">&#8212; Frontend: product list, cart, orders. Backend: checks stock, runs payment. Database: products, order history, customers. <i class="src">(p.57)</i></span></li><li class="reveal rv tf-t"><b>A product search, in six steps?</b><span class="qar" lang="ar" dir="rtl">البحث عن منتج في ست خطوات؟</span> <span class="ans">&#8212; Frontend takes the keywords &#8594; sends them to the backend &#8594; backend searches the database &#8594; database returns the matches &#8594; backend organizes and returns them &#8594; frontend shows them. <i class="src">(p.57)</i></span></li><li class="reveal rv tf-t"><b>What changes from one service to the next?</b><span class="qar" lang="ar" dir="rtl">إيه اللي بيتغير من خدمة للتانية؟</span> <span class="ans">&#8212; Only each tier&#8217;s jobs: every service uses the same three tiers, cooperating. <i class="src">(pp.57, 60)</i></span></li><li class="reveal rv tf-t"><b>Case: a clinic&#8217;s booking page opens, but no free slots appear. Which tier works, which has failed?</b><span class="qar" lang="ar" dir="rtl">حالة: صفحة الحجز بتفتح بس مفيش مواعيد فاضية بتظهر. أنهي طبقة شغالة وأنهي باظت؟</span> <span class="ans">&#8212; The frontend works: the page opens and shows. The fault is behind it: the backend, which checks which slots are free, or the database it reads them from. Frontend shows and collects; backend decides and processes; database stores and retrieves. <i class="src">(p.59)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
+  </section>
+
+  <section class="slide">
     <div class="rise eyebrow">3-1 &#183; Exam-style question &#183; 6 marks</div>
     <h2 class="rise" style="max-width:24ch">Plan it, then check the points</h2>
     <p class="rise sub" style="max-width:62ch;margin-top:.4rem">Explain how the three tiers of a web application cooperate when a user posts a photo on a social media app. Refer to: the role of the frontend, backend, and database.</p>
@@ -748,6 +760,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
     <ul class="rise check" style="margin-top:.6rem"><li class="reveal rv">The GET method is for sending data to the server. <span class="ans">&#8212; <b>false</b>: GET retrieves; POST sends.</span></li><li class="reveal rv tf-t">Status code 404 indicates that the page is not found. <span class="ans">&#8212; <b>true</b>: 404: the URL does not exist.</span></li><li class="reveal rv">Status code 500 means the request was processed successfully. <span class="ans">&#8212; <b>false</b>: 500 is a server error; 200 is success.</span></li><li class="reveal rv">A login form can safely send passwords over plain HTTP. <span class="ans">&#8212; <b>false</b>: HTTPS encrypts them, so they are not easily read.</span></li></ul>
     <p class="rise sub" style="margin-top:.7rem;color:var(--soft)">Decide first, then tap.</p>
     <p class="rise arline ar">قرّر الأول صح ولا غلط، وبعدين دوس. الجمل دي من الكتاب وكتاب التقييمات.</p>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">3-2 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>What is HTTP?</b><span class="qar" lang="ar" dir="rtl">يعني إيه HTTP؟</span> <span class="ans">&#8212; The protocol for exchanging data between clients (browsers, apps) and servers. <i class="src">(p.63)</i></span></li><li class="reveal rv tf-t"><b>Why do login pages use HTTPS?</b><span class="qar" lang="ar" dir="rtl">ليه صفحات الدخول بتستخدم HTTPS؟</span> <span class="ans">&#8212; It adds TLS encryption, so third parties cannot read the password. Its URLs begin with https://. <i class="src">(pp.63, 66)</i></span></li><li class="reveal rv tf-t"><b>GET and POST, with examples?</b><span class="qar" lang="ar" dir="rtl">GET و POST بأمثلة؟</span> <span class="ans">&#8212; GET retrieves: show a page, get search results. POST sends: login details, a form&#8217;s contents. <i class="src">(p.64)</i></span></li><li class="reveal rv tf-t"><b>What does an API do in a web app?</b><span class="qar" lang="ar" dir="rtl">الـ API بيعمل إيه في تطبيق الويب؟</span> <span class="ans">&#8212; The frontend asks the backend for data through an API (e.g. a weather API returns the forecast). <i class="src">(pp.64, 66)</i></span></li><li class="reveal rv tf-t"><b>What is JSON?</b><span class="qar" lang="ar" dir="rtl">يعني إيه JSON؟</span> <span class="ans">&#8212; JavaScript Object Notation: a text format easy for people to read and computers to process, made of keys and values (objects and arrays). <i class="src">(p.64; assessment book)</i></span></li><li class="reveal rv tf-t"><b>Request and response, step by step?</b><span class="qar" lang="ar" dir="rtl">الطلب والاستجابة خطوة بخطوة؟</span> <span class="ans">&#8212; The client sends a request with an HTTP method; the server processes it and returns a response with a status code (200 success, 404 not found, 500 server error). <i class="src">(p.67)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
   </section>
 
   <section class="slide">
@@ -837,6 +856,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   </section>
 
   <section class="slide">
+    <div class="rise eyebrow">3-3 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>What do CSS and JavaScript each do?</b><span class="qar" lang="ar" dir="rtl">CSS و JavaScript كل واحد بيعمل إيه؟</span> <span class="ans">&#8212; CSS: colours, layout, size, fonts. JavaScript: responds when buttons are pressed, updates part of the screen, checks what was typed in a form. <i class="src">(pp.69, 74)</i></span></li><li class="reveal rv tf-t"><b>What does each semantic tag mark?</b><span class="qar" lang="ar" dir="rtl">كل وسم دلالي بيحدد إيه؟</span> <span class="ans">&#8212; &lt;header&gt; the top, &lt;nav&gt; navigation, &lt;main&gt; the body, &lt;footer&gt; the bottom. <i class="src">(p.70)</i></span></li><li class="reveal rv tf-t"><b>Two benefits of semantic HTML?</b><span class="qar" lang="ar" dir="rtl">فايدتين للـ HTML الدلالي؟</span> <span class="ans">&#8212; Accessibility (screen readers understand the structure) and SEO (search engines understand the content). It does not make the page faster. <i class="src">(pp.70, 72)</i></span></li><li class="reveal rv tf-t"><b>Mobile-first, and why?</b><span class="qar" lang="ar" dir="rtl">تصميم الموبايل أولاً، وليه؟</span> <span class="ans">&#8212; Design for small screens first, because most visits now come from smartphones. <i class="src">(p.70)</i></span></li><li class="reveal rv tf-t"><b>What is a framework?</b><span class="qar" lang="ar" dir="rtl">يعني إيه إطار عمل (Framework)؟</span> <span class="ans">&#8212; Ready-made common functions and parts, so developers do not write all the code from scratch. <i class="src">(p.70)</i></span></li><li class="reveal rv tf-t"><b>React, Vue, Next.js?</b><span class="qar" lang="ar" dir="rtl">React و Vue و Next.js؟</span> <span class="ans">&#8212; React (by Meta): updates only part of the screen efficiently; suits large apps. Vue: simple; build step by step from small features. Next.js: built on React, shows pages faster. <i class="src">(p.70)</i></span></li><li class="reveal rv tf-t"><b>HTML, CSS or JavaScript?</b><span class="qar" lang="ar" dir="rtl">HTML ولا CSS ولا JavaScript؟</span> <span class="ans">&#8212; Headings, paragraphs, images, links &#8594; HTML. Text colour, size, background &#8594; CSS. Updating part of the screen, checking a form &#8594; JavaScript. <i class="src">(p.74)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
+  </section>
+
+  <section class="slide">
     <div class="rise eyebrow">3-3 &#183; Exam-style question &#183; 6 marks</div>
     <h2 class="rise" style="max-width:24ch">Plan it, then check the points</h2>
     <p class="rise sub" style="max-width:62ch;margin-top:.4rem">Explain how HTML, CSS, and JavaScript each contribute to a library page that lists books, is styled, and filters the results as the user types. Refer to: structure, appearance, behavior.</p>
@@ -862,7 +888,7 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   <section class="slide dark">
     <div class="rise eyebrow">Can you&#8230;?</div>
     <h2 class="rise">Your checklist</h2>
-    <ul class="rise check"><li><b>3-1</b> &#8212; define Web application, Frontend, Backend, Database.</li><li><b>3-2</b> &#8212; define Client, Server, HTTP, HTTPS.</li><li><b>3-3</b> &#8212; define HTML, CSS, JavaScript, Semantic HTML.</li><li>Explain each lesson&#8217;s exam question in about six points.</li></ul>
+    <ul class="rise check"><li><b>3-1</b> &#8212; define Web application, Frontend, Backend, Database.</li><li><b>3-2</b> &#8212; define Client, Server, HTTP, HTTPS.</li><li><b>3-3</b> &#8212; define HTML, CSS, JavaScript, Semantic HTML.</li><li>Answer every &#8220;also on the exam&#8221; question without looking.</li><li>Explain each lesson&#8217;s exam question in about six points.</li></ul>
     <p class="rise arline ar">لو تقدر تعمل كل ده، انت جاهز. ولو لأ، ارجع لكروت الدرس ده.</p>
   </section>
 

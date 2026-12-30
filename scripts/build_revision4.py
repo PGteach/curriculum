@@ -209,11 +209,14 @@ def lastpage(kind):
 
 
 # ------------------------------------------------------------------ booklet
+MORE_PER_PAGE = 10       # "also on the exam" rows that fit one A4 sheet (sheet_gate.py checks it)
+
 def booklet(head, tail):
     """A revision booklet: three pages a lesson, in the deck's order -- the
     book's key takeaway, the lesson's picture and the exam traps; every key
     term with its meaning; the exam question, room to plan it, and its
-    marking points. All of it is read from the same
+    marking points; then everything else the exam asks about it
+    (revisionall/checklist.py). All of it is read from the same
     tools/lectureN/data.py the deck uses, so the two cannot drift. Then the
     class work."""
     import importlib.util
@@ -226,10 +229,11 @@ def booklet(head, tail):
     p.append(page(
         masthead('Revision Booklet')
         + '<h2>How to use this booklet</h2>'
-        '<p>Three pages for each lesson. Decide each trap true or false before you read the answer; cover the meaning '
-        'of each key term and say it before you look; and plan the exam question before you read its points.</p>'
-        '<p class="ar">تلات صفحات لكل درس. غطّي عمود المعاني وقول التعريف قبل ما تبص، وقرّر صح ولا غلط قبل ما تقرا الإجابة، '
-        'وخطّط سؤال الامتحان قبل ما تقرا النقط.</p>'
+        '<p>Four pages for each lesson (five when its questions need two). Decide each trap true or false before you read the answer; cover the meaning '
+        'of each key term and say it before you look; plan the exam question before you read its points; and answer '
+        'each &#8220;also on the exam&#8221; question before you read its answer.</p>'
+        '<p class="ar">أربع صفحات لكل درس. غطّي عمود المعاني وقول التعريف قبل ما تبص، وقرّر صح ولا غلط قبل ما تقرا الإجابة، '
+        'وخطّط سؤال الامتحان قبل ما تقرا النقط، وجاوب باقي أسئلة الامتحان قبل ما تشوف الإجابة.</p>'
         '<h2>The unit at a glance</h2>'
         '<table><tr><th style="width:12%">Lesson</th><th>Remember</th></tr>'
         + ''.join('<tr><td class="k">%s</td><td><b>%s.</b> %s</td></tr>' % (L["id"], L["title"], L["remember"]) for L in D.LESSONS)
@@ -263,6 +267,22 @@ def booklet(head, tail):
             + rules(7)
             + '<h2>The marking points</h2>'
             + '<ol class="qs">' + ''.join('<li>%s</li>' % x for x in D.POINTS[L["id"]]) + '</ol>'))
+        # 4 · also on the exam: what the cards and traps leave out
+        # (revisionall/checklist.py), MORE_PER_PAGE rows to a sheet
+        rows = L["more"]
+        n = -(-len(rows) // MORE_PER_PAGE)               # sheets needed, then rows shared out evenly
+        per = -(-len(rows) // n)
+        sheets = [rows[i:i + per] for i in range(0, len(rows), per)]
+        for j, part in enumerate(sheets):
+            p.append(page(
+                '<h2>%s &middot; Also on the exam%s</h2>'
+                % (L["id"], " (%d of %d)" % (j + 1, len(sheets)) if len(sheets) > 1 else "")
+                + ('<p>Cover the answer column and answer each question before you look. '
+                   '<span class="ar">غطّي عمود الإجابات وجاوب كل سؤال قبل ما تبص.</span></p>' if j == 0 else '')
+                + '<table class="more"><tr><th style="width:38%">Question</th><th>Answer</th></tr>'
+                + ''.join('<tr><td class="k">%s<div class="ar tdar">%s</div></td><td>%s <span class="srcinline">(%s)</span></td></tr>'
+                          % (q, qa, a, src) for q, qa, a, src in part)
+                + '</table>'))
     p.append(page('<h2>Class work</h2><p class="ar">شغل الحصة — نحل دول سوا.</p>'
                   + exercise(1, 1) + exercise(2, 2)))
     p.append(page('<h2>Class work</h2><p class="ar">كمّل مع زميلك.</p>'

@@ -466,6 +466,11 @@ p.vcap span{display:block; font-size:.92em}
 /* the diagrams' moving arrows, as lectures 12-14 */
 .slide.on svg .go{stroke-dasharray:10 7; animation:goDash 1.1s linear infinite}
 @keyframes goDash{to{stroke-dashoffset:-34}}
+/* also on the exam (revisionall/checklist.py): the question, how the Arabic exam asks it, the answer and its page */
+.check.more{font-size:clamp(12px,1.22vw,17px); margin-top:.5rem}
+.check.more li{margin-bottom:.38rem; line-height:1.38}
+.check.more .qar{font-family:"IBM Plex Sans Arabic",sans-serif; color:var(--soft); font-size:.9em; margin:0 .45em}
+.check.more .src{font-style:normal; color:var(--soft); font-size:.85em}
 
 /* the video: bigger on a wide screen, as long as the slide still fits */
 @media(min-width:1001px){.slide .vid{width:min(100%, 960px, calc((100vh - 380px) * 16 / 9))}}
@@ -553,15 +558,15 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   <section class="slide dark">
     <div class="rise eyebrow" id="lectureBadge">Programming &amp; Artificial Intelligence</div>
     <h2 class="rise" style="font-size:clamp(34px,6vw,86px);max-width:18ch">Ready for Chapter 4?</h2>
-    <p class="rise sub" style="max-width:60ch;margin-top:1rem">A revision of Unit 4, Web and Media Design: 4 lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, and one exam-style question with its marking points.</p>
-    <p class="rise arline ar">مراجعة الوحدة الرابعة: تصميم الويب والوسائط، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وسؤال على نمط الامتحان بنقط التصحيح.</p>
+    <p class="rise sub" style="max-width:60ch;margin-top:1rem">A revision of Unit 4, Web and Media Design: 4 lessons, one at a time. For each one: the big idea, the key terms on flashcards, the exam traps, everything else the exam asks, and one exam-style question with its marking points.</p>
+    <p class="rise arline ar">مراجعة الوحدة الرابعة: تصميم الويب والوسائط، درس درس: الفكرة الأساسية، والمصطلحات على كروت، وفخاخ الامتحان، وكل الأسئلة التانية اللي بتيجي عليه، وسؤال على نمط الامتحان بنقط التصحيح.</p>
   </section>
 
   <section class="slide">
     <div class="rise eyebrow">How to revise today</div>
-    <h2 class="rise" style="max-width:24ch">Three steps for every lesson</h2>
-    <div class="rise kit"><div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div><div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div><div class="card"><div class="ico">&#128221;</div><div class="role">Step 3</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div></div>
-    <p class="rise arline ar">لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.</p>
+    <h2 class="rise" style="max-width:24ch">Four steps for every lesson</h2>
+    <div class="rise kit"><div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div><div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div><div class="card"><div class="ico">&#10067;</div><div class="role">Step 3</div><h3>Also on the exam</h3><p>Everything else the exam asks: answer in your head, then tap to check.</p></div><div class="card"><div class="ico">&#128221;</div><div class="role">Step 4</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div></div>
+    <p class="rise arline ar">لكل درس: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وبعدين باقي أسئلة الامتحان: جاوب في دماغك وبعدين اكشف. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.</p>
   </section>
 
   <section class="slide">
@@ -659,6 +664,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
     <ul class="rise check" style="margin-top:.6rem"><li class="reveal rv">Information on a website automatically reaches users without them accessing it. <span class="ans">&#8212; <b>false</b>: Users must come to the site: that is a constraint.</span></li><li class="reveal rv">Radio conveys information through video and audio. <span class="ans">&#8212; <b>false</b>: Radio is audio only.</span></li><li class="reveal rv tf-t">SNS is highly effective at spreading information rapidly. <span class="ans">&#8212; <b>true</b>: Users post and share it themselves.</span></li><li class="reveal rv">One medium is enough for every purpose and audience. <span class="ans">&#8212; <b>false</b>: Choose by purpose and audience, and combine media.</span></li></ul>
     <p class="rise sub" style="margin-top:.7rem;color:var(--soft)">Decide first, then tap.</p>
     <p class="rise arline ar">قرّر الأول صح ولا غلط، وبعدين دوس. الجمل دي من الكتاب وكتاب التقييمات.</p>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">4-1 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>Radio?</b><span class="qar" lang="ar" dir="rtl">الراديو؟</span> <span class="ans">&#8212; Audio only: heard almost anywhere, even while doing other things; one-way. <i class="src">(p.76)</i></span></li><li class="reveal rv tf-t"><b>One-way or two-way?</b><span class="qar" lang="ar" dir="rtl">اتجاه واحد ولا اتجاهين؟</span> <span class="ans">&#8212; One-way: from sender to receiver only (TV, radio, newspaper). Two-way: users respond and share (SNS). A website is basically one-way, two-way through forms and comments. <i class="src">(p.76)</i></span></li><li class="reveal rv tf-t"><b>Five strengths of a website?</b><span class="qar" lang="ar" dir="rtl">خمس مميزات للموقع؟</span> <span class="ans">&#8212; Text, images and video combined; updated any time; reached from almost anywhere; two-way through forms and comments; needs only a browser, no app. <i class="src">(pp.76-77)</i></span></li><li class="reveal rv tf-t"><b>Three constraints of a website?</b><span class="qar" lang="ar" dir="rtl">تلات قيود للموقع؟</span> <span class="ans">&#8212; It needs an Internet connection; it reaches only users who actively visit; its speed depends on the user&#8217;s device and network. <i class="src">(p.77)</i></span></li><li class="reveal rv tf-t"><b>Which medium for which purpose?</b><span class="qar" lang="ar" dir="rtl">أنهي وسيلة لأنهي هدف؟</span> <span class="ans">&#8212; Many people at once: TV. Detailed information: a website. Fast spreading: SNS. Specific people directly: email or direct messages. <i class="src">(p.77)</i></span></li><li class="reveal rv tf-t"><b>How do media work together?</b><span class="qar" lang="ar" dir="rtl">الوسائل بتشتغل مع بعض إزاي؟</span> <span class="ans">&#8212; e.g. a TV advert sends viewers to a website, and the website encourages sharing on SNS. <i class="src">(p.77)</i></span></li><li class="reveal rv tf-t"><b>An audience with no home Internet?</b><span class="qar" lang="ar" dir="rtl">جمهور معندوش إنترنت في البيت؟</span> <span class="ans">&#8212; A website alone misses them (it needs a connection and must be looked for): use print, radio or TV, which reach them. <i class="src">(pp.78-79)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
   </section>
 
   <section class="slide">
@@ -784,6 +796,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   </section>
 
   <section class="slide">
+    <div class="rise eyebrow">4-2 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>Why make a persona?</b><span class="qar" lang="ar" dir="rtl">ليه نعمل شخصية افتراضية (Persona)؟</span> <span class="ans">&#8212; The team designs for one specific user&#8217;s needs instead of personal assumptions, so the design does not drift. <i class="src">(p.82)</i></span></li><li class="reveal rv tf-t"><b>Why the wireframe before colours?</b><span class="qar" lang="ar" dir="rtl">ليه الـ wireframe قبل الألوان؟</span> <span class="ans">&#8212; Colours first turn the discussion into taste; fixing the placement and priority of information first helps everyone agree. <i class="src">(p.82)</i></span></li><li class="reveal rv tf-t"><b>The four CRAP principles?</b><span class="qar" lang="ar" dir="rtl">مبادئ CRAP الأربعة؟</span> <span class="ans">&#8212; Contrast: make the most important stand out (big bold heading, accent buy button). Repetition: the same styles throughout, consistent. Alignment: line things up for order. Proximity: group related items (photo, name, price). <i class="src">(p.83)</i></span></li><li class="reveal rv tf-t"><b>Contrast: one rule to keep?</b><span class="qar" lang="ar" dir="rtl">التباين: قاعدة مهمة؟</span> <span class="ans">&#8212; Keep text readable, and do not rely on colour alone. <i class="src">(assessment book)</i></span></li><li class="reveal rv tf-t"><b>Alignment on an Arabic page?</b><span class="qar" lang="ar" dir="rtl">المحاذاة في صفحة عربي؟</span> <span class="ans">&#8212; Right to left, with consistent rules and a grid. <i class="src">(assessment book)</i></span></li><li class="reveal rv tf-t"><b>Usability and accessibility?</b><span class="qar" lang="ar" dir="rtl">سهولة الاستخدام وإمكانية الوصول؟</span> <span class="ans">&#8212; Usability: how easily users can use the site. Accessibility: usable by a wide range of people. Improving both is a goal of user-centered design. <i class="src">(pp.84, 86)</i></span></li><li class="reveal rv tf-t"><b>Give an example of a persona.</b><span class="qar" lang="ar" dir="rtl">اكتب مثال على شخصية المستخدم (Persona).</span> <span class="ans">&#8212; e.g. a person in their 30s, an office worker, who wants to compare products on a smartphone during the commute and get information in a short time &#8212; age, occupation, purpose and challenge. <i class="src">(p.82)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
+  </section>
+
+  <section class="slide">
     <div class="rise eyebrow">4-2 &#183; Exam-style question &#183; 6 marks</div>
     <h2 class="rise" style="max-width:24ch">Plan it, then check the points</h2>
     <p class="rise sub" style="max-width:62ch;margin-top:.4rem">Explain why a designer creates a persona and a wireframe before choosing colors and fonts. Refer to: the user's needs and reaching agreement with stakeholders.</p>
@@ -872,6 +891,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
     <ul class="rise check" style="margin-top:.6rem"><li class="reveal rv">Qualitative evaluation uses numerical data to evaluate a site. <span class="ans">&#8212; <b>false</b>: Numbers are quantitative evaluation.</span></li><li class="reveal rv">PV is the number of different people who saw a page. <span class="ans">&#8212; <b>false</b>: It counts every view, repeats too.</span></li><li class="reveal rv tf-t">Heuristic evaluation is done by experts using rules of thumb. <span class="ans">&#8212; <b>true</b>: It is a form of qualitative evaluation.</span></li><li class="reveal rv">The bounce rate shows the share of visits that achieved a target action. <span class="ans">&#8212; <b>false</b>: That is the conversion rate.</span></li></ul>
     <p class="rise sub" style="margin-top:.7rem;color:var(--soft)">Decide first, then tap.</p>
     <p class="rise arline ar">قرّر الأول صح ولا غلط، وبعدين دوس. الجمل دي من الكتاب وكتاب التقييمات.</p>
+  </section>
+
+  <section class="slide">
+    <div class="rise eyebrow">4-3 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>Usability testing and interviews?</b><span class="qar" lang="ar" dir="rtl">اختبار سهولة الاستخدام والمقابلات؟</span> <span class="ans">&#8212; Usability testing watches real use to find hard-to-use points; interviews hear users&#8217; needs and complaints. Both are qualitative. <i class="src">(p.89)</i></span></li><li class="reveal rv tf-t"><b>Web analytics?</b><span class="qar" lang="ar" dir="rtl">تحليلات الويب؟</span> <span class="ans">&#8212; Analysing how a site is used with numbers (page views, time, bounce rate, CVR): the main quantitative method, with A/B testing. <i class="src">(p.89)</i></span></li><li class="reveal rv tf-t"><b>What is PV?</b><span class="qar" lang="ar" dir="rtl">يعني إيه PV؟</span> <span class="ans">&#8212; Page views: the total number of times pages were viewed &#8212; repeat views count, so it is not the number of people. <i class="src">(p.90)</i></span></li><li class="reveal rv tf-t"><b>What do bounce rate and CVR tell you?</b><span class="qar" lang="ar" dir="rtl">معدل الارتداد ومعدل التحويل بيقولوا إيه؟</span> <span class="ans">&#8212; Bounce rate: whether the content met visitors&#8217; expectations. CVR: the site&#8217;s contribution to results (purchases, sign-ups). <i class="src">(p.90)</i></span></li><li class="reveal rv tf-t"><b>High PV but low CVR?</b><span class="qar" lang="ar" dir="rtl">PV عالي و CVR واطي؟</span> <span class="ans">&#8212; People arrive but do not act. Numbers show where to look, not why: ask users. <i class="src">(p.92)</i></span></li><li class="reveal rv tf-t"><b>The three heuristics?</b><span class="qar" lang="ar" dir="rtl">القواعد الإرشادية التلاتة؟</span> <span class="ans">&#8212; Consistency: design and controls the same everywhere. Error prevention: mistakes are hard to make. Visibility of system status: e.g. a loading indicator, input error messages. <i class="src">(p.90)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
   </section>
 
   <section class="slide">
@@ -979,6 +1005,13 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   </section>
 
   <section class="slide">
+    <div class="rise eyebrow">4-4 &#183; Also on the exam</div>
+    <h2 class="rise" style="max-width:24ch">What else the exam asks</h2>
+    <ul class="rise check more"><li class="reveal rv tf-t"><b>Design thinking and its five steps?</b><span class="qar" lang="ar" dir="rtl">التفكير التصميمي وخطواته الخمسة؟</span> <span class="ans">&#8212; Solving problems from the user&#8217;s perspective: Empathize (understand needs), Define (clarify the problem), Ideate (many ideas), Prototype (a quick, testable draft), Test (users try it, give feedback). <i class="src">(pp.97, 100)</i></span></li><li class="reveal rv tf-t"><b>Do the five steps run one way?</b><span class="qar" lang="ar" dir="rtl">الخطوات بتمشي في اتجاه واحد؟</span> <span class="ans">&#8212; No: test results can send you back to Empathize or Define. <i class="src">(p.97)</i></span></li><li class="reveal rv tf-t"><b>Why change only one element in an A/B test?</b><span class="qar" lang="ar" dir="rtl">ليه نغير عنصر واحد بس في اختبار A/B؟</span> <span class="ans">&#8212; If several change at once, you cannot tell which change made the difference. <i class="src">(p.98)</i></span></li><li class="reveal rv tf-t"><b>How is an A/B test set up?</b><span class="qar" lang="ar" dir="rtl">اختبار A/B بيتعمل إزاي؟</span> <span class="ans">&#8212; Visits are split at random between A and B; the metric is chosen in advance; decide only after enough data (e.g. a red against a blue buy button). <i class="src">(pp.97-98; assessment book)</i></span></li><li class="reveal rv tf-t"><b>Where else is PDCA used?</b><span class="qar" lang="ar" dir="rtl">PDCA بيتستخدم فين كمان؟</span> <span class="ans">&#8212; In business improvement and quality management, not just websites. <i class="src">(p.96)</i></span></li><li class="reveal rv tf-t"><b>PDCA for another goal, e.g. more completed forms?</b><span class="qar" lang="ar" dir="rtl">PDCA لهدف تاني، زي إكمال الاستمارات؟</span> <span class="ans">&#8212; Plan: set a measurable goal and one change. Do: make it. Check: measure the completion rate. Act: keep it if it worked, otherwise try another change &#8212; and repeat. <i class="src">(p.96; assessment book)</i></span></li></ul>
+    <p class="rise arline ar">أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.</p>
+  </section>
+
+  <section class="slide">
     <div class="rise eyebrow">4-4 &#183; Exam-style question &#183; 6 marks</div>
     <h2 class="rise" style="max-width:24ch">Plan it, then check the points</h2>
     <p class="rise sub" style="max-width:62ch;margin-top:.4rem">Explain why a website team improves in repeated PDCA cycles instead of trying to build a perfect site in one go. Refer to: measuring results and acting on them.</p>
@@ -1004,7 +1037,7 @@ td.reveal.shown span{animation:revealPop .65s cubic-bezier(.2,.8,.3,1.1) both; c
   <section class="slide dark">
     <div class="rise eyebrow">Can you&#8230;?</div>
     <h2 class="rise">Your checklist</h2>
-    <ul class="rise check"><li><b>4-1</b> &#8212; define One-way, Two-way, TV, Radio.</li><li><b>4-2</b> &#8212; define Persona, Wireframe, Contrast, Repetition.</li><li><b>4-3</b> &#8212; define Qualitative evaluation, Quantitative evaluation, Usability testing, Web analytics.</li><li><b>4-4</b> &#8212; define PDCA cycle, Plan, Do, Check.</li><li>Explain each lesson&#8217;s exam question in about six points.</li></ul>
+    <ul class="rise check"><li><b>4-1</b> &#8212; define One-way, Two-way, TV, Radio.</li><li><b>4-2</b> &#8212; define Persona, Wireframe, Contrast, Repetition.</li><li><b>4-3</b> &#8212; define Qualitative evaluation, Quantitative evaluation, Usability testing, Web analytics.</li><li><b>4-4</b> &#8212; define PDCA cycle, Plan, Do, Check.</li><li>Answer every &#8220;also on the exam&#8221; question without looking.</li><li>Explain each lesson&#8217;s exam question in about six points.</li></ul>
     <p class="rise arline ar">لو تقدر تعمل كل ده، انت جاهز. ولو لأ، ارجع لكروت الدرس ده.</p>
   </section>
 

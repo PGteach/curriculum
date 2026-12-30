@@ -30,3 +30,8 @@
 /* the diagrams' moving arrows, as lectures 12-14 */
 .slide.on svg .go{stroke-dasharray:10 7; animation:goDash 1.1s linear infinite}
 @keyframes goDash{to{stroke-dashoffset:-34}}
+/* also on the exam (revisionall/checklist.py): the question, how the Arabic exam asks it, the answer and its page */
+.check.more{font-size:clamp(12px,1.22vw,17px); margin-top:.5rem}
+.check.more li{margin-bottom:.38rem; line-height:1.38}
+.check.more .qar{font-family:"IBM Plex Sans Arabic",sans-serif; color:var(--soft); font-size:.9em; margin:0 .45em}
+.check.more .src{font-style:normal; color:var(--soft); font-size:.85em}

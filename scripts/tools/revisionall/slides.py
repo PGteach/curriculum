@@ -83,7 +83,7 @@ for C in CS:
     # (checklist.py), one slide a lesson, two when it has more than seven
     for L in C["lessons"]:
         items = L["more"]
-        parts = [items] if len(items) <= 7 else [items[:6], items[6:]]
+        parts = [items] if len(items) <= 7 else [items[:-(-len(items) // 2)], items[-(-len(items) // 2):]]
         for j, part in enumerate(parts):
             A(s("",
                 eyebrow("Chapter %d &#183; %s &#183; also on the exam%s"

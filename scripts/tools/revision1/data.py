@@ -163,3 +163,16 @@ POINTS = {
   "Links the measures back to the cause, so the answer is an analysis, not a list"
  ]
 }
+
+
+# "also on the exam": what the takeaways, cards and traps leave out, lesson
+# by lesson -- the same checked items the term revision shows, kept in one
+# place (scripts/tools/revisionall/checklist.py; from a check against the
+# textbook and the assessment book, 2026-12-30)
+import importlib.util as _ilu, os as _os
+_cspec = _ilu.spec_from_file_location(
+    "revmore1", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "revisionall", "checklist.py"))
+_cm = _ilu.module_from_spec(_cspec); _cspec.loader.exec_module(_cm)
+for _L in LESSONS:
+    _L["more"] = list(_cm.MORE[_L["id"]])
+    assert _L["more"], _L["id"]

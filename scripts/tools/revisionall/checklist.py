@@ -10,7 +10,9 @@ the Arabic way it is asked) and its answer, taken from the textbook page in
 `src`. "assessment book" marks the few answers only that book gives.
 
 data.py attaches MORE[lesson] to each lesson; the deck and the booklet show
-them after the chapter's exam traps.
+them after the chapter's exam traps. The four chapter revisions read this
+same file (scripts/tools/revisionK/data.py), so each one shows its own
+lessons' items after each lesson's traps: one list, never two copies.
 """
 
 MORE = {
@@ -117,6 +119,9 @@ MORE = {
          "signature detects tampering. Four threats handled together, not by one technology.", "pp.35-36"),
         ("Are TLS and 2FA absolute protection?", "هل TLS والمصادقة الثنائية حماية مطلقة؟",
          "No. They lower the risk; they do not make protection absolute or the content trustworthy.", "assessment book"),
+        ("Is that how today&#8217;s TLS shares the common key?", "هل ده نفس اللي TLS الحالي بيعمله عشان يتبادل المفتاح المشترك؟",
+         "No. Encrypting the common key with the server&#8217;s public key is one way to share it; current versions of TLS "
+         "use Diffie-Hellman key agreement instead.", "p.34"),
     ],
     "2-2": [
         ("A firewall rule, as an example?", "مثال على قاعدة جدار ناري؟",
@@ -158,6 +163,12 @@ MORE = {
         ("Which risks first?", "نبدأ بأنهي مخاطر؟",
          "High impact and high likelihood first, because not every risk can be handled at once. A large impact with a low "
          "likelihood is a medium risk.", "p.50; assessment book"),
+        ("Case: ransomware has just been found &#8212; files encrypted, staff locked out. What comes next, in order?",
+         "حالة: لسه مكتشفين فيروس فدية شفّر الملفات وقفل الدخول. إيه الخطوات الجاية بالترتيب؟",
+         "Preparation and detection are done. Containment: limit the damage (e.g. disconnect the infected computers) so it "
+         "cannot spread. Eradication: remove the ransomware. Recovery: restore clean files from backup. Prevention of "
+         "recurrence: find how it got in and stop it happening again. Not &#8220;restore from backup at once&#8221;: "
+         "recover before removing the cause and it happens again.", "pp.49-50, 52"),
     ],
     # ------------------------------------------------------------ Chapter 3
     "3-1": [
@@ -177,6 +188,11 @@ MORE = {
          "database returns the matches &#8594; backend organizes and returns them &#8594; frontend shows them.", "p.57"),
         ("What changes from one service to the next?", "إيه اللي بيتغير من خدمة للتانية؟",
          "Only each tier&#8217;s jobs: every service uses the same three tiers, cooperating.", "pp.57, 60"),
+        ("Case: a clinic&#8217;s booking page opens, but no free slots appear. Which tier works, which has failed?",
+         "حالة: صفحة الحجز بتفتح بس مفيش مواعيد فاضية بتظهر. أنهي طبقة شغالة وأنهي باظت؟",
+         "The frontend works: the page opens and shows. The fault is behind it: the backend, which checks which slots are "
+         "free, or the database it reads them from. Frontend shows and collects; backend decides and processes; database "
+         "stores and retrieves.", "p.59"),
     ],
     "3-2": [
         ("What is HTTP?", "يعني إيه HTTP؟",
@@ -252,6 +268,9 @@ MORE = {
         ("Usability and accessibility?", "سهولة الاستخدام وإمكانية الوصول؟",
          "Usability: how easily users can use the site. Accessibility: usable by a wide range of people. Improving both "
          "is a goal of user-centered design.", "pp.84, 86"),
+        ("Give an example of a persona.", "اكتب مثال على شخصية المستخدم (Persona).",
+         "e.g. a person in their 30s, an office worker, who wants to compare products on a smartphone during the commute "
+         "and get information in a short time &#8212; age, occupation, purpose and challenge.", "p.82"),
     ],
     "4-3": [
         ("Usability testing and interviews?", "اختبار سهولة الاستخدام والمقابلات؟",

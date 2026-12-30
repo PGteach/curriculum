@@ -206,7 +206,7 @@ def lastpage(kind):
 
 
 # ------------------------------------------------------------------ booklet
-MORE_PER_PAGE = 10       # "also on the exam" rows that fit one A4 sheet (sheet_gate.py checks it)
+MORE_PER_PAGE = 9        # "also on the exam" rows that fit one A4 sheet (sheet_gate.py checks it; 10 overflowed Chapter 3)
 
 
 def booklet(head, tail):
