@@ -17,7 +17,9 @@ picture is the diagram its exam question explains, copied from that
 chapter revision with a chapter prefix on its ids.
 
 Each chapter gets a divider, its lessons' takeaways on one slide, its
-picture, flashcards, true-or-false exam traps, and its exam question with
-the marking points to reveal one by one. The flashcards are the chapter
+picture, flashcards, true-or-false exam traps, "also on the exam" (one slide
+a lesson: the questions the takeaways, cards and traps leave out, from a
+check against the textbook and the assessment book -- checklist.py), and
+its exam question with the marking points to reveal one by one. The flashcards are the chapter
 revisions' own script (tools/revisionall/script.js, a copy), added to the
 page's own script.

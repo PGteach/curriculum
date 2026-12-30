@@ -80,6 +80,17 @@ for P in PLAN:
         points=list(d.POINTS[P["exam"]]),
     ))
 
+# "also on the exam": what the takeaways, cards and traps leave out, per
+# lesson (checklist.py; from a check against the textbook and the
+# assessment book, 2026-12-30)
+_cspec = _ilu.spec_from_file_location("revallmore", _os.path.join(_HERE, "checklist.py"))
+_cm = _ilu.module_from_spec(_cspec); _cspec.loader.exec_module(_cm)
+for C in CHAPTERS:
+    for L in C["lessons"]:
+        L["more"] = list(_cm.MORE[L["id"]])
+        assert L["more"], L["id"]
+assert sorted(_cm.MORE) == sorted(L["id"] for C in CHAPTERS for L in C["lessons"])
+
 for C in CHAPTERS:
     oks = [t[2] for t in C["traps"]]
     assert True in oks and oks.count(False) >= 2, (C["ch"], oks)

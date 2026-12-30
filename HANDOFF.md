@@ -861,10 +861,26 @@ statement font pushed the VPN slide off the top.
 - **Chapters 1-4 Revision** is at `revision/all/`, a revision numbered 0
   (`units.py`: CLI `ra`, tag `RA`, `PAGE_PATH` `revision/all`,
   `LECTURE_NUM = 0`), "Ready for the term exam?", accent `#2E5E4E`. Book
-  only, one session: 31 slides (per chapter a divider, the lessons'
-  takeaways, one diagram, 10 flashcards, 5 traps, the chapter's 6-mark
-  question with its points), a 40-question quiz (10 a chapter), a 16-page
-  booklet, 16 homework exercises. Built by
+  only: 46 slides (per chapter a divider, the lessons' takeaways, one
+  diagram, 10 flashcards, 5 traps, "also on the exam", the chapter's 6-mark
+  question with its points), a 40-question quiz (10 a chapter), a 27-page
+  booklet, 16 homework exercises.
+- **"Also on the exam" (added 2026-12-30).** The teacher asked whether the
+  term revision covers the whole curriculum. A lesson-by-lesson check against
+  the textbook (pp.4-101) and the assessment book found it fully covered only
+  about 44% of what the assessment book asks (Ch1 37%, Ch2 40%, Ch3 49%,
+  Ch4 51%; the chapter revisions cover about 90%). The gaps are now
+  `tools/revisionall/checklist.py`: 93 questions, 5-11 a lesson, each with
+  the Arabic way it is asked, the answer and its page ("assessment book"
+  where only that book has it). `data.py` attaches them as `L["more"]`; the
+  deck shows one slide a lesson after the traps (2-1 has two), answers
+  blurred until tapped; the booklet adds "Also on the exam" pages after each
+  chapter, rows shared evenly, `MORE_PER_PAGE = 10` (12 overflowed Chapter
+  1). All fit: 27 sheets one A4 each; every new slide fits 1280x720 with all
+  answers shown. The 1-1 takeaway's four stages are the book's own key
+  takeaway wording (p.5 lists five stages), so it stays; the five stages are
+  the first "also on the exam" item. The Chapter 3 revision itself lacks the
+  p.57 service table's video-sharing row and the React/Vue/Next.js details. Built by
   `scripts/tools/derive_revision_all.py` (stand-in lecture number 977), then
   `tools/revisionall/exercises.py`, `build_revisionall_quiz.py`,
   `protect_answers.py ra` and the two builders. It only picks from the four

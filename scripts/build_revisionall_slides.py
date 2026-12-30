@@ -18,8 +18,10 @@ picture is the diagram its exam question explains, copied from that
 chapter revision with a chapter prefix on its ids.
 
 Each chapter gets a divider, its lessons' takeaways on one slide, its
-picture, flashcards, true-or-false exam traps, and its exam question with
-the marking points to reveal one by one. The flashcards are the chapter
+picture, flashcards, true-or-false exam traps, "also on the exam" (one slide
+a lesson: the questions the takeaways, cards and traps leave out, from a
+check against the textbook and the assessment book -- checklist.py), and
+its exam question with the marking points to reveal one by one. The flashcards are the chapter
 revisions' own script (tools/revisionall/script.js, a copy), added to the
 page's own script.
 """
@@ -291,20 +293,21 @@ NUM_AR = {1: "الأول", 2: "التاني", 3: "التالت", 4: "الراب�
 A(s("dark",
     '<div class="rise eyebrow" id="lectureBadge">Programming &amp; Artificial Intelligence</div>',
     h2("Ready for the term exam?", "font-size:clamp(34px,6vw,86px);max-width:18ch"),
-    sub("One revision of the whole term: four chapters, fourteen lessons. For each chapter: the big ideas on one page, its picture, the key terms on flashcards, the exam traps, and its most likely 6-mark question with the marking points.",
+    sub("One revision of the whole term: four chapters, fourteen lessons. For each chapter: the big ideas on one page, its picture, the key terms on flashcards, the exam traps, everything else the exam asks lesson by lesson, and its most likely 6-mark question with the marking points.",
         "max-width:60ch;margin-top:1rem"),
-    ar("مراجعة الترم كله: أربع فصول، وأربعتاشر درس. لكل فصل: الأفكار الأساسية في صفحة واحدة، والرسمة، والمصطلحات على كروت، وفخاخ الامتحان، وسؤال 6 درجات بنقط التصحيح.")))
+    ar("مراجعة الترم كله: أربع فصول، وأربعتاشر درس. لكل فصل: الأفكار الأساسية في صفحة واحدة، والرسمة، والمصطلحات على كروت، وفخاخ الامتحان، وكل الأسئلة التانية اللي بتيجي في الامتحان درس درس، وسؤال 6 درجات بنقط التصحيح.")))
 
 # 2 how to revise
 A(s("",
     eyebrow("How to revise today"),
-    h2("Three steps for every chapter", "max-width:24ch"),
+    h2("Four steps for every chapter", "max-width:24ch"),
     '<div class="rise kit">'
     '<div class="card"><div class="ico">&#127183;</div><div class="role">Step 1</div><h3>Flashcards</h3><p>Say the meaning out loud, then flip. Be honest: &#8220;Not yet&#8221; brings it back.</p></div>'
     '<div class="card"><div class="ico">&#9888;</div><div class="role">Step 2</div><h3>Exam traps</h3><p>True or false? Decide before you tap.</p></div>'
-    '<div class="card"><div class="ico">&#128221;</div><div class="role">Step 3</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div>'
+    '<div class="card"><div class="ico">&#10067;</div><div class="role">Step 3</div><h3>Also on the exam</h3><p>Lesson by lesson: answer in your head, then tap to check.</p></div>'
+    '<div class="card"><div class="ico">&#128221;</div><div class="role">Step 4</div><h3>Exam question</h3><p>Plan your answer, then reveal the marking points one by one.</p></div>'
     '</div>',
-    ar("لكل فصل: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.")))
+    ar("لكل فصل: كروت المصطلحات — قول المعنى بصوتك وبعدين اقلب. وبعدين فخاخ الامتحان: صح ولا غلط. وبعدين باقي أسئلة الامتحان درس درس: جاوب في دماغك وبعدين اكشف. وفي الآخر سؤال امتحان: خطّط إجابتك وبعدين اكشف نقط التصحيح.")))
 
 # 3 the term at a glance
 A(s("",
@@ -356,6 +359,22 @@ for C in CS:
         + '</ul>',
         sub("Decide first, then tap.", "margin-top:.7rem;color:var(--soft)"),
         ar("قرّر الأول صح ولا غلط، وبعدين دوس. الجمل دي من الكتاب وكتاب التقييمات.")))
+    # also on the exam: what the cards and traps leave out, lesson by lesson
+    # (checklist.py), one slide a lesson, two when it has more than seven
+    for L in C["lessons"]:
+        items = L["more"]
+        parts = [items] if len(items) <= 7 else [items[:6], items[6:]]
+        for j, part in enumerate(parts):
+            A(s("",
+                eyebrow("Chapter %d &#183; %s &#183; also on the exam%s"
+                        % (k, L["id"], " &#183; %d of %d" % (j + 1, len(parts)) if len(parts) > 1 else "")),
+                h2(L["title"], "font-size:clamp(22px,3.1vw,42px);max-width:34ch"),
+                '<ul class="rise check more">'
+                + "".join('<li class="%s"><b>%s</b><span class="qar" lang="ar" dir="rtl">%s</span> '
+                          '<span class="ans">&#8212; %s <i class="src">(%s)</i></span></li>' % (QA, q, qa, a, src)
+                          for q, qa, a, src in part)
+                + '</ul>',
+                ar("أسئلة بييجي زيها في الامتحان، من الكتاب وكتاب التقييمات. فكّر في الإجابة الأول، وبعدين دوس تكشفها.")))
     # the chapter's exam question, with its marking points
     ex = C["exam"]
     A(s("",
@@ -685,6 +704,11 @@ p.vcap span{display:block; font-size:.92em}
 /* the diagrams' moving arrows, as lectures 12-14 */
 .slide.on svg .go{stroke-dasharray:10 7; animation:goDash 1.1s linear infinite}
 @keyframes goDash{to{stroke-dashoffset:-34}}
+/* also on the exam (checklist.py): the question, how the Arabic exam asks it, the answer and its page */
+.check.more{font-size:clamp(12px,1.22vw,17px); margin-top:.5rem}
+.check.more li{margin-bottom:.38rem; line-height:1.38}
+.check.more .qar{font-family:"IBM Plex Sans Arabic",sans-serif; color:var(--soft); font-size:.9em; margin:0 .45em}
+.check.more .src{font-style:normal; color:var(--soft); font-size:.85em}
 
 /* the video: bigger on a wide screen, as long as the slide still fits */
 @media(min-width:1001px){.slide .vid{width:min(100%, 960px, calc((100vh - 380px) * 16 / 9))}}
